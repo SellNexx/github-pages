@@ -10,7 +10,7 @@ export const netnexx = {
     title: 'Your entire network. One live console. On your server.',
     highlight: 'One live console.',
     body: 'NettNexx unifies wireless, wired infrastructure, WAN, firewalls, virtualization, storage and IT assets into a single operations platform — while keeping your network data inside your environment.',
-    primary: { label: 'Request a NettNexx Demo', href: '/contact?product=netnexx' },
+    primary: { label: 'Request a NettNexx Demo', href: '/contact?product=nettnexx' },
     secondary: { label: 'See How NettNexx Works', href: '#how-it-works' },
     chips: ['Single Docker service', 'No external database', 'No telemetry egress by default'],
   },
@@ -184,7 +184,7 @@ export const netnexx = {
   cta: {
     title: 'See your network differently.',
     body: 'See how NettNexx can bring your network, infrastructure and IT operations into one self-hosted platform.',
-    primary: { label: 'Request a Demo', href: '/contact?product=netnexx' },
-    secondary: { label: 'Talk to a NettNexx Specialist', href: '/contact?product=netnexx' },
+    primary: { label: 'Request a Demo', href: '/contact?product=nettnexx' },
+    secondary: { label: 'Talk to a NettNexx Specialist', href: '/contact?product=nettnexx' },
   },
 };

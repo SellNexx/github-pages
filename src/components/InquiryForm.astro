@@ -45,11 +45,13 @@ const id = (n: string) => `${formName}-${n}`;
 <script>
   const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
-    // Pre-select product from ?product=netnexx etc.
+    // Pre-select product from ?product=nettnexx etc.
     const product = new URLSearchParams(location.search).get('product');
     const sel = form.querySelector<HTMLSelectElement>('select[name="product"]');
     if (product && sel) {
-      const match = Array.from(sel.options).find((o) => o.value.toLowerCase() === product.toLowerCase());
+      // Accept both spellings (old links used ?product=netnexx).
+      const want = product.toLowerCase().replace(/^netnexx$/, 'nettnexx');
+      const match = Array.from(sel.options).find((o) => o.value.toLowerCase() === want);
       if (match) sel.value = match.value;
     }
 
