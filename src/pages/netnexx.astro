@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import ComparisonBlock from '../components/ComparisonBlock.astro';
+import LogoGrid from '../components/LogoGrid.astro';
+import CTASection from '../components/CTASection.astro';
+import ProductWindow from '../components/visuals/ProductWindow.astro';
+import Convergence from '../components/visuals/Convergence.astro';
+import SelfHostedDiagram from '../components/visuals/SelfHostedDiagram.astro';
+import CommandDemo from '../components/visuals/CommandDemo.astro';
+import ScreenshotTabs from '../components/ScreenshotTabs.astro';
+import { screens } from '../data/screens';
+import { netnexx as d } from '../data/netnexx';
+import { site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'NettNexx',
+    url: `${site.url}/netnexx`,
+    description: d.seo.description,
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Network Operations & Monitoring',
+    operatingSystem: 'Self-hosted (Docker)',
+    featureList: d.capabilities.items.map((c) => c.title),
+    publisher: { '@id': `${site.url}/#organization` },
+    brand: { '@type': 'Brand', name: 'NettNexx' },
+  },
+];
+---
+<Base title={d.seo.title} description={d.seo.description} schema={schema} ogImage="/og/nettnexx-self-hosted-network-operations.png">
+  <PageHero
+    tone="net"
+    eyebrow={d.hero.eyebrow}
+    title={d.hero.title}
+    highlight={d.hero.highlight}
+    lead={d.hero.body}
+    primary={d.hero.primary}
+    secondary={d.hero.secondary}
+    chips={d.hero.chips}
+    crumbs={[{ label: 'Products', href: '/#products' }, { label: 'NettNexx', href: '/netnexx' }]}
+    showCrumbs={false}
+    stackLines
+    logo={{ src: '/nettnexx-logo.svg', alt: 'NettNexx', width: 133, height: 20 }}
+  >
+    <ProductWindow tone="net" label="NettNexx product screenshot" screen={screens.netDashboard} chips={['Wireless', 'WAN', 'Firewall', 'Virtualization', 'Storage']} />
+  </PageHero>
+
+  <!-- PROBLEM -->
+  <section class="section" aria-labelledby="nn-problem">
+    <Container>
+      <div class="split split--wide-right">
+        <div class="stack problem" style="--stack:1.25rem" data-reveal>
+          <p class="eyebrow">{d.problem.eyebrow}</p>
+          <h2 class="h2" id="nn-problem">{d.problem.title}</h2>
+          <ul class="problem__lines" role="list" data-stagger>
+            {d.problem.lines.map((l) => <li>{l}</li>)}
+          </ul>
+          <p class="problem__punch">{d.problem.punch}</p>
+          <p class="problem__resolve"><Icon name="merge" size={20} />{d.problem.resolve}</p>
+        </div>
+        <div data-reveal="scale"><Convergence tools={d.problem.tools} /></div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- VALUE -->
+  <section class="section section--soft section--lined" id="how-it-works" aria-labelledby="nn-value">
+    <Container>
+      <SectionHeader eyebrow={d.value.eyebrow} title={d.value.title} lead={d.value.lead} id="nn-value" tone="net" />
+      <ol class="value" role="list" data-stagger>
+        {d.value.items.map((v, i) => (
+          <li class="value__item card card--hover spotlight tone-net">
+            <span class="value__num" aria-hidden="true">{i + 1}</span>
+            <span class="icon-tile"><Icon name={v.icon} size={22} /></span>
+            <h3 class="value__title">{v.title}</h3>
+            <p>{v.description}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section" id="capabilities" aria-labelledby="nn-caps">
+    <Container>
+      <SectionHeader eyebrow={d.capabilities.eyebrow} title={d.capabilities.title} lead={d.capabilities.lead} id="nn-caps" tone="net" />
+      <div class="grid grid-3 grid-3-fixed" data-stagger>
+        {d.capabilities.items.map((c, i) => (
+          <CapabilityCard title={c.title} description={c.description} icon={c.icon} index={i + 1} points={c.points} tone="net" />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- PRODUCT TOUR -->
+  <section class="section section--soft section--lined" id="product-tour" aria-labelledby="nn-tour">
+    <Container>
+      <SectionHeader eyebrow={d.tour.eyebrow} title={d.tour.title} lead={d.tour.lead} id="nn-tour" tone="net" />
+      <div data-reveal>
+        <ScreenshotTabs tone="net" label="NettNexx product tour" items={d.tour.items.map((t) => ({ ...t, screen: screens[t.screen as keyof typeof screens] }))} />
+      </div>
+    </Container>
+  </section>
+
+  <!-- AI ASSISTANT -->
+  <section class="section section--tight" aria-labelledby="nn-ai">
+    <Container>
+      <div class="ai card">
+        <SectionHeader eyebrow={d.assistant.eyebrow} title={d.assistant.title} lead={d.assistant.body} id="nn-ai" tone="net" />
+        <ol class="ai__steps" role="list" data-stagger>
+          {d.assistant.steps.map((s, i) => <li style={`--i:${i}`}><span class="ai__n">{i + 1}</span><span class="ai__t">{s}</span></li>)}
+        </ol>
+        <div class="ai__demo" data-reveal="scale"><CommandDemo lines={d.assistant.demoLines} /></div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- DIFFERENTIATOR -->
+  <section class="section diff" aria-labelledby="nn-diff">
+    <div class="diff__bg" aria-hidden="true"></div>
+    <Container>
+      <div class="diff__head" data-reveal>
+        <p class="eyebrow">{d.differentiator.eyebrow}</p>
+        <h2 class="diff__title fit-line" id="nn-diff">
+          <span class="diff__strike">Not another <span>Wi-Fi dashboard</span>.</span>
+        </h2>
+        {d.differentiator.body.map((p) => <p class="lead">{p}</p>)}
+      </div>
+      <ComparisonBlock before={d.differentiator.before} after={d.differentiator.after} tone="net" />
+      <p class="diff__punch" data-reveal>{d.differentiator.punch}</p>
+    </Container>
+  </section>
+
+  <!-- SELF-HOSTED -->
+  <section class="section section--soft section--lined" id="self-hosted" aria-labelledby="nn-self">
+    <Container>
+      <div class="split sh-split">
+        <div class="stack" style="--stack:1.25rem" data-reveal>
+          <p class="eyebrow">{d.selfHosted.eyebrow}</p>
+          <h2 class="h2" id="nn-self">{d.selfHosted.title}</h2>
+          <p class="lead">{d.selfHosted.body}</p>
+          <ul class="sh-list" role="list">
+            {d.selfHosted.points.map((p) => (
+              <li><span class="check"><Icon name={p.icon} size={15} stroke={2.2} /></span>{p.text}</li>
+            ))}
+          </ul>
+          <p class="sh-closing">{d.selfHosted.closing}</p>
+        </div>
+        <div data-reveal="scale"><SelfHostedDiagram layers={d.selfHosted.layers} /></div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="section" id="security" aria-labelledby="nn-sec">
+    <Container>
+      <SectionHeader eyebrow={d.security.eyebrow} title={d.security.title} lead={d.security.lead} id="nn-sec" tone="net" />
+        <div class="secf">
+          <div class="secf__boundary" aria-hidden="true"><span><Icon name="lock" size={13} /> Your environment</span></div>
+          <ol class="secf__path" role="list" data-stagger>
+            {d.security.flow.map((f, i) => (
+              <li class="secf__step">
+                <div class="secf__node"><span class="secf__n">{String(i + 1).padStart(2, '0')}</span><span class="icon-tile tone-net"><Icon name={f.icon} size={22} /></span></div>
+                <h3 class="secf__title">{f.step}</h3>
+                <p class="secf__where">{f.where}</p>
+                <ul class="secf__controls" role="list">
+                  {f.controls.map((c) => <li><Icon name="check" size={13} stroke={2.6} />{c}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p class="secf__out"><Icon name="cloudOff" size={16} />Nothing leaves this boundary unless you connect an external service.</p>
+        </div>
+    </Container>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section class="section section--soft section--lined" id="integrations" aria-labelledby="nn-int">
+    <Container>
+      <SectionHeader eyebrow={d.integrations.eyebrow} title={d.integrations.title} lead={d.integrations.lead} id="nn-int" tone="net" />
+      <LogoGrid items={d.integrations.items} footnote={d.integrations.footnote} />
+    </Container>
+  </section>
+
+  <!-- BUYERS -->
+  <section class="section" aria-labelledby="nn-buyers">
+    <Container>
+      <SectionHeader eyebrow={d.buyers.eyebrow} title={d.buyers.title} lead={d.buyers.lead} id="nn-buyers" tone="net" />
+      <div class="grid grid-4 grid-4-fixed" data-stagger>
+        {d.buyers.items.map((b) => <FeatureCard title={b.title} description={b.description} icon={b.icon} tone="net" />)}
+      </div>
+    </Container>
+  </section>
+
+  <!-- WHY -->
+  <section class="section section--tint section--lined" aria-labelledby="nn-why">
+    <Container>
+      <SectionHeader eyebrow={d.why.eyebrow} title={d.why.title} lead={d.why.lead} id="nn-why" tone="net">
+        <a href="/contact?product=netnexx" class="link-arrow">Talk to a NettNexx specialist <Icon name="arrowRight" size={17} /></a>
+      </SectionHeader>
+      <ol class="why" role="list" data-stagger>
+        {d.why.items.map((w, i) => (
+          <li class="why__item spotlight">
+            <span class="why__n" aria-hidden="true">0{i + 1}</span>
+            <span class="icon-tile tone-net"><Icon name={w.icon} size={22} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.description}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <CTASection tone="net" title={d.cta.title} body={d.cta.body} primary={d.cta.primary} secondary={d.cta.secondary} />
+</Base>
+
+<style>
+  .problem__lines { display: grid; gap: 0.5rem; }
+  .problem__lines li { position: relative; padding-left: 1.25rem; font-size: var(--fs-md); color: var(--text); }
+  .problem__lines li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--line-2); }
+  .problem__punch { font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+  .problem__resolve { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem; border-radius: var(--r-pill); background: var(--blue-50); color: var(--blue-600); font-weight: 650; border: 1px solid var(--blue-100); }
+
+  .value { display: grid; gap: 1.25rem; counter-reset: v; }
+  @media (min-width: 900px) { .value { grid-template-columns: repeat(3, 1fr); } }
+  .value__item { display: grid; gap: 0.75rem; align-content: start; padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); }
+  .value__num { position: absolute; right: 1.25rem; top: 0.5rem; font-family: var(--font-display); font-weight: 800; font-size: 5rem; line-height: 1; color: var(--blue-50); letter-spacing: -0.05em; transition: color 0.4s, transform 0.5s var(--ease); }
+  .value__item:hover .value__num { color: var(--blue-100); transform: translateY(-4px); }
+  .value__title { font-size: 1.5rem; letter-spacing: -0.025em; position: relative; }
+  .value__item p { position: relative; }
+
+  .ai { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); border-radius: var(--r-xl); background: linear-gradient(140deg, #fff 0%, var(--bg-tint) 100%); box-shadow: var(--sh-md); }
+  .ai__steps { position: relative; display: grid; gap: 0.75rem; counter-reset: s; }
+  @media (min-width: 860px) { .ai__steps { grid-template-columns: repeat(4, 1fr); gap: 1rem; } .ai__steps::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 22px; height: 2px; background: linear-gradient(90deg, var(--blue-200), var(--blue)); } }
+  .ai__steps li { position: relative; display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-weight: 600; color: var(--ink-2); }
+  @media (min-width: 860px) { .ai__steps li { flex-direction: column; text-align: center; background: transparent; border: 0; padding: 0; } }
+  .ai__n { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid var(--blue-200); color: var(--blue); font-weight: 800; font-family: var(--font-display); box-shadow: 0 0 0 6px var(--bg-tint); transition: transform 0.4s var(--ease-spring), background 0.3s, color 0.3s; }
+  .ai__steps li:hover .ai__n { transform: scale(1.1); background: var(--blue); color: #fff; }
+  .ai__demo { max-width: 720px; margin: var(--sh-gap) auto 0; }
+
+  .diff { overflow: hidden; }
+  .diff__bg { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%); pointer-events: none; }
+  .diff__head { position: relative; text-align: center; display: grid; gap: 1rem; justify-items: center; max-width: 760px; margin: 0 auto var(--sh-gap); }
+  .diff__title { font-size: var(--fs-h2); letter-spacing: -0.025em; line-height: 1.17; font-weight: 800; }
+  .diff__strike > span { position: relative; color: var(--muted); white-space: nowrap; }
+  .diff__strike > span::after { content: ''; position: absolute; left: -2%; right: -2%; top: 54%; height: 0.09em; border-radius: 1em; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease) 0.5s; }
+  .is-in .diff__strike > span::after { transform: scaleX(1); }
+  .diff__punch { position: relative; max-width: 820px; margin: var(--sh-gap) auto 0; text-align: center; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; }
+
+  .sh-list { display: grid; gap: 0.6rem; }
+  .sh-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-weight: 600; color: var(--ink-2); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease), border-color 0.3s; }
+  .sh-list li:hover { transform: translateX(4px); border-color: var(--blue-100); }
+  .sh-list .check { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--blue-50); color: var(--blue); flex: none; }
+  .sh-closing { font-weight: 650; color: var(--ink); font-size: var(--fs-md); }
+
+
+  .why { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .why__item { position: relative; overflow: hidden; flex: 0 0 calc((100% - 2rem) / 3); display: grid; gap: 0.65rem; justify-items: center; align-content: start; text-align: center; padding: 1.75rem 1.5rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-xs); transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.35s; }
+  .why__item:hover { transform: translateY(-4px); box-shadow: var(--sh-md); border-color: var(--blue-100); }
+  .why__item:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
+  .why__item .icon-tile { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 0.25rem; }
+  .why__n { position: absolute; top: 1rem; right: 1.1rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--faint); }
+  .why__item h3 { font-size: var(--fs-h3); }
+  .why__item p { font-size: 0.9375rem; max-width: 30ch; }
+  @media (max-width: 960px) { .why__item { flex-basis: calc((100% - 1rem) / 2); } }
+  @media (max-width: 600px) { .why__item { flex-basis: 100%; } }
+
+  /* SECURITY — controls along the data path */
+  .secf { position: relative; padding: clamp(2.25rem, 1.5rem + 2vw, 3rem) clamp(1rem, 0.5rem + 2vw, 2rem) clamp(1.5rem, 1rem + 1vw, 2rem); border: 1.5px dashed var(--blue-200); border-radius: var(--r-xl); background: linear-gradient(180deg, var(--bg-tint), #fff 70%); }
+  .secf__boundary { position: absolute; left: 50%; top: 0; translate: -50% -50%; }
+  .secf__boundary span { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--blue-200); color: var(--blue-600); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .secf__path { position: relative; display: grid; gap: 1rem; }
+  @media (min-width: 900px) {
+    .secf__path { grid-template-columns: repeat(4, 1fr); }
+    .secf__path::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 27px; height: 2px; background: repeating-linear-gradient(90deg, var(--blue) 0 8px, transparent 8px 14px); background-size: 28px 2px; animation: secfFlow 1.2s linear infinite; opacity: 0.5; }
+  }
+  @keyframes secfFlow { to { background-position: 28px 0; } }
+  .secf__step { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.45rem; text-align: center; padding: 0 0.5rem 1.25rem; }
+  .secf__node { position: relative; z-index: 1; display: grid; place-items: center; }
+  .secf__node .icon-tile { width: 56px; height: 56px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 6px var(--bg-tint), var(--sh-sm); transition: transform 0.4s var(--ease-spring), background 0.3s, color 0.3s; }
+  .secf__step:hover .icon-tile { transform: translateY(-4px); background: var(--blue); color: #fff; }
+  .secf__n { position: absolute; top: -8px; right: -12px; z-index: 2; font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; color: #fff; background: var(--blue); padding: 0.12rem 0.35rem; border-radius: 6px; }
+  .secf__title { margin-top: 0.5rem; font-size: var(--fs-h3); }
+  .secf__where { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
+  .secf__controls { display: grid; gap: 0.45rem; margin-top: 0.5rem; width: 100%; }
+  .secf__controls li { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); text-align: left; box-shadow: var(--sh-xs); }
+  .secf__controls :global(svg) { flex: none; color: var(--blue); }
+  .secf__out { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); text-align: center; }
+  .secf__out :global(svg) { color: var(--blue); flex: none; }
+
+</style>
+
+

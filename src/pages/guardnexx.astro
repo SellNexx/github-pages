@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import Timeline from '../components/Timeline.astro';
+import DeploymentTabs from '../components/DeploymentTabs.astro';
+import CTASection from '../components/CTASection.astro';
+import Screenshot from '../components/Screenshot.astro';
+import ScreenshotTabs from '../components/ScreenshotTabs.astro';
+import { screens } from '../data/screens';
+import ProductWindow from '../components/visuals/ProductWindow.astro';
+import TrustChain from '../components/visuals/TrustChain.astro';
+import ZtnaFlow from '../components/visuals/ZtnaFlow.astro';
+import WhiteLabelDemo from '../components/visuals/WhiteLabelDemo.astro';
+import { guardnexx as d } from '../data/guardnexx';
+import { site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'GuardNexx',
+    url: `${site.url}/guardnexx`,
+    description: d.seo.description,
+    applicationCategory: 'SecurityApplication',
+    operatingSystem: 'Windows, macOS, Linux, Android',
+    featureList: [...d.platform.items.map((p) => p.title), ...d.dataProtection.items.map((p) => p.title)],
+    publisher: { '@id': `${site.url}/#organization` },
+    brand: { '@type': 'Brand', name: 'GuardNexx' },
+  },
+];
+---
+<Base title={d.seo.title} description={d.seo.description} schema={schema} ogImage="/og/guardnexx-device-identity-data-protection.png">
+  <PageHero
+    tone="guard"
+    eyebrow={d.hero.eyebrow}
+    title={d.hero.title}
+    highlight={d.hero.highlight}
+    lead={d.hero.body}
+    primary={d.hero.primary}
+    secondary={d.hero.secondary}
+    chips={d.hero.chips}
+    crumbs={[{ label: 'Products', href: '/#products' }, { label: 'GuardNexx', href: '/guardnexx' }]}
+    showCrumbs={false}
+    stackLines
+    logo={{ src: '/guardnexx-logo.svg', alt: 'GuardNexx', width: 160, height: 21 }}
+  >
+    <ProductWindow tone="guard" label="GuardNexx security dashboard" screen={screens.guardDashboard} chips={['Identity', 'Devices', 'ZTNA', 'DLP', 'Compliance']} />
+  </PageHero>
+
+  <!-- PROBLEM -->
+  <section class="section" aria-labelledby="gn-problem">
+    <Container>
+      <div class="split">
+        <div class="stack" style="--stack:1.25rem" data-reveal>
+          <p class="eyebrow" style="color:var(--green)">{d.problem.eyebrow}</p>
+          <h2 class="h2" id="gn-problem">{d.problem.title}</h2>
+          <ul class="lines" role="list">{d.problem.lines.map((l) => <li>{l}</li>)}</ul>
+          <p class="punch">{d.problem.punch}</p>
+          <p class="lead">{d.problem.resolve}</p>
+        </div>
+        <div data-reveal="scale"><TrustChain chain={d.problem.chain} /></div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- PLATFORM -->
+  <section class="section section--soft section--lined" id="platform" aria-labelledby="gn-platform">
+    <Container>
+      <SectionHeader eyebrow={d.platform.eyebrow} title={d.platform.title} lead={d.platform.lead} id="gn-platform" tone="guard" />
+      <div class="grid grid-3 grid-3-fixed" data-stagger>
+        {d.platform.items.map((p, i) => <CapabilityCard title={p.title} description={p.description} icon={p.icon} index={i + 1} tone="guard" />)}
+      </div>
+    </Container>
+  </section>
+
+  <!-- DEVICE MANAGEMENT -->
+  <section class="section" id="device-management" aria-labelledby="gn-dev">
+    <Container>
+      <SectionHeader eyebrow={d.devices.eyebrow} title={d.devices.title} lead={d.devices.lead} id="gn-dev" tone="guard">
+        <ul class="os" role="list" aria-label="Supported platforms">{d.devices.platforms.map((p) => <li>{p}</li>)}</ul>
+      </SectionHeader>
+      <ul class="devfeat" role="list" data-stagger>
+        {d.devices.features.map((f) => (
+          <li class="devfeat__item tone-guard spotlight">
+            <span class="icon-tile"><Icon name={f.icon} size={18} /></span>{f.label}
+          </li>
+        ))}
+      </ul>
+      <div class="dev-shot" data-reveal="scale">
+        <Screenshot screen={screens.guardDevices} sizes="(min-width: 1240px) 1240px, 100vw" />
+      </div>
+    </Container>
+  </section>
+
+  <!-- ZERO TRUST -->
+  <section class="section section--soft section--lined" id="zero-trust" aria-labelledby="gn-zt">
+    <Container>
+      <SectionHeader eyebrow={d.zeroTrust.eyebrow} title={d.zeroTrust.title} lead={d.zeroTrust.body} id="gn-zt" tone="guard" />
+      <ul class="zt-chips" role="list" data-stagger>
+        {d.zeroTrust.features.map((f) => <li><Icon name={f.icon} size={16} />{f.label}</li>)}
+      </ul>
+      <div class="zt-grid">
+        <div data-reveal="scale"><ZtnaFlow checks={d.zeroTrust.checks} /></div>
+        <div class="vs" data-reveal>
+          <div class="vs__col vs__col--old">
+            <p>{d.zeroTrust.vpn.label}</p>
+            <ul role="list">{d.zeroTrust.vpn.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div class="vs__col vs__col--new">
+            <p>{d.zeroTrust.ztna.label}</p>
+            <ul role="list">{d.zeroTrust.ztna.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- DATA PROTECTION -->
+  <section class="section" id="data-protection" aria-labelledby="gn-dp">
+    <Container>
+      <SectionHeader eyebrow={d.dataProtection.eyebrow} title={d.dataProtection.title} lead={d.dataProtection.lead} id="gn-dp" tone="guard" />
+      <div class="grid grid-4 grid-4-fixed" data-stagger>
+        {d.dataProtection.items.map((c) => <FeatureCard title={c.title} description={c.description} icon={c.icon} tone="guard" />)}
+      </div>
+    </Container>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="section section--tint section--lined" id="compliance" aria-labelledby="gn-comp">
+    <Container>
+      <SectionHeader eyebrow={d.compliance.eyebrow} title={d.compliance.title} lead={d.compliance.body} id="gn-comp" tone="indigo">
+        <ul class="regs" role="list" aria-label="Data protection frameworks the workflows are designed around">
+          {d.compliance.regs.map((r) => <li>{r}</li>)}
+        </ul>
+        <p class="comp__note">{d.compliance.note}</p>
+      </SectionHeader>
+      <div class="comp__grid" data-stagger>
+        {d.compliance.items.map((c) => <FeatureCard title={c.title} description={c.description} icon={c.icon} tone="indigo" variant="compact" />)}
+      </div>
+    </Container>
+  </section>
+
+  <!-- AUTONOMOUS DEFENSE -->
+  <section class="section" id="autonomous-defense" aria-labelledby="gn-def">
+    <Container>
+      <SectionHeader eyebrow={d.defense.eyebrow} title={d.defense.title} lead={d.defense.lead} id="gn-def" tone="guard">
+        <ol class="loop" role="list" aria-label="Continuous cycle" data-loop>
+          {d.defense.loop.map((l, i) => (
+            <li style={`--i:${i}`}><Icon name={l.icon} size={16} />{l.label}</li>
+          ))}
+        </ol>
+      </SectionHeader>
+      <div data-reveal>
+        <ScreenshotTabs tone="guard" label="GuardNexx autonomous defense" items={d.defense.tour.map((t) => ({ ...t, screen: screens[t.screen as keyof typeof screens] }))} />
+      </div>
+    </Container>
+  </section>
+
+  <!-- DEPLOYMENT -->
+  <section class="section section--soft section--lined" id="deployment" aria-labelledby="gn-deploy">
+    <Container>
+      <SectionHeader eyebrow={d.deployment.eyebrow} title={d.deployment.title} lead={d.deployment.lead} id="gn-deploy" tone="guard" />
+      <div data-reveal><DeploymentTabs models={d.deployment.models} /></div>
+    </Container>
+  </section>
+
+  <!-- WHITE LABEL -->
+  <section class="section" id="white-label" aria-labelledby="gn-wl">
+    <Container>
+      <SectionHeader eyebrow={d.whiteLabel.eyebrow} title={d.whiteLabel.title} lead={d.whiteLabel.body} id="gn-wl" tone="indigo">
+        <ul class="wl-list" role="list">
+          {d.whiteLabel.items.map((i) => <li><Icon name="check" size={14} stroke={2.4} />{i}</li>)}
+        </ul>
+        <p class="wl-sub"><Icon name="building" size={18} />{d.whiteLabel.sub}</p>
+      </SectionHeader>
+      <div class="wl-demo" data-reveal="scale"><WhiteLabelDemo /></div>
+    </Container>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section section--soft section--lined" aria-labelledby="gn-ind">
+    <Container>
+      <SectionHeader eyebrow={d.industries.eyebrow} title={d.industries.title} lead={d.industries.lead} id="gn-ind" tone="guard" />
+      <ul class="ind" role="list" data-stagger>
+        {d.industries.items.map((i) => (
+          <li class="ind__item tone-guard"><span class="icon-tile"><Icon name={i.icon} size={18} /></span>{i.label}</li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+
+  <!-- IMPLEMENTATION -->
+  <section class="section" id="implementation" aria-labelledby="gn-impl">
+    <Container>
+      <SectionHeader eyebrow={d.implementation.eyebrow} title={d.implementation.title} lead={d.implementation.lead} id="gn-impl" tone="guard" />
+      <Timeline phases={d.implementation.phases} tone="guard" />
+      <p class="impl-note">{d.implementation.note}</p>
+    </Container>
+  </section>
+
+  <CTASection tone="guard" title={d.cta.title} body={d.cta.body} primary={d.cta.primary} secondary={d.cta.secondary} />
+</Base>
+
+<style>
+  .lines { display: grid; gap: 0.35rem; }
+  .lines li { font-size: var(--fs-md); color: var(--text); padding-left: 1.25rem; position: relative; }
+  .lines li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 8px; height: 2px; background: var(--green-500); }
+  .punch { font-size: var(--fs-lg); font-weight: 650; color: var(--ink); }
+
+  .os { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .os li { padding: 0.35rem 0.85rem; border-radius: var(--r-pill); background: var(--green-50); color: var(--green); font-weight: 650; font-size: 0.875rem; border: 1px solid var(--blue-200); }
+  .devfeat { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; }
+  @media (min-width: 1024px) { .devfeat { grid-template-columns: repeat(3, 1fr); } }
+  .devfeat__item { position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 0.9rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s; }
+  .devfeat__item .icon-tile { width: 34px; height: 34px; border-radius: 10px; }
+  .devfeat__item:hover { transform: translateY(-2px); border-color: var(--blue-200); box-shadow: var(--sh-sm); }
+  .devfeat__item:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
+  .dev-shot { margin-top: var(--sh-gap); }
+  /* crop the devices screen to its populated top area */
+  .dev-shot :global(img) { aspect-ratio: 2880 / 1150; object-fit: cover; object-position: left top; }
+  @media (max-width: 640px) { .dev-shot :global(.ph__body) { aspect-ratio: 4/3 !important; } }
+
+  .zt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: calc(var(--sh-gap) * -0.5) auto var(--sh-gap); }
+  .zt-chips li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 0.9375rem; color: var(--ink-2); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease-spring), border-color 0.3s; }
+  .zt-chips li :global(svg) { color: var(--green); }
+  .zt-chips li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--green-500) 40%, var(--line)); }
+  .zt-grid { display: grid; gap: 1rem; align-items: stretch; }
+  @media (min-width: 960px) { .zt-grid { grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; } .zt-grid .vs { grid-template-columns: 1fr; } }
+  .zt-grid > div:first-child { display: grid; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .vs__col { padding: 1.25rem; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; }
+  .vs__col p { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .vs__col ul { display: grid; gap: 0.4rem; font-size: 0.8125rem; }
+  .vs__col li { padding-left: 1rem; position: relative; }
+  .vs__col li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; }
+  .vs__col--old { background: var(--bg-soft); color: var(--muted); }
+  .vs__col--old p { color: var(--muted); }
+  .vs__col--old li::before { background: var(--faint); }
+  .vs__col--new { border-color: var(--blue-200); color: var(--ink-2); }
+  .vs__col--new p { color: var(--green); }
+  .vs__col--new li::before { background: var(--green-500); }
+  @media (max-width: 420px) { .vs { grid-template-columns: 1fr; } }
+
+  .regs { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+  .regs li { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: 0.02em; color: var(--indigo); padding: 0.55rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid color-mix(in srgb, var(--indigo) 20%, transparent); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease-spring); }
+  .regs li:hover { transform: translateY(-3px) rotate(-2deg); }
+  .comp__note { font-size: 0.8125rem; color: var(--muted); }
+  .comp__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .comp__grid > :global(*) { flex: 1 1 300px; max-width: calc((100% - 2rem) / 3); }
+  @media (max-width: 1023px) { .comp__grid > :global(*) { max-width: calc((100% - 1rem) / 2); } }
+  @media (max-width: 640px) { .comp__grid > :global(*) { max-width: 100%; } }
+
+  .loop { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .loop li { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); font-weight: 650; font-size: 0.875rem; color: var(--ink-2); animation: loopOn 4.5s ease infinite; animation-delay: calc(var(--i) * 1.5s); }
+  .loop li :global(svg) { color: var(--green); }
+  .loop li + li::before { content: ''; position: absolute; left: -0.5rem; top: 50%; width: 0.5rem; height: 1px; background: var(--line-2); }
+  @keyframes loopOn { 0%, 34%, 100% { border-color: var(--line); background: #fff; } 6%, 28% { border-color: color-mix(in srgb, var(--green-500) 45%, #fff); background: var(--green-50); } }
+
+  .wl-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .wl-demo { max-width: 760px; margin-inline: auto; }
+  .wl-list li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem; border-radius: var(--r-pill); background: var(--indigo-50); color: var(--indigo); font-weight: 650; font-size: 0.875rem; }
+  .wl-sub { display: flex; gap: 0.6rem; align-items: center; justify-content: center; font-weight: 600; color: var(--ink-2); }
+
+  .ind { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.75rem; }
+  @media (min-width: 1100px) { .ind { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .ind__item { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); font-weight: 650; color: var(--ink); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; }
+  .ind__item .icon-tile { width: 36px; height: 36px; border-radius: 10px; }
+  .ind__item:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: var(--blue-200); }
+  .ind__item:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
+
+  .impl-note { margin-top: 1.5rem; text-align: center; font-size: 0.8125rem; color: var(--muted); }
+
+</style>

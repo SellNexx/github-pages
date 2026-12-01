@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Placeholder from '../components/Placeholder.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import ProductSpotlight from '../components/ProductSpotlight.astro';
+import { screens } from '../data/screens';
+import { hrnexx as d } from '../data/pages';
+import { home } from '../data/home';
+const live = home.portfolio.products.filter((p) => !p.soon);
+---
+<Base title={d.seo.title} description={d.seo.description} ogImage="/og/hrnexx-workforce-management.png">
+  <section class="soon" aria-labelledby="hr-title" data-parallax>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="soon__glow" aria-hidden="true"></div>
+    <Container>
+      <Breadcrumbs items={[{ label: 'Products', href: '/#products' }, { label: 'HRNexx', href: '/hrnexx' }]} visible={false} />
+      <div class="soon__grid">
+        <div class="soon__copy">
+          <span class="badge badge--soon soon__badge"><span class="soon__dot"></span>{d.badge}</span>
+          <h1 class="soon__title" id="hr-title">
+            {'HRNexx'.split('').map((c, i) => <span class="soon__ch" style={`--i:${i}`}>{c}</span>)}
+          </h1>
+          <p class="soon__sub">{d.subtitle}</p>
+          <p class="lead">{d.body}</p>
+          <div class="btn-row btn-row--stack-mobile">
+            <Button href="#waitlist" variant="primary" size="lg" arrow magnetic>{d.cta}</Button>
+            <Button href="/#products" variant="secondary" size="lg">Explore available products</Button>
+          </div>
+          <p class="soon__pillar"><span></span>The <strong>Manage</strong> pillar of the SellNexx portfolio</p>
+        </div>
+        <div class="soon__visual">
+          <div class="soon__orbit" aria-hidden="true" data-loop><span></span><span></span><i></i></div>
+          <Placeholder label="HRNexx coming soon visual" note="Replace with actual illustration" ratio="1/1" tone="hr" icon="users" />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section" id="waitlist" aria-labelledby="wl-title">
+    <Container narrow>
+      <div class="wl card" data-reveal="scale">
+        <div class="wl__head">
+          <span class="icon-tile tone-hr"><Icon name="bell" size={22} /></span>
+          <h2 class="h2 wl__title" id="wl-title">{d.waitlist.title}</h2>
+          <p class="lead">{d.waitlist.body}</p>
+        </div>
+        <InquiryForm
+          formName="hrnexx-waitlist"
+          subject="HRNexx waitlist"
+          submitLabel={d.cta}
+          tone="hr"
+          fields={[
+            { name: 'name', label: 'Name', required: true, autocomplete: 'name' },
+            { name: 'email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
+            { name: 'company', label: 'Company', autocomplete: 'organization' },
+            { name: 'role', label: 'Role', autocomplete: 'organization-title' },
+          ]}
+        />
+      </div>
+    </Container>
+  </section>
+
+  <section class="section section--soft section--lined" aria-labelledby="hr-related">
+    <Container>
+      <SectionHeader title={d.related.title} lead={d.related.lead} id="hr-related" />
+      <div class="grid grid-2 grid-2-fixed" data-stagger>
+        {live.map((p) => (
+          <ProductSpotlight
+            name={p.name} pillar={p.pillar} subtitle={p.subtitle} description={p.description} tags={p.tags}
+            tone={p.tone as 'net' | 'guard'} icon={p.icon}
+            logo={p.tone === 'net' ? { src: '/nettnexx-logo.svg', width: 133, height: 20 } : { src: '/guardnexx-logo.svg', width: 160, height: 21 }}
+            screen={p.tone === 'net' ? screens.netDashboard : screens.guardDashboard}
+            cta={p.cta}
+            secondary={{ label: 'Request a demo', href: `/contact?product=${p.name.toLowerCase()}` }}
+          />
+        ))}
+      </div>
+    </Container>
+  </section>
+</Base>
+
+<style>
+  .soon { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) clamp(4rem, 3rem + 4vw, 7rem); background: linear-gradient(180deg, #fff, var(--bg-soft)); border-bottom: 1px solid var(--line); }
+  .soon__glow { position: absolute; width: 900px; height: 900px; right: -260px; top: -380px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 16%, transparent), transparent 62%); pointer-events: none; }
+  .soon__grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .soon__grid { grid-template-columns: 1.1fr 0.9fr; } }
+  .soon__copy { display: grid; gap: 1.35rem; justify-items: start; }
+  .soon__badge { font-size: 0.75rem; padding: 0.4rem 0.8rem; animation: fadeUp 0.7s var(--ease) both; }
+  .soon__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-500); animation: blink 1.6s ease-in-out infinite; }
+  .soon__title { font-size: clamp(3.5rem, 2rem + 7vw, 7.5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.95; }
+  .soon__ch { display: inline-block; animation: wordIn 0.9s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 100ms); }
+  .soon__ch:nth-child(n + 3) { color: var(--amber); }
+  .soon__sub { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); color: var(--ink); letter-spacing: -0.025em; animation: fadeUp 0.8s var(--ease) 0.4s both; }
+  .soon__copy .lead { max-width: 34em; animation: fadeUp 0.8s var(--ease) 0.5s both; }
+  .soon__copy .btn-row { animation: fadeUp 0.8s var(--ease) 0.6s both; }
+  .soon__pillar { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+  .soon__pillar span { width: 10px; height: 10px; border-radius: 3px; background: var(--amber-500); }
+  .soon__visual { position: relative; max-width: 460px; width: 100%; margin-inline: auto; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px); transition: translate 0.6s var(--ease); animation: fadeUp 1s var(--ease) 0.3s both; }
+  .soon__orbit { position: absolute; inset: -9%; pointer-events: none; }
+  .soon__orbit span { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--blue-200); animation: spin 50s linear infinite; }
+  .soon__orbit span + span { inset: 8%; border-style: solid; border-color: var(--blue-100); animation-direction: reverse; animation-duration: 70s; }
+  .soon__orbit i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 4px; background: var(--amber-500); box-shadow: 0 0 0 4px #fff; --r: 250px; animation: orbit 16s linear infinite; }
+  @media (max-width: 560px) { .soon__orbit i { --r: 46vw; } }
+  .soon__visual :global(.ph) { border-radius: 32px; }
+
+  .wl { padding: clamp(1.75rem, 1rem + 3vw, 3rem); border-radius: var(--r-xl); box-shadow: var(--sh-lg); }
+  .wl__head { display: grid; gap: 0.75rem; justify-items: start; margin-bottom: 2rem; }
+  .wl__title { font-size: var(--fs-h2); }
+
+  .related-title { text-align: center; margin-bottom: var(--sh-gap); font-size: var(--fs-h2); }
+</style>

@@ -1,0 +1,30 @@
+---
+// Responsive product screenshot with optional window chrome.
+import type { Screen } from '../data/screens';
+interface Props { screen: Screen; frame?: boolean; eager?: boolean; sizes?: string; class?: string; crop?: boolean }
+const { screen, frame = true, eager = false, sizes = '(min-width: 1024px) 640px, 100vw', class: className, crop = false } = Astro.props;
+const srcset = `${screen.src}-800.webp 800w, ${screen.src}-1600.webp 1600w`;
+---
+<figure class:list={['shot', { 'shot--frame': frame, 'shot--crop': crop }, className]}>
+  {frame && <div class="shot__chrome" aria-hidden="true"><span></span><span></span><span></span></div>}
+  <img
+    src={`${screen.src}-1600.webp`}
+    srcset={srcset}
+    sizes={sizes}
+    width={screen.width}
+    height={screen.height}
+    alt={screen.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+</figure>
+<style>
+  .shot { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-lg); }
+  .shot__chrome { display: flex; gap: 6px; padding: 0.6rem 0.85rem; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .shot__chrome span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .shot__chrome span:nth-child(1) { background: #ff5f57; } .shot__chrome span:nth-child(2) { background: #febc2e; } .shot__chrome span:nth-child(3) { background: #28c840; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot--crop { height: 100%; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .shot--crop img { height: 100%; object-fit: cover; object-position: left top; transition: transform 0.8s var(--ease); transform-origin: left top; }
+</style>

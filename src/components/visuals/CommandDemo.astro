@@ -1,0 +1,50 @@
+---
+// Illustrative propose-and-approve workflow for the AI Command Assistant.
+import Icon from '../Icon.astro';
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+---
+<div class="cmd" data-typer-stage aria-label="Illustration of the AI Command Assistant propose-and-approve workflow" role="img">
+  <div class="cmd__bar" aria-hidden="true"><span></span><span></span><span></span><em>Command Assistant · illustrative</em></div>
+  <div class="cmd__body" aria-hidden="true">
+    <div class="cmd__input" data-typer={JSON.stringify(lines)}>
+      <Icon name="sparkles" size={18} />
+      <span class="cmd__text"><span data-typer-out>{lines[0]}</span><i class="cmd__caret"></i></span>
+    </div>
+    <div class="cmd__proposal">
+      <div class="cmd__p-head"><span class="cmd__badge">Proposed action</span><span class="skel" style="width:30%"></span></div>
+      <span class="skel" style="width:88%"></span>
+      <span class="skel" style="width:64%"></span>
+      <div class="cmd__actions">
+        <span class="cmd__btn cmd__btn--ghost">Reject</span>
+        <span class="cmd__btn cmd__btn--primary"><span class="cmd__approve">Approve</span><span class="cmd__approved"><Icon name="check" size={14} stroke={2.6} /> Approved</span></span>
+      </div>
+    </div>
+    <div class="cmd__audit"><Icon name="clipboardCheck" size={15} /><span>Decision recorded to audit trail</span></div>
+  </div>
+</div>
+<style>
+  .cmd { border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-lg); overflow: hidden; }
+  .cmd__bar { display: flex; align-items: center; gap: 6px; padding: 0.7rem 0.9rem; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .cmd__bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .cmd__bar em { margin-left: auto; font-style: normal; font-size: 0.6875rem; color: var(--faint); font-weight: 600; letter-spacing: 0.04em; }
+  .cmd__body { display: grid; gap: 0.9rem; padding: 1.25rem; min-height: 290px; align-content: start; }
+  .cmd__input { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--blue-100); background: var(--blue-50); color: var(--blue); }
+  .cmd__input :global(svg) { flex: none; margin-top: 2px; }
+  .cmd__text { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink); line-height: 1.55; min-height: 2.5em; }
+  .cmd__caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 2px; vertical-align: text-bottom; background: var(--blue); animation: blink 1s steps(1) infinite; }
+  .cmd__proposal { display: grid; gap: 0.6rem; padding: 1rem; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: var(--sh-sm); opacity: 0.25; transform: translateY(6px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+  .cmd.is-proposed .cmd__proposal { opacity: 1; transform: none; }
+  .cmd__p-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .cmd__badge { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); background: var(--amber-50); padding: 0.2rem 0.5rem; border-radius: 6px; }
+  .cmd__actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.25rem; }
+  .cmd__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 0.9rem; border-radius: 8px; font-size: 0.8125rem; font-weight: 650; overflow: hidden; }
+  .cmd__btn--ghost { border: 1px solid var(--line); color: var(--muted); }
+  .cmd__btn--primary { background: var(--blue); color: #fff; min-width: 108px; transition: background 0.4s; }
+  .cmd.is-proposed:not(.is-approved) .cmd__btn--primary { animation: approvePulse 1.2s ease-in-out infinite; }
+  @keyframes approvePulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 18%, transparent); } }
+  .cmd__approved { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.3rem; background: var(--green-500); transform: translateY(100%); transition: transform 0.4s var(--ease-spring); }
+  .cmd.is-approved .cmd__approved { transform: none; }
+  .cmd__audit { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--green); opacity: 0; transform: translateY(4px); transition: opacity 0.4s, transform 0.4s var(--ease); }
+  .cmd.is-approved .cmd__audit { opacity: 1; transform: none; }
+</style>

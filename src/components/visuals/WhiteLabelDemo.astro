@@ -1,0 +1,71 @@
+---
+// Interactive white-label preview: swatches recolor a neutral mock portal.
+const swatches = [
+  { name: 'SellNexx Purple', color: '#7c3aed' },
+  { name: 'Deep Violet', color: '#5b21b6' },
+  { name: 'Plum', color: '#86198f' },
+  { name: 'Midnight', color: '#1a1033' },
+];
+---
+<div class="wl" data-wl style={`--wl:${swatches[0].color}`}>
+  <div class="wl__frame" role="img" aria-label="Illustrative white-labelled portal using a partner's own domain, logo and colors">
+    <div class="wl__bar" aria-hidden="true"><span></span><span></span><span></span><div class="wl__url">portal.<b>yourbrand</b>.com</div></div>
+    <div class="wl__app" aria-hidden="true">
+      <aside class="wl__side">
+        <div class="wl__logo"><span></span>Your Logo</div>
+        {Array.from({ length: 5 }).map((_, i) => <i class:list={{ on: i === 0 }}></i>)}
+      </aside>
+      <div class="wl__main">
+        <div class="wl__hdr"><span class="skel" style="width:40%"></span><span class="wl__btn">Action</span></div>
+        <div class="wl__cards">{Array.from({ length: 3 }).map(() => <div><span class="wl__chip"></span><span class="skel" style="width:70%"></span><span class="skel" style="width:45%"></span></div>)}</div>
+        <div class="wl__chart">{[40, 65, 50, 80, 58, 72, 90].map((h, i) => <span style={`height:${h}%; --i:${i}`}></span>)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="wl__controls">
+    <span class="wl__ctl-label" id="wl-label">Try a brand color</span>
+    <div class="wl__swatches" role="radiogroup" aria-labelledby="wl-label">
+      {swatches.map((s, i) => (
+        <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} aria-label={s.name} data-color={s.color} style={`--c:${s.color}`}></button>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wl]').forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-color]');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      root.style.setProperty('--wl', b.dataset.color!);
+      btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    }));
+  });
+</script>
+<style>
+  .wl { display: grid; gap: 1rem; }
+  .wl__frame { border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-lg); overflow: hidden; }
+  .wl__bar { display: flex; align-items: center; gap: 6px; padding: 0.65rem 0.85rem; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .wl__bar > span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .wl__url { margin-left: 0.75rem; padding: 0.2rem 0.7rem; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); }
+  .wl__url b { color: var(--wl); font-weight: 700; transition: color 0.4s; }
+  .wl__app { display: grid; grid-template-columns: 130px 1fr; min-height: 250px; }
+  .wl__side { display: grid; align-content: start; gap: 8px; padding: 12px; border-right: 1px solid var(--line); }
+  .wl__logo { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .wl__logo span { width: 18px; height: 18px; border-radius: 6px; background: var(--wl); transition: background 0.4s; }
+  .wl__side i { height: 18px; border-radius: 6px; background: var(--bg-soft); }
+  .wl__side i.on { background: color-mix(in srgb, var(--wl) 14%, #fff); transition: background 0.4s; }
+  .wl__main { display: grid; gap: 10px; padding: 12px; align-content: start; }
+  .wl__hdr { display: flex; justify-content: space-between; align-items: center; }
+  .wl__btn { font-size: 0.6875rem; font-weight: 700; color: #fff; background: var(--wl); padding: 0.3rem 0.7rem; border-radius: 7px; transition: background 0.4s; }
+  .wl__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .wl__cards > div { display: grid; gap: 6px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); }
+  .wl__chip { width: 18px; height: 18px; border-radius: 6px; background: color-mix(in srgb, var(--wl) 16%, #fff); transition: background 0.4s; }
+  .wl__chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); }
+  .wl__chart span { flex: 1; border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--wl) 70%, #fff); transition: background 0.4s, height 0.5s var(--ease); }
+  .wl__controls { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+  .wl__ctl-label { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+  .wl__swatches { display: flex; gap: 0.5rem; }
+  .wl__swatches button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; transition: transform 0.25s var(--ease-spring), box-shadow 0.25s; }
+  .wl__swatches button:hover { transform: scale(1.12); }
+  .wl__swatches button[aria-checked='true'] { box-shadow: 0 0 0 2px var(--c); transform: scale(1.08); }
+  @media (max-width: 480px) { .wl__app { grid-template-columns: 90px 1fr; } .wl__cards { grid-template-columns: 1fr 1fr; } .wl__cards > div:nth-child(3) { display: none; } }
+</style>

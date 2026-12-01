@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Page not found | SellNexx" description="The page you were looking for could not be found." noindex>
+  <section class="nf">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <Container narrow>
+      <p class="nf__code" aria-hidden="true">404</p>
+      <h1 class="h2">This page could not be found.</h1>
+      <p class="lead">The link may be out of date, or the page may have moved.</p>
+      <div class="btn-row btn-row--stack-mobile" style="justify-content:center">
+        <Button href="/" variant="primary" arrow>Back to home</Button>
+        <Button href="/contact" variant="secondary">Contact us</Button>
+      </div>
+    </Container>
+  </section>
+</Base>
+<style>
+  .nf { position: relative; text-align: center; padding-block: clamp(5rem, 4rem + 6vw, 9rem); }
+  .nf :global(.container) { position: relative; display: grid; gap: 1.25rem; justify-items: center; }
+  .nf__code { font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 3rem + 10vw, 10rem); line-height: 1; letter-spacing: -0.06em; background: linear-gradient(100deg, var(--blue), var(--indigo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>

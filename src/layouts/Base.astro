@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import DesignSwitcher from '../components/DesignSwitcher.astro';
+import { site } from '../data/site';
+const { design } = site;
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  /** Extra JSON-LD objects for this page (Organization is always included). */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Color theme for this page. Defaults to site.design.theme (Royal Purple for SellNexx pages). */
+  theme?: 'blue' | 'indigo' | 'purple';
+}
+
+const { title, description, ogImage = site.defaultOgImage, ogType = 'website', schema = [], noindex = false, theme = design.theme } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const canonical = new URL(path, site.url).href;
+const ogImageUrl = new URL(ogImage, site.url).href;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  logo: new URL(site.logoPng, site.url).href,
+  image: new URL(site.defaultOgImage, site.url).href,
+  description: site.description,
+  slogan: site.tagline,
+  email: site.salesEmail,
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.salesEmail }],
+  brand: [
+    { '@type': 'Brand', name: 'NettNexx' },
+    { '@type': 'Brand', name: 'GuardNexx' },
+    { '@type': 'Brand', name: 'HRNexx' },
+  ],
+};
+const jsonLd = [organization, ...schema];
+---
+<!doctype html>
+<html lang="en" data-sn-theme={theme} data-btn={String(design.button)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content={site.name} />
+
+    <!-- Favicons: SVG for modern browsers, ICO/PNG fallbacks, Apple touch icon, web manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType === 'product' ? 'website' : ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Social -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
+
+    {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+
+    <!-- Enables reveal-on-scroll styles only when JS runs (no hidden content without JS). -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {design.showSwitcher && (
+      <script is:inline>
+        try {
+          var d = JSON.parse(localStorage.getItem('snx-design') || '{}'), h = document.documentElement;
+          ['btn'].forEach(function (k) { if (d[k]) h.setAttribute('data-' + k, d[k]); });
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {design.showSwitcher && <DesignSwitcher />}
+    <script>
+      import '../scripts/interactions.ts';
+    </script>
+  </body>
+</html>

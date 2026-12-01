@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { about as d } from '../data/pages';
+import { home } from '../data/home';
+import { site } from '../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: d.seo.title, url: `${site.url}/about`, about: { '@id': `${site.url}/#organization` } }];
+---
+<Base title={d.seo.title} description={d.seo.description} schema={schema} ogImage="/og/about-sellnexx.png">
+  <PageHero tone="net" centered showCrumbs={false} eyebrow={d.eyebrow} title={d.title} highlight="complexity" lead={d.body[0]} crumbs={[{ label: 'About', href: '/about' }]} />
+
+  <section class="section" aria-labelledby="about-story">
+    <Container>
+      <div class="split">
+        <div class="story" data-reveal>
+          <h2 class="sr-only" id="about-story">What SellNexx does</h2>
+          {d.body.slice(1).map((p, i) => <p class:list={['story__p', { 'story__p--big': i === 0 }]}>{p}</p>)}
+        </div>
+        <div class="arch" data-reveal="scale" role="img" aria-label="SellNexx product architecture: NettNexx operates, GuardNexx protects, HRNexx manages (coming soon)">
+          <div class="arch__top" aria-hidden="true">
+            <img src={site.logo} alt="" width="130" height="21" loading="lazy" />
+            <span>Enterprise Software Platform</span>
+          </div>
+          <ul class="arch__list" role="list" aria-hidden="true">
+            {home.portfolio.products.map((p) => (
+              <li class={`tone-${p.tone}`}>
+                <a href={p.cta.href.split('#')[0]} tabindex="-1">
+                  <span class="icon-tile"><Icon name={p.icon} size={20} /></span>
+                  <span class="arch__name">{p.name}{p.soon && <span class="badge badge--soon">Soon</span>}</span>
+                  <span class="arch__pillar">{p.pillar}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section section--soft section--lined" aria-labelledby="beliefs">
+    <Container>
+      <SectionHeader eyebrow={d.beliefs.eyebrow} title={d.beliefs.title} lead={d.beliefs.lead} id="beliefs" tone="indigo" />
+      <div class="grid grid-4 grid-4-fixed" data-stagger>
+        {d.beliefs.items.map((b) => <FeatureCard title={b.title} description={b.description} icon={b.icon} tone={b.tone as any} />)}
+      </div>
+    </Container>
+  </section>
+
+  <section class="section" aria-labelledby="principles">
+    <Container>
+      <SectionHeader eyebrow={d.principles.eyebrow} title={d.principles.title} lead={d.principles.lead} id="principles" tone="indigo" />
+      <div class="grid grid-2 grid-2-fixed" data-stagger>
+        {d.principles.items.map((p, i) => <FeatureCard title={p.title} description={p.description} icon={p.icon} tone="indigo" kicker={`0${i + 1}`} />)}
+      </div>
+    </Container>
+  </section>
+
+  <CTASection title={d.cta.title} body={d.cta.body} primary={d.cta.primary} secondary={d.cta.secondary} />
+</Base>
+<style>
+  .story { display: grid; gap: 1.5rem; }
+  .story__p { font-size: var(--fs-lg); line-height: 1.7; }
+  .story__p--big { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.03em; color: var(--ink); }
+  .arch { padding: 1.5rem; border-radius: var(--r-xl); background: linear-gradient(180deg, var(--bg-soft), #fff); border: 1px solid var(--line); box-shadow: var(--sh-md); }
+  .arch__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); }
+  .arch__top img { height: 21px; width: auto; }
+  .arch__top span { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+  .arch__list { display: grid; gap: 0.6rem; margin-top: 1.5rem; padding-left: 1.25rem; border-left: 2px dashed var(--line-2); margin-left: 1rem; }
+  .arch__list a { display: flex; align-items: center; gap: 0.6rem 0.85rem; flex-wrap: wrap; padding: 0.9rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); transition: transform 0.3s var(--ease), border-color 0.3s; }
+  .arch__list a:hover { transform: translateX(5px); border-color: var(--line-2); }
+  .arch__name { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 800; color: var(--ink); }
+  .arch__pillar { margin-left: auto; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+</style>

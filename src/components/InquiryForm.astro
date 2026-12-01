@@ -1,0 +1,171 @@
+---
+// Accessible inquiry / waitlist form. Sends submissions to site.formEndpoint (the SellNexx
+// Google Sheet via Google Apps Script); if no endpoint is set, opens a pre-filled email instead.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+type Field = { name: string; label: string; type?: 'text' | 'email' | 'textarea' | 'select'; required?: boolean; autocomplete?: string; options?: string[]; placeholder?: string; full?: boolean };
+interface Props { fields: Field[]; submitLabel: string; formName: string; subject: string; tone?: 'net' | 'guard' | 'hr' }
+const { fields, submitLabel, formName, subject, tone = 'net' } = Astro.props;
+const id = (n: string) => `${formName}-${n}`;
+---
+<form class:list={['form', `tone-${tone}`]} data-form={formName} data-endpoint={site.formEndpoint} data-mailto={site.salesEmail} data-subject={subject} novalidate>
+  <div class="form__grid">
+    {fields.map((f) => (
+      <div class:list={['field', { 'field--full': f.full || f.type === 'textarea' }]}>
+        <label for={id(f.name)}>{f.label}{f.required ? <span class="req" aria-hidden="true">*</span> : <span class="opt">Optional</span>}</label>
+        {f.type === 'textarea' ? (
+          <textarea id={id(f.name)} name={f.name} rows="5" required={f.required} placeholder={f.placeholder} aria-describedby={`${id(f.name)}-err`}></textarea>
+        ) : f.type === 'select' ? (
+          <div class="select">
+            <select id={id(f.name)} name={f.name} required={f.required} aria-describedby={`${id(f.name)}-err`}>
+              <option value="">Select…</option>
+              {f.options?.map((o) => <option value={o}>{o}</option>)}
+            </select>
+            <Icon name="chevronDown" size={16} />
+          </div>
+        ) : (
+          <input id={id(f.name)} name={f.name} type={f.type ?? 'text'} required={f.required} autocomplete={f.autocomplete} placeholder={f.placeholder} aria-describedby={`${id(f.name)}-err`} />
+        )}
+        <p class="field__err" id={`${id(f.name)}-err`} aria-live="polite"></p>
+      </div>
+    ))}
+  </div>
+  <div class="form__foot">
+    <button type="submit" class="btn btn--primary btn--lg form__submit">
+      <span class="form__label">{submitLabel}</span>
+      <span class="form__spinner" aria-hidden="true"></span>
+      <Icon name="arrowRight" size={18} class="btn__arrow" />
+    </button>
+    <p class="form__fine">We use your details only to respond to this request.</p>
+  </div>
+  <div class="form__status" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<script>
+  const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    // Pre-select product from ?product=netnexx etc.
+    const product = new URLSearchParams(location.search).get('product');
+    const sel = form.querySelector<HTMLSelectElement>('select[name="product"]');
+    if (product && sel) {
+      const match = Array.from(sel.options).find((o) => o.value.toLowerCase() === product.toLowerCase());
+      if (match) sel.value = match.value;
+    }
+
+    const validate = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+      const err = form.querySelector<HTMLElement>(`#${el.id}-err`);
+      let msg = '';
+      if (el.required && !el.value.trim()) msg = 'This field is required.';
+      else if (el.type === 'email' && el.value && !isEmail(el.value)) msg = 'Enter a valid work email address.';
+      el.toggleAttribute('aria-invalid', !!msg);
+      el.closest('.field')?.classList.toggle('is-valid', !msg && !!el.value.trim());
+      if (err) err.textContent = msg;
+      return !msg;
+    };
+    const controls = Array.from(form.querySelectorAll<HTMLInputElement>('input, textarea, select'));
+    controls.forEach((el) => {
+      el.addEventListener('blur', () => validate(el));
+      el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) validate(el); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form__status')!;
+      const results = controls.map(validate);
+      if (results.includes(false)) {
+        const first = controls[results.indexOf(false)];
+        first.focus();
+        form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const endpoint = form.dataset.endpoint;
+      form.classList.add('is-loading');
+      try {
+        if (endpoint) {
+          // Same field names as the previous site's demo form, so rows land in the existing sheet columns.
+          const isWaitlist = form.dataset.form === 'hrnexx-waitlist';
+          const notes = [
+            isWaitlist ? 'HRNexx waitlist sign-up' : '',
+            data.role ? `Role: ${data.role}` : '',
+            data.message || '',
+          ].filter(Boolean).join('\n');
+          const payload = {
+            fullName: data.name || '',
+            workEmail: data.email || '',
+            companyName: data.company || '',
+            product: data.product || (isWaitlist ? 'HRNexx' : 'General'),
+            notes,
+            role: data.role || '',
+            message: data.message || '',
+            source: form.dataset.form,
+            page: location.pathname,
+            submittedAt: new Date().toISOString(),
+          };
+          if (/script\.google\.com/.test(endpoint)) {
+            // Apps Script web apps don't return CORS headers: send as a simple request (no preflight).
+            await fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+          } else {
+            const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+            if (!res.ok) throw new Error(String(res.status));
+          }
+          form.reset();
+          controls.forEach((el) => { el.closest('.field')?.classList.remove('is-valid'); });
+          form.classList.add('is-sent');
+          status.innerHTML = isWaitlist
+            ? '<strong>Thank you — you are on the HRNexx waitlist.</strong> We will let you know when it is ready.'
+            : '<strong>Thank you — your request has been received.</strong> Our team will contact you shortly.';
+        } else {
+          const body = Object.entries(data).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n');
+          location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject || 'Inquiry')}&body=${encodeURIComponent(body)}`;
+          form.classList.add('is-sent');
+          status.innerHTML = `<strong>Almost done — your email app should open with your message ready to send.</strong> If it doesn't, email us at <a href="mailto:${form.dataset.mailto}">${form.dataset.mailto}</a>.`;
+        }
+      } catch {
+        status.innerHTML = `<strong>Something went wrong sending your message.</strong> Please email <a href="mailto:${form.dataset.mailto}">${form.dataset.mailto}</a>.`;
+      } finally {
+        form.classList.remove('is-loading');
+        status.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .form { display: grid; gap: 1.5rem; }
+  .form__grid { display: grid; gap: 1.1rem; }
+  @media (min-width: 640px) { .form__grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+  .field { display: grid; gap: 0.4rem; position: relative; }
+  .field label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+  .req { color: var(--blue); }
+  .opt { margin-left: auto; font-size: 0.75rem; font-weight: 500; color: var(--faint); }
+  .field input, .field textarea, .field select {
+    width: 100%; min-height: 48px; padding: 0.75rem 0.95rem; border-radius: 12px; border: 1px solid var(--line-2); background: #fff;
+    font-size: 1rem; color: var(--ink); transition: border-color 0.2s, box-shadow 0.25s var(--ease), background 0.2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field textarea { resize: vertical; min-height: 130px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+  .field input:hover, .field textarea:hover, .field select:hover { border-color: #b9c4d8; }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: var(--ring); }
+  .field [aria-invalid] { border-color: var(--red); background: #fffafa; }
+  .field [aria-invalid]:focus { box-shadow: 0 0 0 3px rgba(217,48,37,.18); }
+  .field.is-valid input, .field.is-valid select { border-color: var(--blue-200); }
+  .field__err { min-height: 0; font-size: 0.8125rem; color: var(--red); font-weight: 500; }
+  .field__err:empty { display: none; }
+  .select { position: relative; }
+  .select :global(svg) { position: absolute; right: 0.95rem; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--muted); }
+  .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .form__fine { font-size: 0.8125rem; color: var(--muted); }
+  .form__submit { min-width: 200px; }
+  .form__spinner { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin 0.8s linear infinite; }
+  .form.is-loading .form__spinner { display: inline-block; }
+  .form.is-loading .form__submit :global(.btn__arrow) { display: none; }
+  .form__status:empty { display: none; }
+  .form__status { padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--green-50); border: 1px solid var(--blue-200); color: var(--ink-2); font-size: 0.9375rem; animation: fadeUp 0.5s var(--ease); }
+  .form__status :global(a) { color: var(--blue); font-weight: 600; }
+  .form.shake .form__submit { animation: shake 0.45s var(--ease); }
+  @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  @media (max-width: 520px) { .form__submit { width: 100%; } }
+</style>

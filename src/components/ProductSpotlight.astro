@@ -1,0 +1,70 @@
+---
+// Large card for a live product: real screenshot, product logo, status, capabilities and two CTAs.
+import Icon from './Icon.astro';
+import Screenshot from './Screenshot.astro';
+import type { Screen } from '../data/screens';
+interface Props {
+  name: string;
+  pillar: string;
+  subtitle: string;
+  description: string;
+  tags?: string[];
+  tone: 'net' | 'guard';
+  icon: string;
+  logo: { src: string; width: number; height: number };
+  screen: Screen;
+  cta: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+const { name, pillar, subtitle, description, tags = [], tone, icon, logo, screen, cta, secondary } = Astro.props;
+const id = `ps-${name.toLowerCase()}`;
+---
+<article class:list={['ps card spotlight', `tone-${tone}`]} aria-labelledby={id}>
+  <a href={cta.href} class="ps__visual" tabindex="-1" aria-hidden="true">
+    <span class="ps__glow"></span>
+    <span class="ps__shot"><Screenshot screen={screen} frame={false} crop sizes="(min-width: 1024px) 600px, 100vw" /></span>
+  </a>
+  <div class="ps__body">
+    <div class="ps__meta">
+      <span class="icon-tile"><Icon name={icon} size={20} /></span>
+      <span class="ps__pillar">{pillar}</span>
+      <span class="ps__live"><i></i>Available now</span>
+    </div>
+    <h3 class="ps__name" id={id}><img src={logo.src} alt={name} width={logo.width} height={logo.height} loading="lazy" /></h3>
+    <p class="ps__subtitle">{subtitle}</p>
+    <p class="ps__desc">{description}</p>
+    {tags.length > 0 && (
+      <ul class="tag-list" aria-label={`${name} capabilities`}>
+        {tags.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    )}
+    <div class="ps__ctas">
+      <a href={cta.href} class="btn btn--primary ps__btn">{cta.label}<Icon name="arrowRight" size={16} class="btn__arrow" /></a>
+      {secondary && <a href={secondary.href} class="link-arrow ps__link">{secondary.label}<Icon name="arrowRight" size={16} /></a>}
+    </div>
+  </div>
+</article>
+<style>
+  .ps { display: flex; flex-direction: column; border-radius: var(--r-xl); height: 100%; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s; }
+  .ps:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); border-color: var(--line-2); }
+  .ps__visual { position: relative; display: block; height: clamp(240px, 22vw, 320px); overflow: hidden; background: linear-gradient(160deg, var(--tile-bg), #fff 75%); border-bottom: 1px solid var(--line); }
+  .ps__glow { position: absolute; width: 70%; aspect-ratio: 1; right: -20%; top: -40%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%); transition: transform 0.8s var(--ease); }
+  .ps:hover .ps__glow { transform: translate(-10%, 10%) scale(1.1); }
+  .ps__shot { position: absolute; left: 28px; right: -1px; top: 28px; bottom: -1px; border-radius: 14px 0 0 0; overflow: hidden; border: 1px solid var(--line); border-right: 0; border-bottom: 0; box-shadow: var(--sh-lg); background: #fff; transition: transform 0.6s var(--ease); }
+  .ps:hover .ps__shot { transform: translate(-6px, -6px); }
+  .ps:hover .ps__shot :global(img) { transform: scale(1.03); }
+  .ps__body { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); flex: 1; }
+  .ps__meta { display: flex; align-items: center; gap: 0.75rem; }
+  .ps__pillar { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .ps__live { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.7rem; border-radius: var(--r-pill); background: var(--green-50); color: var(--green); font-size: 0.75rem; font-weight: 700; border: 1px solid color-mix(in srgb, var(--green-500) 30%, transparent); }
+  .ps__live i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--green-500); }
+  .ps__live i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2s var(--ease) infinite; }
+  .ps__name { margin-top: 0.25rem; line-height: 1; }
+  .ps__name img { height: 30px; width: auto; }
+  .ps__subtitle { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: var(--ink); letter-spacing: -0.015em; }
+  .ps__desc { font-size: 0.9688rem; }
+  .ps .tag { font-size: 0.75rem; padding: 0.22rem 0.6rem; }
+  .ps__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: auto; padding-top: 0.75rem; }
+  .ps__btn { min-height: 44px; }
+  .ps__link { color: var(--accent); }
+</style>

@@ -1,0 +1,80 @@
+---
+// Review-only panel to compare color themes and section variations. Disable via site.design.showSwitcher.
+import Icon from './Icon.astro';
+const groups = [
+  { key: 'btn', label: 'CTA button style (all pages)', options: [{ v: '1', l: 'Purple', sw: ['#7c3aed', '#7c3aed'] }, { v: '2', l: 'Press', sw: ['#7c3aed', '#1a1033'] }] },
+];
+---
+<div class="ds" data-ds>
+  <button class="ds__toggle" type="button" aria-expanded="false" aria-controls="ds-panel" data-ds-toggle>
+    <Icon name="palette" size={18} /><span class="ds__label">Design options</span>
+  </button>
+  <div class="ds__panel" id="ds-panel" hidden>
+    <div class="ds__head"><strong>Design options</strong><span>Preview only</span></div>
+    {groups.map((g) => (
+      <fieldset class="ds__group">
+        <legend>{g.label}</legend>
+        <div class="ds__opts">
+          {g.options.map((o) => (
+            <label class="ds__opt">
+              <input type="radio" name={`ds-${g.key}`} value={o.v} data-key={g.key} />
+              <span>
+                {'sw' in o && o.sw && <i class="ds__sw" style={`--a:${o.sw[0]};--b:${o.sw[1]}`}></i>}
+                {o.l}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <p class="ds__hint">Royal Purple is used on SellNexx pages, Ocean Blue on NettNexx and GuardNexx. The button style applies to every page.</p>
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ds]');
+  if (root) {
+    const html = document.documentElement;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-ds-toggle]')!;
+    const panel = root.querySelector<HTMLElement>('#ds-panel')!;
+    const sync = () => root.querySelectorAll<HTMLInputElement>('input').forEach((i) => { i.checked = html.getAttribute(`data-${i.dataset.key}`) === i.value; });
+    sync();
+    toggle.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
+    root.addEventListener('change', (e) => {
+      const i = e.target as HTMLInputElement;
+      html.setAttribute(`data-${i.dataset.key}`, i.value);
+      try {
+        const d = JSON.parse(localStorage.getItem('snx-design') || '{}');
+        d[i.dataset.key!] = i.value;
+        localStorage.setItem('snx-design', JSON.stringify(d));
+      } catch {}
+      // re-trigger reveal for newly shown variants
+    });
+  }
+</script>
+<style>
+  .ds { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; gap: 0.6rem; justify-items: end; }
+  .ds__toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 650; font-size: 0.875rem; box-shadow: var(--sh-lg); cursor: pointer; transition: transform 0.25s var(--ease), border-color 0.2s; order: 2; }
+  @media (max-width: 640px) { .ds__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ds__toggle { width: 48px; height: 48px; padding: 0; justify-content: center; } }
+  .ds__toggle:hover { transform: translateY(-2px); border-color: var(--line-2); }
+  .ds__toggle :global(svg) { color: var(--blue); }
+  .ds__panel { order: 1; width: min(300px, calc(100vw - 32px)); padding: 1rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-lg); display: grid; gap: 0.9rem; animation: fadeUp 0.3s var(--ease); }
+  .ds__head { display: flex; justify-content: space-between; align-items: baseline; }
+  .ds__head strong { color: var(--ink); font-size: 0.9375rem; }
+  .ds__head span { font-size: 0.75rem; color: var(--muted); }
+  .ds__group { border: 0; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .ds__group legend { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 0.45rem; padding: 0; }
+  .ds__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 0.4rem; }
+  .ds__opt { position: relative; cursor: pointer; }
+  .ds__opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .ds__opt span { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 38px; padding: 0.4rem 0.5rem; border-radius: 10px; border: 1px solid var(--line); font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); transition: border-color 0.2s, background 0.2s, color 0.2s; text-align: center; }
+  .ds__opt:hover span { border-color: var(--line-2); }
+  .ds__opt input:checked + span { border-color: var(--blue); background: var(--blue-50); color: var(--blue-600); }
+  .ds__opt input:focus-visible + span { box-shadow: var(--ring); }
+  .ds__sw { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); flex: none; }
+  .ds__hint { font-size: 0.75rem; color: var(--muted); line-height: 1.45; }
+</style>

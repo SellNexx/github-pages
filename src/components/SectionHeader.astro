@@ -1,0 +1,27 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string | string[];
+  align?: 'left' | 'center';
+  id?: string;
+  tone?: 'net' | 'guard' | 'hr' | 'indigo';
+  class?: string;
+  maxWidth?: string;
+}
+const { eyebrow, title, lead, align = 'center', id, tone, class: className, maxWidth = '780px' } = Astro.props;
+const leads = lead ? (Array.isArray(lead) ? lead : [lead]) : [];
+---
+<header class:list={['sh', `sh--${align}`, tone && `tone-${tone}`, className]} style={`--sh-max:${maxWidth}`} data-reveal>
+  {eyebrow && <p class="eyebrow sh__eyebrow">{eyebrow}</p>}
+  <h2 class="h2 fit-line" id={id}>{title}</h2>
+  {leads.map((p) => <p class="lead">{p}</p>)}
+  <slot />
+</header>
+<style>
+  /* Section headers are always centred: heading on one line (fitted by JS ≥1024px), description below. */
+  .sh { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: 100%; margin-bottom: var(--sh-gap); text-align: center; justify-items: center; }
+  .sh > :global(p), .sh > :global(ul), .sh > :global(div) { max-width: var(--sh-max); }
+  .sh .lead + .lead { margin-top: -0.25rem; }
+  .sh__eyebrow { color: var(--accent, var(--blue)); }
+</style>

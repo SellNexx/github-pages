@@ -1,0 +1,226 @@
+---
+// Homepage banner visual: a 3D particle field (perspective-projected, slowly swaying, tilting toward
+// the cursor) that morphs between
+//   1. the SellNexx mark (its four brand colours)
+//   2. NettNexx — a network of connected nodes (Operate)
+//   3. GuardNexx — a shield with a check (Protect)
+// Particles flow to each new shape with a staggered, liquid motion; the cursor gently parts them
+// and they spring back; clicking scatters them before they re-form. The dots below jump to a shape.
+// Pauses while hovered and when off-screen; renders a still mark under reduced motion.
+const shapes = [
+  { key: 'sellnexx', label: 'SellNexx', sub: 'Build. Operate. Secure. Simplify.', color: '#7c3aed' },
+  { key: 'netnexx', label: 'NettNexx', sub: 'Operate', color: '#1a73e8' },
+  { key: 'guardnexx', label: 'GuardNexx', sub: 'Protect', color: '#34a853' },
+];
+---
+<div class="pm" data-pm role="img" aria-label="Particles forming the SellNexx mark, then a NettNexx network and a GuardNexx shield">
+  <span class="pm__halo" aria-hidden="true"></span>
+  <canvas class="pm__c" aria-hidden="true"></canvas>
+  <div class="pm__ui" aria-hidden="true">
+    <p class="pm__label">
+      {shapes.map((s, i) => (
+        <span class:list={['pm__name', { 'is-on': i === 0 }]} data-pm-name={i} style={`--c:${s.color}`}><i></i><b>{s.label}</b><em>{s.sub}</em></span>
+      ))}
+    </p>
+    <div class="pm__dots">
+      {shapes.map((s, i) => (
+        <button type="button" tabindex="-1" class:list={['pm__dot', { 'is-on': i === 0 }]} data-pm-dot={i} style={`--c:${s.color}`} aria-label={`Show ${s.label}`}><span></span></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  type P = { x: number; y: number; z: number; vx: number; vy: number; vz: number; tx: number; ty: number; tz: number; sx: number; sy: number; r: number; g: number; b: number; tr: number; tg: number; tb: number; ph: number; size: number; next: number; at: number };
+  document.querySelectorAll<HTMLElement>('[data-pm]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const names = root.querySelectorAll<HTMLElement>('[data-pm-name]');
+    const dots = root.querySelectorAll<HTMLButtonElement>('[data-pm-dot]');
+
+    const MARK = [
+      ['M14 0L6.53623 12H0L7.46377 0H14Z', '#1a73e8'],
+      ['M14 26H7.43736L0 14H6.56264L14 26Z', '#fbbc04'],
+      ['M16 0L23.4638 12H30L22.5362 0H16Z', '#ea4335'],
+      ['M16 26H22.5626L30 14H23.4374L16 26Z', '#34a853'],
+    ];
+    const drawers: ((c: CanvasRenderingContext2D, S: number) => void)[] = [
+      (c, S) => { // SellNexx mark
+        const k = (S * 0.74) / 30;
+        c.save(); c.translate(S / 2 - 15 * k, S / 2 - 13 * k); c.scale(k, k);
+        MARK.forEach(([d, col]) => { c.fillStyle = col; c.fill(new Path2D(d)); });
+        c.restore();
+      },
+      (c, S) => { // NettNexx network
+        const cx = S / 2, cy = S / 2, R = S * 0.33;
+        const ring = Array.from({ length: 6 }, (_, i) => [cx + Math.cos((i / 6) * Math.PI * 2 - Math.PI / 2) * R, cy + Math.sin((i / 6) * Math.PI * 2 - Math.PI / 2) * R]);
+        c.strokeStyle = '#6ea8f5'; c.lineWidth = S * 0.016; c.lineCap = 'round';
+        ring.forEach(([x, y], i) => {
+          c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.stroke();
+          const [nx, ny] = ring[(i + 1) % 6]; c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke();
+        });
+        c.fillStyle = '#1a73e8';
+        ring.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, S * 0.052, 0, Math.PI * 2); c.fill(); });
+        c.beginPath(); c.arc(cx, cy, S * 0.1, 0, Math.PI * 2); c.fill();
+      },
+      (c, S) => { // GuardNexx shield + check
+        const k = (S * 0.82) / 24;
+        c.save(); c.translate(S / 2 - 12 * k, S / 2 - 12.2 * k); c.scale(k, k);
+        const g = c.createLinearGradient(0, 3, 0, 21); g.addColorStop(0, '#34a853'); g.addColorStop(1, '#188038');
+        c.fillStyle = g; c.fill(new Path2D('M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z'));
+        c.globalCompositeOperation = 'destination-out'; c.lineWidth = 2.1; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.stroke(new Path2D('m8.6 12.1 2.4 2.4 4.6-4.7'));
+        c.restore();
+      },
+    ];
+
+    let S = 0, dpr = 1, ps: P[] = [], targets: number[][][] = [], cur = 0, running = false, raf = 0, timer = 0, hovering = false, visible = false, t0 = performance.now();
+    const mouse = { x: -9999, y: -9999, on: false };
+    // 3D view: slow idle sway + tilt toward the cursor (smoothed)
+    const view = { ay: 0, ax: 0, tay: 0, tax: 0 };
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+    const sample = (draw: (c: CanvasRenderingContext2D, S: number) => void, N: number) => {
+      const off = document.createElement('canvas'); off.width = off.height = S;
+      const c = off.getContext('2d', { willReadFrequently: true })!;
+      draw(c, S);
+      const data = c.getImageData(0, 0, S, S).data, pts: number[][] = [];
+      const step = 2;
+      for (let y = 0; y < S; y += step) for (let x = 0; x < S; x += step) {
+        const i = (y * S + x) * 4;
+        if (data[i + 3] > 140) pts.push([x, y, data[i], data[i + 1], data[i + 2]]);
+      }
+      const out: number[][] = [];
+      for (let i = 0; i < N; i++) { const q = (pts[Math.floor(rnd() * pts.length)] || [S / 2, S / 2, 124, 58, 237]).slice(); q[5] = (rnd() - 0.5) * S * 0.16; out.push(q); }
+      return out;
+    };
+
+    const build = () => {
+      const r = root.getBoundingClientRect();
+      S = Math.round(Math.min(r.width, r.height || r.width));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = canvas.height = S * dpr;
+      canvas.style.width = canvas.style.height = `${S}px`;
+      canvas.style.left = `${(r.width - S) / 2}px`; canvas.style.top = `${((r.height || S) - S) / 2}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const N = S > 560 ? 5400 : S > 420 ? 4000 : 2400;
+      seed = 11;
+      targets = drawers.map((d) => sample(d, N));
+      const first = targets[cur];
+      ps = first.map(([x, y, r2, g, b, z5]) => {
+        const a = rnd() * Math.PI * 2, d = S * (0.3 + rnd() * 0.4);
+        return { x: reduce ? x : S / 2 + Math.cos(a) * d, y: reduce ? y : S / 2 + Math.sin(a) * d, z: (rnd() - 0.5) * S * 0.8, vx: 0, vy: 0, vz: 0, tx: x, ty: y, tz: z5, sx: x, sy: y, r: r2, g, b, tr: r2, tg: g, tb: b, ph: rnd() * 6.28, size: 1.5 + rnd() * 1.5, next: cur, at: 0 };
+      });
+      if (reduce) draw(0);
+    };
+
+    const goTo = (i: number) => {
+      cur = (i + targets.length) % targets.length;
+      const now = performance.now(), tgt = targets[cur];
+      ps.forEach((p, k) => { p.next = k; p.at = now + (reduce ? 0 : ((p.x / S) * 0.55 + rnd() * 0.25) * 900); });
+      names.forEach((n, k) => n.classList.toggle('is-on', k === cur));
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === cur));
+      if (reduce) { ps.forEach((p, k) => { const [x, y, r2, g, b, z] = tgt[k]; Object.assign(p, { x, y, z, tx: x, ty: y, tz: z, r: r2, g, b, tr: r2, tg: g, tb: b }); }); draw(0); }
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (reduce || hovering || !visible) return;
+      timer = window.setTimeout(() => { goTo(cur + 1); schedule(); }, 3000);
+    };
+
+    // Perspective projection of a model-space point (origin = canvas centre).
+    function project(x: number, y: number, z: number, cy_: number, sy_: number, cx_: number, sx_: number) {
+      const c = S / 2, X = x - c, Y = y - c, f = S * 1.5;
+      const x1 = X * cy_ - z * sy_, z1 = X * sy_ + z * cy_;
+      const y1 = Y * cx_ - z1 * sx_, z2 = Y * sx_ + z1 * cx_;
+      const k = f / (f + z2);
+      return [c + x1 * k, c - S * 0.06 + y1 * k, k, z2];   // shapes sit slightly above centre
+    }
+    function draw(t: number) {
+      ctx!.clearRect(0, 0, S, S);
+      const cy_ = Math.cos(view.ay), sy_ = Math.sin(view.ay), cx_ = Math.cos(view.ax), sx_ = Math.sin(view.ax);
+      for (const p of ps) {
+        const [px, py, k, z] = project(p.x, p.y, p.z, cy_, sy_, cx_, sx_);
+        p.sx = px; p.sy = py;
+        ctx!.globalAlpha = Math.max(0.35, Math.min(1, 0.85 - z / (S * 0.9)));
+        ctx!.fillStyle = `rgb(${p.r | 0},${p.g | 0},${p.b | 0})`;
+        const s = p.size * k;
+        ctx!.fillRect(px - s / 2, py - s / 2, s, s);
+      }
+      ctx!.globalAlpha = 1;
+    }
+    function step(now: number) {
+      const t = (now - t0) / 1000, tgt = targets[cur];
+      // idle sway + cursor tilt
+      view.tay = Math.sin(t * 0.32) * 0.55 + (mouse.on ? (mouse.x / S - 0.5) * 0.9 : 0);
+      view.tax = Math.sin(t * 0.23) * 0.16 + (mouse.on ? (mouse.y / S - 0.5) * -0.6 : 0);
+      view.ay += (view.tay - view.ay) * 0.05; view.ax += (view.tax - view.ax) * 0.05;
+      for (const p of ps) {
+        if (p.at && now >= p.at) { const q = tgt[p.next]; p.tx = q[0]; p.ty = q[1]; p.tr = q[2]; p.tg = q[3]; p.tb = q[4]; p.tz = q[5]; p.at = 0; }
+        const wx = Math.sin(t * 1.3 + p.ph) * 0.9, wy = Math.cos(t * 1.1 + p.ph) * 0.9;
+        p.vx += (p.tx + wx - p.x) * 0.045; p.vy += (p.ty + wy - p.y) * 0.045; p.vz += (p.tz - p.z) * 0.045;
+        if (mouse.on) {
+          const dx = p.sx - mouse.x, dy = p.sy - mouse.y, d2 = dx * dx + dy * dy, R = S * 0.13;
+          if (d2 < R * R && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / R) * 2.4; p.vx += (dx / d) * f; p.vy += (dy / d) * f; p.vz -= f * 1.5; }
+        }
+        p.vx *= 0.84; p.vy *= 0.84; p.vz *= 0.84; p.x += p.vx; p.y += p.vy; p.z += p.vz;
+        p.r += (p.tr - p.r) * 0.06; p.g += (p.tg - p.g) * 0.06; p.b += (p.tb - p.b) * 0.06;
+      }
+      draw(t);
+    }
+    const loop = (now: number) => { step(now); raf = requestAnimationFrame(loop); };
+    const start = () => { if (running || reduce) return; running = true; raf = requestAnimationFrame(loop); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+
+    if (fine) {
+      root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
+      root.addEventListener('pointerenter', () => { hovering = true; clearTimeout(timer); });
+      root.addEventListener('pointerleave', () => { mouse.on = false; hovering = false; schedule(); });
+    }
+    root.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-pm-dot]')) return;
+      if (reduce) return;
+      const r = root.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+      ps.forEach((p) => { const a = Math.atan2(p.sy - cy, p.sx - cx) + (rnd() - 0.5) * 0.6, f = 6 + rnd() * 14; p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; p.vz += (rnd() - 0.5) * f * 3; });
+    });
+    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); schedule(); }));
+
+    new ResizeObserver(() => { const r = root.getBoundingClientRect(); const w = Math.round(Math.min(r.width, r.height || r.width)); if (w && w !== S) build(); }).observe(root);
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) { start(); schedule(); } else { stop(); clearTimeout(timer); } }).observe(root);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : visible && start()));
+  });
+</script>
+
+<style>
+  .pm { position: relative; width: min(100%, 560px); aspect-ratio: 1; margin-inline: auto; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+  .pm__halo { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 12%, transparent), transparent 68%); }
+  .pm__c { position: absolute; animation: fadeIn 0.8s var(--ease) 0.2s both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .pm__ui { position: absolute; left: 0; right: 0; bottom: -0.5rem; display: grid; justify-items: center; gap: 0.6rem; }
+  .pm__label { position: relative; height: 2.25rem; width: 100%; }
+  .pm__name { position: absolute; left: 50%; top: 0; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-md); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity 0.45s var(--ease), transform 0.5s var(--ease); }
+  .pm__name { transition-duration: 0.18s; }
+  .pm__name.is-on { opacity: 1; transform: none; transition-duration: 0.4s; transition-delay: 0.2s; }
+  .pm__name i { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+  .pm__name b { font-family: var(--font-display); font-weight: 800; font-size: 0.9375rem; color: var(--ink); letter-spacing: -0.01em; }
+  .pm__name em { font-style: normal; padding-left: 0.55rem; border-left: 1px solid var(--line); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .pm__dots { display: flex; gap: 0.35rem; }
+  .pm__dot { display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; padding: 0; }
+  .pm__dot span { width: 8px; height: 8px; border-radius: 99px; background: var(--line-2); transition: width 0.35s var(--ease), background 0.3s; }
+  .pm__dot:hover span { background: var(--muted); }
+  .pm__dot.is-on span { width: 22px; background: var(--c); }
+  @media (max-width: 1023px) { .pm { margin-bottom: 4.5rem; } .pm__ui { bottom: -4.25rem; } }
+  /* Desktop: the particle area fills the banner's right column, matching the height of the copy. */
+  @media (min-width: 1024px) {
+    :global(.h2v.h2v--particles .h2v__inner) { align-items: stretch; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    :global(.h2v.h2v--particles .h2v__visual) { display: grid; grid-template-rows: minmax(560px, 1fr); justify-items: stretch; }
+    .pm { width: 100%; height: auto; align-self: stretch; aspect-ratio: auto; }
+    .pm__halo { inset: auto; left: 50%; top: 50%; translate: -50% -50%; aspect-ratio: 1; }
+    .pm__halo { height: 88%; }
+      .pm__ui { bottom: 0; }
+  }
+</style>

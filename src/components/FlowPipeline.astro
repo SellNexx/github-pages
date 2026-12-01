@@ -1,0 +1,52 @@
+---
+// DATA → VISIBILITY → INSIGHT → DECISION → ACTION — animated step pipeline.
+import Icon from './Icon.astro';
+interface Props { steps: { label: string; icon: string; caption: string }[] }
+const { steps } = Astro.props;
+---
+<div class="flow" data-inview data-loop style={`--n:${steps.length}`}>
+  <div class="flow__rail" aria-hidden="true"><span class="flow__fill"></span><span class="flow__pulse"></span></div>
+  <ol class="flow__steps" role="list">
+    {steps.map((s, i) => (
+      <li class="flow__step" style={`--i:${i}`}>
+        <span class="flow__node"><Icon name={s.icon} size={22} /></span>
+        <span class="flow__label">{s.label}</span>
+        <span class="flow__cap">{s.caption}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .flow { position: relative; --dur: 7s; }
+  .flow__steps { position: relative; display: grid; gap: 1.5rem; }
+  .flow__rail { position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px; background: var(--line-2); border-radius: 2px; }
+  .flow__fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--blue), var(--indigo)); transform: scaleY(0); transform-origin: top; transition: transform 1.8s var(--ease); }
+  .flow.is-in .flow__fill { transform: scaleY(1); }
+  .flow__pulse { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; border: 2px solid var(--blue); box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 15%, transparent); opacity: 0; }
+  .flow.is-in .flow__pulse { animation: railV var(--dur) var(--ease) 1.8s infinite; }
+  @keyframes railV { 0% { top: 0; opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
+  .flow__step { position: relative; display: grid; grid-template-columns: 64px 1fr; column-gap: 1rem; align-items: center; }
+  .flow__node {
+    grid-row: span 2; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px;
+    background: #fff; border: 1px solid var(--line); color: var(--blue); box-shadow: var(--sh-sm);
+    transition: transform 0.5s var(--ease-spring), box-shadow 0.5s, border-color 0.5s;
+  }
+  .flow.is-in .flow__node { animation: nodeGlow var(--dur) ease-in-out infinite; animation-delay: calc(1.8s + var(--i) * (var(--dur) / var(--n)) * 0.88); }
+  @keyframes nodeGlow { 0%, 18%, 100% { box-shadow: var(--sh-sm); border-color: var(--line); transform: none; } 6%, 12% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 14%, transparent), var(--sh-md); border-color: var(--blue-200); transform: translateY(-3px); } }
+  .flow__step:last-child .flow__node { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .flow__label { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.08em; font-size: 0.9375rem; color: var(--ink); align-self: end; }
+  .flow__cap { font-size: 0.875rem; color: var(--muted); align-self: start; }
+  @media (min-width: 900px) {
+    .flow__steps { grid-template-columns: repeat(var(--n), 1fr); gap: 1rem; }
+    .flow__rail { left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 31px; bottom: auto; width: auto; height: 2px; }
+    .flow__fill { background: linear-gradient(90deg, var(--blue), var(--indigo)); transform: scaleX(0); transform-origin: left; }
+    .flow.is-in .flow__fill { transform: scaleX(1); }
+    .flow__pulse { top: -4px; margin-left: 0; }
+    .flow.is-in .flow__pulse { animation-name: railH; }
+    @keyframes railH { 0% { left: 0; opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+    .flow__step { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 0.4rem; }
+    .flow__node { grid-row: auto; margin-bottom: 0.6rem; }
+    .flow__label, .flow__cap { align-self: auto; }
+    .flow__cap { max-width: 18ch; }
+  }
+</style>

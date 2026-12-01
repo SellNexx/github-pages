@@ -1,0 +1,26 @@
+---
+// Intentionally abstract "in development" HRNexx fragment — no product UI implied.
+---
+<div class="mini mini-hr" data-loop aria-hidden="true">
+  <div class="mh__org">
+    <span class="mh__n mh__n--top"></span>
+    <svg viewBox="0 0 120 24" fill="none" class="mh__lines"><path d="M60 0v10M20 24V12h80v12M60 12v12" /></svg>
+    <div class="mh__row"><span class="mh__n"></span><span class="mh__n"></span><span class="mh__n"></span></div>
+  </div>
+  <div class="mh__cal">
+    {Array.from({ length: 14 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+  </div>
+</div>
+<style>
+  .mini-hr { display: grid; gap: 0.75rem; opacity: 0.9; }
+  .mh__org { display: grid; justify-items: center; }
+  .mh__lines { width: 70%; height: 24px; }
+  .mh__lines path { stroke: var(--blue-200); stroke-width: 1.5; stroke-dasharray: 3 3; animation: dash 2s linear infinite; }
+  .mh__row { display: flex; justify-content: space-between; width: 82%; }
+  .mh__n { width: 26px; height: 26px; border-radius: 9px; background: #fff; border: 1.5px dashed var(--blue-200); position: relative; }
+  .mh__n::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--amber-50); }
+  .mh__n--top { border-style: solid; border-color: var(--amber-500); }
+  .mh__cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .mh__cal span { aspect-ratio: 1; border-radius: 4px; background: #fff; border: 1px solid var(--blue-100); animation: calPulse 4.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.18s); }
+  @keyframes calPulse { 0%, 70%, 100% { background: #fff; } 20%, 40% { background: var(--amber-50); border-color: var(--blue-200); } }
+</style>

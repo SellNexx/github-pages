@@ -1,0 +1,88 @@
+---
+// Homepage banner — Variation 2. Portfolio-agnostic: no product cards, the brand core carries the visual.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import HeroParticles from './visuals/HeroParticles.astro';
+interface Props { visual?: 'particles'; headingLevel?: 'h1' | 'p' }
+const { visual = 'core', headingLevel = 'h1' } = Astro.props;
+import { home } from '../data/home';
+
+const { hero } = home;
+const H = headingLevel;
+const hid = `hero-title-${visual}`;
+let w = 0, k = 0;
+const deploy = [
+  { label: 'Self-Hosted', icon: 'server' },
+  { label: 'Cloud SaaS', icon: 'cloud' },
+  { label: 'On-Premises', icon: 'building' },
+  { label: 'Hybrid', icon: 'layers' },
+];
+---
+<section class:list={['h2v', `h2v--${visual}`]} aria-labelledby={hid} data-parallax={visual === 'showcase' ? '' : undefined}>
+  <div class="h2v__glow" aria-hidden="true"></div>
+  <div class="h2v__grid" aria-hidden="true"></div>
+  <div class="container h2v__inner">
+    <div class="h2v__copy">
+      <p class="eyebrow eyebrow--pill h2v__eyebrow"><span class="pulse-dot"></span>{hero.eyebrow}</p>
+      <H class="h1 h2v__title" id={hid} role={H === 'p' ? 'heading' : undefined} aria-level={H === 'p' ? 1 : undefined}>
+        {hero.titleLines.map((line) => (
+          <span class="h2v__line">
+            {line.map((part) => (part.hl
+              ? <span class="kw" data-k={k} style={`--k:${k++}`}><span class="wd" style={`--w:${w++}`}>{part.t}</span></span>
+              : part.t.split(/(\s+)/).map((x) => (/^\s+$/.test(x) || !x ? x : <span class="wd" style={`--w:${w++}`}>{x}</span>))
+            ))}
+          </span>
+        ))}
+      </H>
+      <p class="lead h2v__lead">{hero.body}</p>
+      <div class="btn-row btn-row--stack-mobile h2v__ctas">
+        <Button href={hero.primary.href} variant="primary" size="lg" arrow magnetic>{hero.primary.label}</Button>
+        <Button href={hero.secondary.href} variant="secondary" size="lg">{hero.secondary.label}</Button>
+      </div>
+      <div class="h2v__deploy">
+        <span class="h2v__deploy-k">Deploy your way</span>
+        <ul role="list">
+          {deploy.map((d, i) => <li style={`--i:${i}`}><Icon name={d.icon} size={15} />{d.label}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="h2v__visual">
+      <HeroParticles />
+    </div>
+  </div>
+  <a href="#problems-title" tabindex="-1" class="h2v__scroll" aria-label="Scroll to content"><span></span></a>
+</section>
+
+
+<style>
+  .h2v { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(4rem, 3rem + 3vw, 5.5rem); background: linear-gradient(180deg, #fff 0%, var(--bg-soft) 100%); border-bottom: 1px solid var(--line); }
+  .h2v__grid { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(color-mix(in srgb, var(--blue) 30%, transparent) 1px, transparent 1.2px); background-size: 26px 26px; opacity: 0.55; mask-image: radial-gradient(ellipse 55% 70% at 72% 50%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 55% 70% at 72% 50%, #000 20%, transparent 75%); }
+  .h2v__glow { position: absolute; width: 760px; height: 760px; right: -120px; top: 50%; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--blue) 12%, transparent), transparent 62%); pointer-events: none; }
+  .h2v__inner { position: relative; display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
+  @media (min-width: 1024px) { .h2v__inner { grid-template-columns: 1.05fr 0.95fr; } }
+  .h2v__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .h2v__eyebrow { animation: fadeUp 0.8s var(--ease) both; }
+  .h2v__copy { container-type: inline-size; }
+  .h2v__title { max-width: none; font-size: min(var(--fs-h1), 10.6cqi); }
+  .h2v__line { display: block; white-space: nowrap; }
+  .kw { position: relative; display: inline-block; white-space: nowrap; color: var(--blue); }
+  .kw::before { content: ''; position: absolute; left: -0.06em; right: -0.06em; bottom: 0.08em; height: 0.3em; border-radius: 0.1em; background: color-mix(in srgb, var(--kc, var(--blue)) 22%, transparent); z-index: -1; transform: scaleX(0); transform-origin: left; animation: kwIn 0.8s var(--ease) both; animation-delay: calc(0.9s + var(--k) * 0.15s); }
+  .kw { isolation: isolate; }
+  /* brand-colour underlines: operate = yellow, secure = red, scale = green (as on the SellNexx mark) */
+  @keyframes kwIn { to { transform: scaleX(1); } }
+  .h2v__lead { max-width: 36em; animation: fadeUp 0.9s var(--ease) 0.4s both; }
+  .h2v__ctas { animation: fadeUp 0.9s var(--ease) 0.55s both; }
+  .h2v__deploy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); width: 100%; max-width: 560px; animation: fadeUp 0.9s var(--ease) 0.7s both; }
+  .h2v__deploy-k { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+  .h2v__deploy ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .h2v__deploy li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); transition: transform 0.3s var(--ease-spring), border-color 0.2s, color 0.2s; }
+  .h2v__deploy li :global(svg) { color: var(--dc, var(--blue)); transition: transform 0.4s var(--ease-spring); }
+  .h2v__deploy li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--dc) 40%, var(--line)); color: var(--ink); }
+  .h2v__deploy li:hover :global(svg) { transform: rotate(-10deg) scale(1.15); }
+  .h2v__visual { position: relative; display: grid; justify-items: center; gap: 0.75rem; animation: fadeUp 1s var(--ease) 0.25s both; }
+  .h2v__scroll { position: absolute; left: 50%; bottom: 1.25rem; translate: -50% 0; width: 24px; height: 38px; border-radius: 14px; border: 1.5px solid var(--line-2); display: none; }
+  .h2v__scroll span { position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--blue); animation: scrollCue 1.8s var(--ease) infinite; }
+  @keyframes scrollCue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+  @media (min-width: 1024px) and (min-height: 760px) { .h2v__scroll { display: block; } }
+  @media (max-width: 1023px) { .h2v__visual :global(.core) { width: min(100%, 420px); } }
+</style>

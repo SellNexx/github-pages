@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProductSpotlight from '../components/ProductSpotlight.astro';
+import ComingSoonStrip from '../components/ComingSoonStrip.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CTASection from '../components/CTASection.astro';
+import HeroV2 from '../components/HeroV2.astro';
+import { screens } from '../data/screens';
+import { home } from '../data/home';
+import { site } from '../data/site';
+
+const { problems, portfolio, why, statement, audiences, capabilities, cta } = home;
+const { design } = site;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    description: home.seo.description,
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'SellNexx products',
+    itemListElement: portfolio.products.map((p, i) => ({
+      '@type': 'ListItem', position: i + 1, name: p.name, url: new URL(p.cta.href.split('#')[0], site.url).href,
+    })),
+  },
+];
+---
+<Base title={home.seo.title} description={home.seo.description} schema={schema}>
+  <!-- ============ HERO ============ -->
+  <HeroV2 visual="particles" />
+
+  <!-- ============ PROBLEMS ============ -->
+  <section class="section" aria-labelledby="problems-title">
+    <Container>
+      <div class="split split--wide-left problems">
+        <div class="stack problems__copy" style="--stack:1.25rem" data-reveal>
+          <p class="eyebrow">The challenge</p>
+          <h2 class="h2" id="problems-title">{problems.title}</h2>
+          {problems.body.map((p, i) => <p class:list={['lead', { 'problems__em': i === 2 }]}>{p}</p>)}
+        </div>
+        <div class="silos" data-reveal="scale" data-loop aria-label="Separate tools across IT environments" role="img">
+          <div class="silos__grid" aria-hidden="true">
+            {problems.silos.map((s, i) => (
+              <span class="silo" style={`--i:${i}`}><i></i>{s}</span>
+            ))}
+          </div>
+          <div class="silos__hub" aria-hidden="true">
+            <svg viewBox="0 0 30 26"><path d="M14 0L6.53623 12H0L7.46377 0H14Z" fill="#1A73E8"/><path d="M14 26H7.43736L0 14H6.56264L14 26Z" fill="#FBBC04"/><path d="M16 0L23.4638 12H30L22.5362 0H16Z" fill="#EA4335"/><path d="M16 26H22.5626L30 14H23.4374L16 26Z" fill="#34A853"/></svg>
+            <span>A product-first approach</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-3 grid-3-fixed problems__cards" data-stagger>
+        {problems.cards.map((c, i) => (
+          <FeatureCard title={c.title} description={c.description} icon={c.icon} tone={c.tone as any} kicker={`0${i + 1}`} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="section section--soft section--lined" id="products" aria-labelledby="products-title">
+    <Container>
+      <SectionHeader eyebrow={portfolio.eyebrow} title={portfolio.title} lead={portfolio.lead} id="products-title">
+        <div class="pillars-legend" aria-hidden="true">
+          <span class="tone-net"><i></i>NettNexx = Operate</span>
+          <span class="tone-guard"><i></i>GuardNexx = Protect</span>
+          <span class="tone-hr"><i></i>HRNexx = Manage</span>
+        </div>
+      </SectionHeader>
+      <div class="portfolio" data-stagger>
+        {portfolio.products.filter((p) => !p.soon).map((p) => (
+          <ProductSpotlight
+            name={p.name} pillar={p.pillar} subtitle={p.subtitle} description={p.description} tags={p.tags}
+            tone={p.tone as 'net' | 'guard'} icon={p.icon}
+            logo={p.tone === 'net' ? { src: '/nettnexx-logo.svg', width: 133, height: 20 } : { src: '/guardnexx-logo.svg', width: 160, height: 21 }}
+            screen={p.tone === 'net' ? screens.netDashboard : screens.guardDashboard}
+            cta={p.cta}
+            secondary={{ label: 'Request a demo', href: `/contact?product=${p.name.toLowerCase()}` }}
+          />
+        ))}
+      </div>
+      {portfolio.products.filter((p) => p.soon).map((p) => (
+        <div class="portfolio__soon" data-reveal>
+          <ComingSoonStrip name={p.name} pillar={p.pillar} subtitle={p.subtitle} description={p.description} icon={p.icon} cta={p.cta} />
+        </div>
+      ))}
+    </Container>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section class="section" aria-labelledby="why-title">
+    <Container>
+      <SectionHeader eyebrow={why.eyebrow} title={why.title} lead={why.lead} id="why-title" />
+      <div class="grid grid-4 grid-4-fixed" data-stagger>
+        {why.cards.map((c, i) => (
+          <FeatureCard title={c.title} description={c.description} icon={c.icon} tone={(['net', 'guard', 'indigo', 'hr'] as const)[i]} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section class="section statement" aria-labelledby="statement-title">
+    <div class="statement__bg" aria-hidden="true"></div>
+    <Container>
+      <SectionHeader eyebrow={statement.eyebrow} title={statement.title} id="statement-title">
+        <p class="statement__intro">{statement.intro[0]} <strong>{statement.intro[1]}</strong></p>
+      </SectionHeader>
+        <div>
+          <div class="qa" data-qa data-reveal>
+            <div class="qa__list" role="tablist" aria-label="The questions IT teams ask">
+              {statement.questions.map((q, i) => (
+                <button class="qa__tab" role="tab" type="button" id={`qa-t${i}`} aria-controls={`qa-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                  <span class="qa__n">0{i + 1}</span>
+                  <span class="qa__q">{q}</span>
+                  <Icon name="arrowRight" size={18} class="qa__arrow" />
+                  <span class="qa__bar" aria-hidden="true"><i></i></span>
+                </button>
+              ))}
+            </div>
+            <div class="qa__stage">
+              {statement.answers.map((a, i) => (
+                <div class="qa__panel" role="tabpanel" id={`qa-p${i}`} aria-labelledby={`qa-t${i}`} hidden={i !== 0} style={`--reach:${a.stage}`}>
+                  <p class="qa__label"><Icon name={statement.steps[a.stage].icon} size={16} />Answered at <strong>{statement.steps[a.stage].label.toLowerCase()}</strong></p>
+                  <h3 class="qa__title">{a.title}</h3>
+                  <p class="qa__text">{a.text}</p>
+                  <ol class="qa__journey" role="list" aria-label="From data to action">
+                    {statement.steps.map((st, j) => (
+                      <li class:list={{ 'is-reached': j <= a.stage, 'is-here': j === a.stage }} style={`--j:${j}`}>
+                        <span class="qa__dot"><Icon name={st.icon} size={15} /></span>
+                        <span class="qa__st">{st.label}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="statement__outro" data-reveal>{statement.outro}</p>
+        </div>
+    </Container>
+  </section>
+
+  <!-- ============ AUDIENCES ============ -->
+  <section class="section section--soft section--lined" id="who-we-serve" aria-labelledby="aud-title">
+    <Container>
+      <SectionHeader eyebrow={audiences.eyebrow} title={audiences.title} lead={audiences.lead} id="aud-title" />
+      <div class="grid grid-3 grid-3-fixed" data-stagger>
+        {audiences.cards.map((c) => (
+          <FeatureCard title={c.title} description={c.description} icon={c.icon} tone={c.tone as any} variant="compact" />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="section" aria-labelledby="caps-title">
+    <Container>
+      <SectionHeader eyebrow={capabilities.eyebrow} title={capabilities.title} lead={capabilities.lead} id="caps-title" />
+      <ul class="capgrid" role="list" data-stagger>
+        {capabilities.badges.map((b) => (
+          <li class="capbadge spotlight">
+            <span class="capbadge__icon"><Icon name={b.icon} size={22} /></span>
+            <span class="capbadge__label">{b.label}</span>
+            <span class="capbadge__where">{b.where}</span>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+
+  <CTASection title={cta.title} body={cta.body} primary={cta.primary} secondary={cta.secondary} />
+</Base>
+
+<style>
+  
+  /* PROBLEMS */
+  .problems__em { color: var(--ink-2); font-weight: 500; }
+  .problems__cards { margin-top: var(--sh-gap); }
+  .silos { position: relative; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-xl); background: var(--bg-soft); border: 1px solid var(--line); overflow: hidden; }
+  .silos::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(11,23,54,.1) 1px, transparent 1px); background-size: 18px 18px; opacity: 0.6; }
+  .silos__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .silo { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: #fff; border: 1px dashed var(--line-2); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); animation: siloDrift 6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.9s); box-shadow: var(--sh-xs); }
+  .silo i { width: 8px; height: 8px; border-radius: 2px; background: var(--faint); flex: none; transition: background 0.4s; }
+  .silos.is-in .silo { animation: siloDrift 6s ease-in-out infinite, siloJoin 1s var(--ease) both; animation-delay: calc(var(--i) * -0.9s), calc(0.4s + var(--i) * 0.1s); }
+  .silos.is-in .silo i { background: var(--blue); transition-delay: calc(0.6s + var(--i) * 0.1s); }
+  .silos.is-in .silo { border-style: solid; }
+  @keyframes siloDrift { 0%, 100% { transform: translate(0, 0) rotate(0); } 33% { transform: translate(2px, -3px) rotate(-0.6deg); } 66% { transform: translate(-2px, 2px) rotate(0.5deg); } }
+  @keyframes siloJoin { from { border-color: var(--line-2); } to { border-color: var(--blue-100); } }
+  .silos__hub { position: relative; margin: 1.25rem auto 0; display: flex; align-items: center; gap: 0.7rem; width: fit-content; padding: 0.7rem 1rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-md); font-weight: 650; color: var(--ink); font-size: 0.875rem; }
+  .silos__hub svg { width: 24px; height: 21px; }
+
+  /* PORTFOLIO */
+  .pillars-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+  .pillars-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .pillars-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+  .pillars-legend .tone-hr i { background: var(--amber-500); }
+  .portfolio { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .portfolio { grid-template-columns: 1fr 1fr; } }
+  .portfolio__soon { margin-top: 1.5rem; }
+
+  /* STATEMENT */
+  .statement { overflow: hidden; background: #fff; }
+  .statement__bg { position: absolute; inset: 0; pointer-events: none; background:
+      radial-gradient(60% 50% at 85% 10%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%),
+      radial-gradient(50% 50% at 0% 100%, color-mix(in srgb, var(--indigo) 6%, transparent), transparent 70%);
+  }
+  .statement__intro { max-width: none !important; font-size: 1.25rem; line-height: 1.45; color: var(--text); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+  .statement__intro strong { color: var(--ink); font-weight: 800; }
+  .statement__outro { position: relative; max-width: 760px; margin: var(--sh-gap) auto; text-align: center; font-size: var(--fs-lg); color: var(--ink-2); font-weight: 500; }
+
+  /* PRINCIPLE — VARIATION 2: question → answer explorer */
+  .qa { display: grid; gap: 1.25rem; align-items: stretch; }
+  @media (min-width: 960px) { .qa { grid-template-columns: 0.85fr 1.15fr; gap: 1.5rem; } }
+  .qa__list { display: grid; gap: 0.5rem; align-content: start; }
+  @media (max-width: 959px) { .qa__list { grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.35rem; } .qa__tab { scroll-snap-align: start; } }
+  .qa__tab { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; gap: 0.85rem; align-items: center; text-align: left; padding: 1.05rem 1.15rem; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; cursor: pointer; color: inherit; transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease); }
+  .qa__tab:hover { border-color: var(--line-2); transform: translateX(3px); }
+  .qa__tab[aria-selected='true'] { border-color: var(--blue-200); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 7%, transparent), var(--sh-md); }
+  .qa__n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--bg-soft); padding: 0.25rem 0.45rem; border-radius: 6px; transition: background 0.25s, color 0.25s; }
+  .qa__tab[aria-selected='true'] .qa__n { background: var(--blue); color: #fff; }
+  .qa__q { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--ink); letter-spacing: -0.015em; }
+  :global(.qa__arrow) { color: var(--faint); transition: transform 0.3s var(--ease-spring), color 0.25s; }
+  .qa__tab[aria-selected='true'] :global(.qa__arrow) { color: var(--blue); transform: translateX(3px); }
+  .qa__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+  .qa__bar i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+  .qa.is-running .qa__tab[aria-selected='true'] .qa__bar i { animation: tourBar 6s linear forwards; }
+  .qa.is-hold .qa__tab[aria-selected='true'] .qa__bar i { animation-play-state: paused; }
+  .qa__stage { position: relative; border-radius: var(--r-xl); background: linear-gradient(160deg, #fff 0%, var(--bg-tint) 100%); border: 1px solid var(--line); box-shadow: var(--sh-md); overflow: hidden; }
+  .qa__panel { display: grid; gap: 1rem; align-content: start; height: 100%; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); animation: qaIn 0.5s var(--ease); }
+  @keyframes qaIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .qa__label { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; padding: 0.35rem 0.75rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--blue-100); font-size: 0.8125rem; color: var(--muted); }
+  .qa__label :global(svg) { color: var(--blue); }
+  .qa__label strong { color: var(--blue-600); text-transform: capitalize; }
+  .qa__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; }
+  .qa__text { font-size: var(--fs-lg); max-width: 36em; }
+  .qa__journey { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; margin-top: auto; padding-top: 1.75rem; }
+  .qa__journey::before { content: ''; position: absolute; left: 10%; right: 10%; top: calc(1.75rem + 17px); height: 2px; background: var(--line); }
+  .qa__journey::after { content: ''; position: absolute; left: 10%; top: calc(1.75rem + 17px); height: 2px; width: calc(80% * var(--reach) / 4); background: var(--blue); transform-origin: left; animation: reach 0.9s var(--ease) both; }
+  @keyframes reach { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .qa__journey li { position: relative; display: grid; justify-items: center; gap: 0.45rem; text-align: center; }
+  .qa__dot { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line-2); color: var(--faint); transition: all 0.4s var(--ease); transition-delay: calc(var(--j) * 0.12s); }
+  .qa__journey li.is-reached .qa__dot { border-color: var(--blue); color: var(--blue); }
+  .qa__journey li.is-here .qa__dot { background: var(--blue); color: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 16%, transparent); }
+  .qa__st { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; color: var(--faint); }
+  .qa__journey li.is-reached .qa__st { color: var(--ink-2); }
+  @media (max-width: 520px) { .qa__st { font-size: 0.625rem; letter-spacing: 0; } .qa__dot { width: 30px; height: 30px; } .qa__journey::before, .qa__journey::after { top: calc(1.75rem + 14px); } }
+
+  /* CAPABILITIES */
+  .capgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  @media (min-width: 760px) { .capgrid { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
+  .capbadge { position: relative; overflow: hidden; display: grid; gap: 0.35rem; justify-items: start; padding: 1.25rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s; }
+  .capbadge:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: color-mix(in srgb, var(--bb, var(--blue)) 35%, var(--line)); }
+  .capbadge__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--bs, var(--bg-tint)); color: var(--bc, var(--blue)); margin-bottom: 0.5rem; transition: transform 0.4s var(--ease-spring), background 0.3s, color 0.3s; }
+  .capbadge:hover .capbadge__icon { transform: rotate(-8deg) scale(1.08); background: var(--bb, var(--blue)); color: #fff; }
+  .capbadge__label { font-family: var(--font-display); font-weight: 750; color: var(--ink); font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .capbadge__where { font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
+</style>
+
+<script>
+  // Principle V2: question tabs auto-advance until the visitor interacts.
+  document.querySelectorAll<HTMLElement>('[data-qa]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx = 0, timer = 0, auto = !reduce, visible = false;
+    const select = (n: number, focus = false) => {
+      idx = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => { const on = i === idx; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on; });
+      if (focus) tabs[idx].focus();
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer); root.classList.remove('is-running'); void root.offsetWidth;
+      if (auto && visible) { root.classList.add('is-running'); timer = window.setTimeout(() => select(idx + 1), 6000); }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { auto = false; select(i); });
+      t.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); auto = false; select(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1), true); } });
+    });
+    root.addEventListener('pointerenter', () => { if (auto) { clearTimeout(timer); root.classList.add('is-hold'); } });
+    root.addEventListener('pointerleave', () => { root.classList.remove('is-hold'); schedule(); });
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.3 }).observe(root);
+  });
+</script>

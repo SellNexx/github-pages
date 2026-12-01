@@ -1,0 +1,102 @@
+---
+// Product tour: tab list + real screenshots. Auto-advances until the visitor interacts.
+import Icon from './Icon.astro';
+import Screenshot from './Screenshot.astro';
+import type { Screen } from '../data/screens';
+interface Item { id: string; label: string; icon: string; description: string; screen: Screen }
+interface Props { items: Item[]; tone?: 'net' | 'guard'; label: string }
+const { items, tone = 'net', label } = Astro.props;
+---
+<div class:list={['tour', `tone-${tone}`]} data-tour data-inview>
+  <div class="tour__list" role="tablist" aria-label={label}>
+    {items.map((it, i) => (
+      <button class="tour__tab" role="tab" type="button" id={`tt-${it.id}`} aria-controls={`tp-${it.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="icon-tile"><Icon name={it.icon} size={18} /></span>
+        <span class="tour__txt">
+          <span class="tour__label">{it.label}</span>
+          <span class="tour__desc">{it.description}</span>
+        </span>
+        <span class="tour__bar" aria-hidden="true"><i></i></span>
+      </button>
+    ))}
+  </div>
+  <div class="tour__stage">
+    {items.map((it, i) => (
+      <div class="tour__panel" role="tabpanel" id={`tp-${it.id}`} aria-labelledby={`tt-${it.id}`} hidden={i !== 0}>
+        <Screenshot screen={it.screen} sizes="(min-width: 1024px) 860px, 100vw" class="tour__shot" />
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  const DURATION = 6000;
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx = 0, timer = 0, auto = !reduce, visible = false;
+    const select = (n: number, focus = false) => {
+      idx = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tabs[idx].focus();
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      root.classList.remove('is-running'); void root.offsetWidth;
+      if (auto && visible) { root.classList.add('is-running'); timer = window.setTimeout(() => select(idx + 1), DURATION); }
+    };
+    const stop = () => { auto = false; root.classList.add('is-manual'); schedule(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); select(i); });
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(k)) { e.preventDefault(); stop(); select(i + (k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1), true); }
+      });
+    });
+    root.addEventListener('pointerenter', () => { if (auto) { clearTimeout(timer); root.classList.add('is-hold'); } });
+    root.addEventListener('pointerleave', () => { root.classList.remove('is-hold'); schedule(); });
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+    root.style.setProperty('--dur', `${DURATION}ms`);
+  });
+</script>
+<style>
+  .tour { display: grid; gap: 1.25rem; }
+  /* Desktop: the screenshot panel takes exactly the height of the tab list (image cropped from the top-left). */
+  @media (min-width: 1024px) {
+    .tour { grid-template-columns: 360px minmax(0, 1fr); gap: 2rem; align-items: stretch; }
+    .tour__list { align-content: stretch; grid-auto-rows: 1fr; }
+    .tour__tab { padding-block: 1.25rem; align-items: center; }
+    .tour__stage { height: 100%; }
+    .tour__panel { position: absolute; inset: 0; }
+    .tour__panel :global(.tour__shot) { height: 100%; display: flex; flex-direction: column; }
+    .tour__panel :global(.tour__shot img) { flex: 1; min-height: 0; object-fit: cover; object-position: left top; }
+  }
+  .tour__list { display: grid; gap: 0.5rem; }
+  @media (max-width: 1023px) { .tour__list { grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.35rem; } .tour__tab { scroll-snap-align: start; } }
+  .tour__tab {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: start; text-align: left;
+    padding: 1rem 1.1rem; border-radius: var(--r-md); border: 1px solid transparent; background: transparent; cursor: pointer; color: inherit;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
+  }
+  .tour__tab:hover { background: #fff; border-color: var(--line); }
+  .tour__tab[aria-selected='true'] { background: #fff; border-color: var(--line); box-shadow: var(--sh-md); }
+  .tour__tab .icon-tile { width: 38px; height: 38px; border-radius: 10px; }
+  .tour__tab[aria-selected='false'] .icon-tile { --tile-bg: var(--bg-soft); --tile-fg: var(--muted); --tile-bd: var(--line); }
+  .tour__txt { display: grid; gap: 0.2rem; min-width: 0; }
+  .tour__label { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 1rem; letter-spacing: -0.01em; }
+  .tour__desc { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+  .tour__bar { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 0; height: 2px; background: transparent; }
+  .tour__bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .tour.is-running .tour__tab[aria-selected='true'] .tour__bar i { animation: tourBar var(--dur) linear forwards; }
+  .tour.is-hold .tour__tab[aria-selected='true'] .tour__bar i { animation-play-state: paused; }
+  .tour.is-manual .tour__tab[aria-selected='true'] .tour__bar i { transform: scaleX(1); }
+  @keyframes tourBar { to { transform: scaleX(1); } }
+  .tour__stage { position: relative; min-width: 0; }
+  .tour__panel { animation: tourIn 0.55s var(--ease); }
+  @keyframes tourIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: none; } }
+</style>

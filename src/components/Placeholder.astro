@@ -1,0 +1,54 @@
+---
+// Intentional dummy asset box. Used wherever a real screenshot / illustration has not been supplied.
+import Icon from './Icon.astro';
+interface Props {
+  label: string;
+  note?: string;
+  ratio?: string;           // e.g. '16/10'
+  icon?: string;
+  frame?: boolean;          // wrap in product-window chrome
+  tone?: 'net' | 'guard' | 'hr' | 'indigo';
+  compact?: boolean;
+  class?: string;
+}
+const { label, note = 'Replace with actual screenshot', ratio = '16/10', icon = 'monitor', frame = false, tone = 'net', compact = false, class: className } = Astro.props;
+---
+<figure class:list={['ph', `tone-${tone}`, { 'ph--frame': frame, 'ph--compact': compact }, className]} role="img" aria-label={`Placeholder: ${label}. ${note}.`}>
+  {frame && (
+    <div class="ph__chrome" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <div class="ph__url"></div>
+    </div>
+  )}
+  <div class="ph__body" style={`aspect-ratio:${ratio}`}>
+    <slot name="behind" />
+    <div class="ph__label">
+      <span class="icon-tile"><Icon name={icon} size={20} /></span>
+      <span class="ph__title">[ {label} ]</span>
+      <span class="ph__note">{note}</span>
+    </div>
+  </div>
+</figure>
+<style>
+  .ph { position: relative; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-md); overflow: hidden; }
+  .ph__chrome { display: flex; align-items: center; gap: 6px; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+  .ph__chrome > span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .ph__url { margin-left: 0.75rem; height: 18px; flex: 0 1 220px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+  .ph__body {
+    position: relative; display: grid; place-items: center; width: 100%; overflow: hidden;
+    background:
+      repeating-linear-gradient(135deg, rgba(11, 23, 54, 0.025) 0 1px, transparent 1px 14px),
+      linear-gradient(180deg, #fbfcfe, var(--bg-soft));
+  }
+  .ph__body::before { content: ''; position: absolute; inset: 14px; border: 1.5px dashed var(--line-2); border-radius: calc(var(--r-lg) - 8px); pointer-events: none; z-index: 1; }
+  .ph__label {
+    position: relative; z-index: 2; display: grid; justify-items: center; gap: 0.5rem; text-align: center;
+    padding: 1rem 1.25rem; border-radius: var(--r-md); background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--line); box-shadow: var(--sh-sm); max-width: calc(100% - 3rem);
+  }
+  .ph__title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); text-transform: uppercase; }
+  .ph__note { font-size: 0.8125rem; color: var(--muted); }
+  .ph--compact .ph__label { padding: 0.75rem 0.9rem; gap: 0.35rem; }
+  .ph--compact .icon-tile { width: 34px; height: 34px; border-radius: 9px; }
+</style>

@@ -1,0 +1,63 @@
+---
+// Five disconnected tools converging into one NettNexx console.
+import Icon from '../Icon.astro';
+interface Props { tools: { label: string; icon: string }[] }
+const { tools } = Astro.props;
+const ys = [10, 30, 50, 70, 90];
+---
+<div class="cv" data-inview data-loop role="img" aria-label="Five separate tools — wireless, switching and routing, firewall, hypervisor and server health — converging into a single NettNexx console">
+  <ul class="cv__tools" role="list" aria-hidden="true">
+    {tools.map((t, i) => (
+      <li style={`--i:${i}`}><span class="cv__ic"><Icon name={t.icon} size={17} /></span>{t.label}<span class="cv__x"></span></li>
+    ))}
+  </ul>
+  <svg class="cv__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {ys.map((y, i) => (
+      <g>
+        <path d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} class="cv__base" vector-effect="non-scaling-stroke" />
+        <path d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} class="cv__flow" pathLength="100" vector-effect="non-scaling-stroke" style={`--i:${i}`} />
+      </g>
+    ))}
+  </svg>
+  <div class="cv__arrow" aria-hidden="true"><Icon name="arrowRight" size={18} /></div>
+  <div class="cv__console" aria-hidden="true">
+    <span class="cv__console-ring"></span>
+    <span class="icon-tile"><Icon name="network" size={24} /></span>
+    <span class="cv__console-name">NettNexx</span>
+    <span class="cv__console-sub">One live console</span>
+    <span class="cv__layers">
+      {['Wireless', 'Infra', 'WAN', 'Firewall', 'VMs', 'Storage', 'Assets'].map((l, i) => <i style={`--i:${i}`}>{l}</i>)}
+    </span>
+  </div>
+</div>
+<style>
+  .cv { position: relative; display: grid; gap: 1rem; align-items: center; }
+  .cv__tools { display: grid; gap: 0.6rem; }
+  .cv__tools li { position: relative; display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); box-shadow: var(--sh-xs); transition: border-color 0.5s, transform 0.5s var(--ease); transition-delay: calc(var(--i) * 0.08s); }
+  .cv__ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--bg-soft); color: var(--muted); transition: background 0.5s, color 0.5s; transition-delay: inherit; }
+  .cv.is-in .cv__ic { background: var(--blue-50); color: var(--blue); }
+  .cv__x { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); transition: background 0.5s; transition-delay: inherit; }
+  .cv.is-in .cv__x { background: var(--blue); }
+  .cv__wires { display: none; }
+  .cv__arrow { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--blue); transform: rotate(90deg); box-shadow: var(--sh-sm); }
+  .cv__console { position: relative; display: grid; justify-items: center; gap: 0.5rem; padding: 1.75rem 1.25rem; border-radius: var(--r-xl); background: linear-gradient(180deg, #fff, var(--blue-50)); border: 1px solid var(--blue-100); box-shadow: var(--sh-lg); text-align: center; --tile-bg: var(--blue); --tile-fg: #fff; }
+  .cv__console .icon-tile { width: 54px; height: 54px; border-radius: 16px; }
+  .cv__console-ring { position: absolute; inset: -8px; border-radius: 34px; border: 1px dashed var(--blue-200); animation: hubPulse 3.6s ease-in-out infinite; }
+  @keyframes hubPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .cv__console-name { font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; color: var(--ink); letter-spacing: -0.02em; }
+  .cv__console-sub { font-size: 0.8125rem; color: var(--muted); margin-top: -0.4rem; }
+  .cv__layers { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin-top: 0.5rem; }
+  .cv__layers i { font-style: normal; font-size: 0.6875rem; font-weight: 700; color: var(--blue-600); background: #fff; border: 1px solid var(--blue-100); border-radius: 6px; padding: 0.15rem 0.45rem; opacity: 0; transform: translateY(6px); transition: opacity 0.5s, transform 0.5s var(--ease); transition-delay: calc(0.8s + var(--i) * 0.08s); }
+  .cv.is-in .cv__layers i { opacity: 1; transform: none; }
+  @media (min-width: 860px) {
+    .cv { grid-template-columns: 1fr 0.8fr 0.95fr; gap: 0; }
+    .cv__tools { gap: 0; height: 100%; grid-template-rows: repeat(5, 1fr); align-items: center; padding-block: 0.25rem; }
+    .cv__tools li { margin: 0.3rem 0; }
+    .cv__wires { display: block; width: 100%; height: 100%; }
+    .cv__arrow { display: none; }
+    .cv__base { fill: none; stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .cv__flow { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 16 84; stroke-dashoffset: 100; opacity: 0; }
+    .cv.is-in .cv__flow { animation: cvFlow 3s var(--ease) infinite; animation-delay: calc(var(--i) * 0.35s); }
+    @keyframes cvFlow { 0% { stroke-dashoffset: 100; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -16; opacity: 0; } }
+  }
+</style>

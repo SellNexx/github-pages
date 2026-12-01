@@ -1,0 +1,43 @@
+---
+interface Props { phases: { phase: string; title: string; duration: string; description?: string }[]; tone?: 'net' | 'guard' }
+const { phases, tone = 'guard' } = Astro.props;
+---
+<ol class:list={['tl', `tone-${tone}`]} role="list" data-inview style={`--n:${phases.length}`}>
+  <li class="tl__track" aria-hidden="true"><span></span></li>
+  {phases.map((p, i) => (
+    <li class="tl__item" style={`--i:${i}`}>
+      <span class="tl__node" aria-hidden="true"><span>{i + 1}</span></span>
+      <div class="tl__card card card--hover">
+        <p class="tl__phase">{p.phase}</p>
+        <h3 class="tl__title">{p.title}</h3>
+        {p.description && <p class="tl__desc">{p.description}</p>}
+        <p class="tl__dur"><span class="tl__clock" aria-hidden="true"></span>{p.duration}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  /* Steps are centred: number node above each card, connector runs through the node centres. */
+  .tl { position: relative; display: grid; gap: 1.5rem; list-style: none; padding: 0; }
+  .tl__track { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 2px; margin-left: -1px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .tl__track span { position: absolute; inset: 0; background: linear-gradient(180deg, var(--accent), var(--blue)); transform: scaleY(0); transform-origin: top; transition: transform 1.6s var(--ease) 0.2s; }
+  .tl.is-in .tl__track span { transform: scaleY(1); }
+  .tl__item { position: relative; display: grid; justify-items: center; gap: 1rem; text-align: center; }
+  .tl__node { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 2px solid var(--line); font-weight: 700; color: var(--muted); font-size: 0.875rem; transition: border-color 0.4s, color 0.4s, background 0.4s, transform 0.5s var(--ease-spring); transition-delay: calc(var(--i) * 0.35s + 0.3s); }
+  .tl.is-in .tl__node { border-color: var(--accent); color: #fff; background: var(--accent); transform: scale(1.04); box-shadow: 0 0 0 6px var(--tile-bg); }
+  .tl__card { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 1.5rem 1.4rem; display: grid; gap: 0.45rem; justify-items: center; }
+  .tl__phase { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .tl__title { font-size: var(--fs-h3); }
+  .tl__desc { font-size: 0.9375rem; }
+  .tl__dur { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; padding: 0.3rem 0.7rem; border-radius: var(--r-pill); background: var(--bg-soft); border: 1px solid var(--line); font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  .tl__clock { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; position: relative; }
+  .tl__clock::after { content: ''; position: absolute; left: 50%; top: 1.5px; width: 1.5px; height: 4px; margin-left: -0.75px; background: currentColor; transform-origin: 50% 100%; animation: spin 4s linear infinite; }
+  @media (min-width: 960px) {
+    .tl { grid-template-columns: repeat(var(--n), 1fr); gap: 1.25rem; }
+    .tl__track { left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 21px; bottom: auto; width: auto; height: 2px; margin-left: 0; }
+    .tl__track span { background: linear-gradient(90deg, var(--accent), var(--blue)); transform: scaleX(0); transform-origin: left; }
+    .tl.is-in .tl__track span { transform: scaleX(1); }
+    .tl__item { gap: 1.25rem; align-content: start; }
+    .tl__card { height: 100%; max-width: none; align-content: start; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Icon from '../Icon.astro';
+interface Props { checks: string[] }
+const { checks } = Astro.props;
+---
+<div class="zt" data-inview data-loop role="img" aria-label={`Each access request passes ${checks.join(', ')} checks before reaching the application`}>
+  <div class="zt__row" aria-hidden="true">
+    <span class="zt__end"><Icon name="laptop" size={20} /><small>Request</small></span>
+    <div class="zt__gates">
+      <span class="zt__line"><i></i></span>
+      {checks.map((c, i) => (
+        <span class="zt__gate" style={`--i:${i}`}><b><Icon name="check" size={12} stroke={2.8} /></b>{c}</span>
+      ))}
+    </div>
+    <span class="zt__end zt__end--app"><Icon name="grid" size={20} /><small>Granted</small></span>
+  </div>
+  <p class="zt__cap">Evaluated on every request — not once per session.</p>
+</div>
+<style>
+  .zt { padding: 1.5rem; border-radius: var(--r-xl); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-lg); --cyc: 5s; }
+  .zt__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; }
+  .zt__end { display: grid; justify-items: center; gap: 0.25rem; padding: 0.7rem; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); }
+  .zt__end small { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .zt__end--app { color: var(--green); background: var(--green-50); border-color: var(--blue-200); }
+  .zt.is-in .zt__end--app { animation: grant var(--cyc) ease infinite; }
+  @keyframes grant { 0%, 70%, 100% { box-shadow: none; } 78%, 92% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 16%, transparent); } }
+  .zt__gates { position: relative; display: grid; gap: 0.5rem; }
+  .zt__line { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 2px; background: var(--line); display: none; }
+  .zt__gate { position: relative; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.65rem; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 0.75rem; font-weight: 650; color: var(--ink-2); }
+  .zt__gate b { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--line-2); color: transparent; flex: none; }
+  .zt.is-in .zt__gate b { animation: gate var(--cyc) ease infinite; animation-delay: calc(var(--i) * 0.6s); }
+  .zt.is-in .zt__gate { animation: gateBox var(--cyc) ease infinite; animation-delay: calc(var(--i) * 0.6s); }
+  @keyframes gate { 0%, 6% { background: #fff; border-color: var(--line-2); color: transparent; } 12%, 80% { background: var(--green-500); border-color: var(--green-500); color: #fff; } 100% { background: #fff; border-color: var(--line-2); color: transparent; } }
+  @keyframes gateBox { 0%, 6%, 100% { border-color: var(--line); } 12%, 80% { border-color: var(--blue-200); } }
+  .zt__cap { margin-top: 1rem; font-size: 0.8125rem; color: var(--muted); text-align: center; }
+</style>
+<style>
+  .zt__gates, .zt__gate { min-width: 0; }
+  @media (max-width: 420px) {
+    .zt { padding: 1rem; }
+    .zt__row { gap: 0.5rem; }
+    .zt__end { padding: 0.5rem 0.4rem; }
+    .zt__end small { font-size: 0.5625rem; }
+    .zt__gate { padding: 0.45rem 0.5rem; }
+  }
+</style>

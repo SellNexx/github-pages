@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+// `visible={false}` keeps only the BreadcrumbList structured data (no on-page trail).
+interface Props { items: { label: string; href: string }[]; visible?: boolean }
+const { items, visible = true } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...items];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, site.url).href })),
+};
+---
+{visible && (
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol role="list">
+    {all.map((c, i) => (
+      <li>
+        {i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        {i < all.length - 1 && <Icon name="chevronRight" size={14} />}
+      </li>
+    ))}
+  </ol>
+</nav>
+)}
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.8125rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .crumbs a { transition: color 0.2s; }
+  .crumbs a:hover { color: var(--blue); }
+  .crumbs [aria-current] { color: var(--ink-2); font-weight: 600; }
+  .crumbs :global(svg) { color: var(--faint); }
+</style>

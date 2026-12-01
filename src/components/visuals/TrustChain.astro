@@ -1,0 +1,39 @@
+---
+import Icon from '../Icon.astro';
+interface Props { chain: { label: string; icon: string }[] }
+const { chain } = Astro.props;
+---
+<div class="tc" data-inview data-loop role="img" aria-label={`Security policy following the chain: ${chain.map((c) => c.label).join(' → ')}`} style={`--n:${chain.length}`}>
+  <div class="tc__policy" aria-hidden="true"><Icon name="shieldCheck" size={16} /> One policy, end to end</div>
+  <ol class="tc__chain" role="list" aria-hidden="true">
+    {chain.map((c, i) => (
+      <li style={`--i:${i}`}>
+        <span class="tc__node"><Icon name={c.icon} size={22} /></span>
+        <span class="tc__label">{c.label}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="tc__rail" aria-hidden="true"><span></span></div>
+</div>
+<style>
+  .tc { position: relative; padding: 1.5rem; border-radius: var(--r-xl); background: linear-gradient(180deg, #fff, var(--green-50)); border: 1px solid var(--blue-200); box-shadow: var(--sh-md); }
+  .tc__policy { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--blue-200); color: var(--green); font-size: 0.75rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .tc__chain { position: relative; z-index: 1; display: grid; gap: 1rem; }
+  .tc__chain li { display: flex; align-items: center; gap: 0.9rem; }
+  .tc__node { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; border: 1px solid var(--line); color: var(--muted); box-shadow: var(--sh-sm); transition: all 0.5s var(--ease); flex: none; }
+  .tc.is-in .tc__node { animation: tcOn 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.6s); }
+  @keyframes tcOn { 0%, 100% { color: var(--muted); border-color: var(--line); background: #fff; } 8%, 60% { color: var(--green); border-color: var(--blue-200); background: var(--green-50); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 10%, transparent), var(--sh-sm); } }
+  .tc__label { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 1rem; }
+  .tc__rail { position: absolute; left: calc(1.5rem + 25px); top: 5.5rem; bottom: 2.5rem; width: 2px; background: var(--line); }
+  .tc__rail span { position: absolute; inset: 0; background: var(--green-500); transform-origin: top; transform: scaleY(0); }
+  .tc.is-in .tc__rail span { animation: tcRail 6s ease-in-out infinite; }
+  @keyframes tcRail { 0% { transform: scaleY(0); } 45%, 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (min-width: 700px) {
+    .tc__chain { grid-template-columns: repeat(var(--n), 1fr); }
+    .tc__chain li { flex-direction: column; text-align: center; gap: 0.6rem; }
+    .tc__rail { left: calc(1.5rem + (100% - 3rem) / var(--n) / 2); right: calc(1.5rem + (100% - 3rem) / var(--n) / 2); top: calc(1.5rem + 2.6rem + 26px); bottom: auto; width: auto; height: 2px; }
+    .tc__rail span { transform-origin: left; transform: scaleX(0); }
+    .tc.is-in .tc__rail span { animation-name: tcRailX; }
+    @keyframes tcRailX { 0% { transform: scaleX(0); opacity: 1; } 45%, 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  }
+</style>

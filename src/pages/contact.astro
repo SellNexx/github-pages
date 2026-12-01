@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/Container.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { contact as d } from '../data/pages';
+import { site } from '../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: d.seo.title, url: `${site.url}/contact`, about: { '@id': `${site.url}/#organization` } }];
+---
+<Base title={d.seo.title} description={d.seo.description} schema={schema} ogImage="/og/contact-sellnexx.png">
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <Container>
+      <Breadcrumbs items={[{ label: 'Contact', href: '/contact' }]} visible={false} />
+      <div class="contact__grid">
+        <div class="contact__copy">
+          <p class="eyebrow eyebrow--pill"><span class="pulse-dot"></span>{d.eyebrow}</p>
+          <h1 class="h1 contact__title" id="contact-title">{d.title}</h1>
+          <p class="lead">{d.body}</p>
+
+          <div class="next">
+            <h2 class="next__title">What happens next</h2>
+            <ol role="list">
+              {d.next.map((n, i) => (
+                <li style={`--i:${i}`}><span class="next__n">{i + 1}</span><Icon name={n.icon} size={18} />{n.title}</li>
+              ))}
+            </ol>
+          </div>
+
+          <a class="mailcard" href={`mailto:${site.salesEmail}`}>
+            <span class="icon-tile"><Icon name="mail" size={20} /></span>
+            <span><small>Prefer email?</small><strong>{site.salesEmail}</strong></span>
+            <Icon name="arrowUpRight" size={18} class="mailcard__go" />
+          </a>
+
+          <ul class="quick" role="list" aria-label="Products">
+            <li><a href="/netnexx" class="tone-net"><i></i>NettNexx</a></li>
+            <li><a href="/guardnexx" class="tone-guard"><i></i>GuardNexx</a></li>
+            <li><a href="/hrnexx" class="tone-hr"><i></i>HRNexx <span class="badge badge--soon">Soon</span></a></li>
+          </ul>
+        </div>
+        <div class="contact__form card">
+          <h2 class="contact__form-title">Send us an inquiry</h2>
+          <InquiryForm formName="contact" subject="SellNexx inquiry" submitLabel={d.submit} fields={d.fields as any} />
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>
+<style>
+  .contact { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 3vw, 4.5rem) clamp(4rem, 3rem + 4vw, 7rem); background: linear-gradient(180deg, #fff, var(--bg-soft)); }
+  .contact__grid { position: relative; display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 1024px) { .contact__grid { grid-template-columns: 0.9fr 1.1fr; gap: 4.5rem; } }
+  .contact__copy { display: grid; gap: 1.5rem; justify-items: start; animation: fadeUp 0.8s var(--ease) both; }
+  .contact__title { font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem); }
+  .next { width: 100%; padding: 1.35rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
+  .next__title { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .next ol { display: grid; gap: 0.85rem; }
+  .next li { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; animation: fadeUp 0.6s var(--ease) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+  .next li :global(svg) { color: var(--blue); flex: none; }
+  .next__n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--blue-50); color: var(--blue); font-size: 0.75rem; font-weight: 700; flex: none; }
+  .mailcard { display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: 1rem 1.1rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-xs); transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; }
+  .mailcard:hover { transform: translateY(-2px); box-shadow: var(--sh-md); border-color: var(--blue-100); }
+  .mailcard small { display: block; font-size: 0.75rem; color: var(--muted); }
+  .mailcard strong { display: block; color: var(--ink); word-break: break-all; }
+  :global(.mailcard__go) { margin-left: auto; color: var(--blue); transition: transform 0.3s var(--ease-spring); flex: none; }
+  .mailcard:hover :global(.mailcard__go) { transform: translate(3px, -3px); }
+  .quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .quick a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); transition: border-color 0.2s, transform 0.25s var(--ease); }
+  .quick a:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .quick i { width: 8px; height: 8px; border-radius: 3px; background: var(--accent); }
+  .quick .tone-hr i { background: var(--amber-500); }
+  .quick .badge { font-size: 0.625rem; padding: 0.1rem 0.4rem; }
+  .contact__form { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-xl); box-shadow: var(--sh-lg); animation: fadeUp 0.9s var(--ease) 0.15s both; }
+  .contact__form-title { font-size: 1.375rem; margin-bottom: 1.5rem; }
+</style>

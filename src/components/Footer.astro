@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { footer, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="/" aria-label="SellNexx home" class="footer__logo">
+          <img src={site.logo} alt="SellNexx" width="150" height="24" loading="lazy" />
+        </a>
+        <p>{footer.blurb}</p>
+        <a href={`mailto:${site.salesEmail}`} class="footer__mail">
+          <Icon name="mail" size={16} /> {site.salesEmail}
+        </a>
+        <div class="footer__pillars" aria-label="Product architecture">
+          <span class="tone-net"><i></i>Operate</span>
+          <span class="tone-guard"><i></i>Protect</span>
+          <span class="tone-hr"><i></i>Manage</span>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        {footer.columns.map((col) => (
+          <div>
+            <h2 class="footer__title">{col.title}</h2>
+            <ul role="list">
+              {col.links.map((l: { label: string; href: string; badge?: string }) => (
+                <li>
+                  <a href={l.href}>
+                    {l.label}
+                    {l.badge && <span class="badge badge--soon">{l.badge}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© {year} SellNexx. All rights reserved.</p>
+      <p class="footer__tagline">{site.tagline}</p>
+      <button class="footer__top-btn" type="button" data-back-to-top>
+        Back to top <Icon name="arrowRight" size={15} />
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; background: var(--bg-soft); border-top: 1px solid var(--line); padding-block: clamp(3.5rem, 2rem + 5vw, 5.5rem) 2rem; }
+  .footer__top { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .footer__top { grid-template-columns: 1fr 2fr; gap: 4rem; } }
+  .footer__brand { display: grid; gap: 1.1rem; align-content: start; max-width: 360px; }
+  .footer__logo img { height: 24px; width: auto; }
+  .footer__brand p { font-size: 0.9375rem; color: var(--muted); }
+  .footer__mail { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--ink); width: fit-content; transition: color 0.2s; }
+  .footer__mail:hover { color: var(--blue); }
+  .footer__pillars { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  .footer__pillars span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .footer__pillars i { width: 8px; height: 8px; border-radius: 3px; background: var(--accent); }
+  .footer__pillars .tone-hr i { background: var(--amber-500); }
+  .footer__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  @media (min-width: 640px) { .footer__cols { grid-template-columns: repeat(4, 1fr); } }
+  .footer__title { font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; margin-bottom: 1rem; }
+  .footer__cols ul { display: grid; gap: 0.7rem; }
+  .footer__cols a { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; color: var(--ink-2); transition: color 0.2s, transform 0.25s var(--ease); }
+  .footer__cols a:hover { color: var(--blue); transform: translateX(3px); }
+  .footer__cols .badge { font-size: 0.625rem; padding: 0.12rem 0.4rem; }
+  .footer__bottom {
+    margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;
+    font-size: 0.875rem; color: var(--muted);
+  }
+  .footer__tagline { font-weight: 600; color: var(--ink-2); }
+  .footer__top-btn { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--line); background: #fff; padding: 0.45rem 0.85rem; border-radius: var(--r-pill); cursor: pointer; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); transition: border-color 0.2s, transform 0.25s var(--ease); }
+  .footer__top-btn :global(svg) { transform: rotate(-90deg); transition: transform 0.3s var(--ease-spring); }
+  .footer__top-btn:hover { border-color: var(--line-2); }
+  .footer__top-btn:hover :global(svg) { transform: rotate(-90deg) translateX(3px); }
+</style>

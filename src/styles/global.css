@@ -1,0 +1,429 @@
+/* ==========================================================================
+   SellNexx design system — premium light theme
+   ========================================================================== */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+:root {
+  /* Ink & surfaces */
+  --ink: #0b1736;            /* deep navy — headings */
+  --ink-2: #2a3654;          /* body strong */
+  --text: #46526e;           /* body */
+  --muted: #6b7791;          /* secondary */
+  --faint: #98a2b8;
+  --bg: #ffffff;
+  --bg-soft: #f6f8fc;
+  --bg-tint: #eef3fd;
+  --bg-ink: #0b1736;
+  --line: #e4e9f2;
+  --line-2: #d5dcea;
+
+  /* Brand (from the SellNexx mark) */
+  --blue: #1a73e8;
+  --blue-600: #155fc4;
+  --blue-50: #eaf2fe;
+  --blue-100: #d6e6fd;
+  --blue-200: #b8d1f8;
+  --indigo: #4f46e5;
+  --indigo-50: #eef0ff;
+  --green: #188038;          /* AA-safe text green */
+  --green-500: #34a853;
+  --green-50: #e8f5ec;
+  --amber: #a86400;          /* AA-safe text amber */
+  --amber-500: #fbbc04;
+  --amber-50: #fff6dc;
+  --red: #d93025;
+  --red-500: #ea4335;
+  --red-50: #fdeceb;
+
+  /* Product accents */
+  --net: var(--blue);
+  --net-50: var(--blue-50);
+  --guard: var(--green);
+  --guard-50: var(--green-50);
+  --hr: var(--amber);
+  --hr-50: var(--amber-50);
+
+  /* Type */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  /* Type scale anchored on a 36px section heading (banners use --fs-h1) */
+  --fs-lg: 1.125rem;                                   /* 18px lead */
+  --fs-h4: 1.0625rem;                                  /* 17px small card title */
+  --fs-h3: 1.25rem;                                    /* 20px card title */
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);   /* 28 → 36px section heading */
+  --fs-h1: clamp(2.125rem, 1.45rem + 3vw, 3.75rem);   /* 34 → 60px banner heading */
+
+  /* Space & shape */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --maxw: 1240px;
+  --section: 80px;           /* vertical padding of every section */
+  --sh-gap: 48px;            /* section heading → content */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --sh-xs: 0 1px 2px rgba(11, 23, 54, 0.05);
+  --sh-sm: 0 1px 2px rgba(11, 23, 54, 0.04), 0 2px 8px -2px rgba(11, 23, 54, 0.06);
+  --sh-md: 0 1px 2px rgba(11, 23, 54, 0.04), 0 12px 32px -12px rgba(11, 23, 54, 0.14);
+  --sh-lg: 0 2px 4px rgba(11, 23, 54, 0.04), 0 28px 60px -24px rgba(11, 23, 54, 0.22);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--blue) 28%, transparent);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --nav-h: 72px;
+
+  /* The four colours of the SellNexx mark */
+  --c1: #1a73e8; --c2: #fbbc04; --c3: #ea4335; --c4: #34a853;
+  --c1-ink: #1a73e8; --c2-ink: #b06000; --c3-ink: #d93025; --c4-ink: #188038;   /* AA-safe for icons/text */
+  --c1-soft: #e8f0fe; --c2-soft: #fef7e0; --c3-soft: #fce8e6; --c4-soft: #e6f4ea;
+  --brand-bar: linear-gradient(90deg, var(--c1) 0 25%, var(--c2) 25% 50%, var(--c3) 50% 75%, var(--c4) 75% 100%);
+
+  /* One CTA button colour on every page, whatever the page theme (SellNexx purple). */
+  --cta: #7c3aed;
+  --cta-hover: #6d28d9;
+}
+@media (max-width: 640px) { :root { --section: 64px; --sh-gap: 36px; } }
+
+/* ---------- Theme 3: Royal Purple (SellNexx company pages) ----------
+   Violet brand accent with warm lavender neutrals. <html data-sn-theme="purple">; also the default. */
+:root, :root[data-sn-theme='purple'] {
+  /* All product accents use the homepage purple (single-theme site). */
+  --green: #6d28d9; --green-500: #7c3aed; --green-50: #f3eefe;
+  --amber: #6d28d9; --amber-500: #8b5cf6; --amber-50: #f3eefe;
+  --ink: #1a1033;
+  --ink-2: #33284f;
+  --text: #4d456b;
+  --muted: #716a8f;
+  --faint: #a59fbf;
+  --bg-soft: #f8f6fd;
+  --bg-tint: #f2edfd;
+  --line: #e9e4f5;
+  --line-2: #dad3ee;
+  --blue: #7c3aed;
+  --blue-600: #6d28d9;
+  --blue-50: #f3eefe;
+  --blue-100: #e7dcfd;
+  --blue-200: #d0bbfb;
+  --indigo: #c026d3;
+  --indigo-50: #fbeefd;
+  --sh-xs: 0 1px 2px rgba(26, 16, 51, 0.05);
+  --sh-sm: 0 1px 2px rgba(26, 16, 51, 0.04), 0 2px 8px -2px rgba(26, 16, 51, 0.07);
+  --sh-md: 0 1px 2px rgba(26, 16, 51, 0.04), 0 12px 32px -12px rgba(26, 16, 51, 0.16);
+  --sh-lg: 0 2px 4px rgba(26, 16, 51, 0.04), 0 28px 60px -24px rgba(26, 16, 51, 0.24);
+}
+
+/* ---------- Theme 2: Royal Indigo ----------
+   Same structure, a deeper indigo/violet brand accent and cooler lavender neutrals.
+   Applied with <html data-sn-theme="indigo">. Product colors (GuardNexx green, HRNexx amber) are kept. */
+:root[data-sn-theme='indigo'] {
+  --ink: #15123d;
+  --ink-2: #2d2a55;
+  --text: #4a4870;
+  --muted: #6e6c91;
+  --faint: #a09fbd;
+  --bg-soft: #f7f6fd;
+  --bg-tint: #efedfd;
+  --line: #e7e5f4;
+  --line-2: #d8d5ec;
+  --blue: #4f46e5;
+  --blue-600: #4338ca;
+  --blue-50: #eeedfd;
+  --blue-100: #dedcfb;
+  --blue-200: #c4c0f6;
+  --indigo: #9333ea;
+  --indigo-50: #f5ecfe;
+  --sh-xs: 0 1px 2px rgba(21, 18, 61, 0.05);
+  --sh-sm: 0 1px 2px rgba(21, 18, 61, 0.04), 0 2px 8px -2px rgba(21, 18, 61, 0.07);
+  --sh-md: 0 1px 2px rgba(21, 18, 61, 0.04), 0 12px 32px -12px rgba(21, 18, 61, 0.16);
+  --sh-lg: 0 2px 4px rgba(21, 18, 61, 0.04), 0 28px 60px -24px rgba(21, 18, 61, 0.24);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  font-feature-settings: 'cv11', 'ss01';
+}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+h1, h2, h3, h4 { color: var(--ink); font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: color-mix(in srgb, var(--blue) 16%, transparent); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 1000;
+  background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: var(--r-sm);
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Layout ---------- */
+.container { width: 100%; max-width: calc(var(--maxw) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--narrow { max-width: calc(880px + var(--gutter) * 2); }
+.section { padding-block: var(--section); position: relative; }
+.section--tight { padding-block: var(--section); }
+.section--soft { background: var(--bg-soft); }
+.section--tint { background: linear-gradient(180deg, var(--bg-soft) 0%, #fff 100%); }
+.section--lined { border-top: 1px solid var(--line); }
+.grid { display: grid; gap: clamp(1rem, 0.7rem + 1vw, 1.5rem); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+@media (min-width: 1024px) {
+  .grid-3-fixed { grid-template-columns: repeat(3, 1fr); }
+  .grid-4-fixed { grid-template-columns: repeat(4, 1fr); }
+  .grid-2-fixed { grid-template-columns: repeat(2, 1fr); }
+}
+.split { display: grid; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split--wide-right { grid-template-columns: 0.9fr 1.1fr; }
+  .split--wide-left { grid-template-columns: 1.1fr 0.9fr; }
+}
+.stack > * + * { margin-top: var(--stack, 1rem); }
+
+/* ---------- Typography helpers ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue);
+}
+.eyebrow--pill {
+  padding: 0.4rem 0.85rem 0.4rem 0.6rem; border-radius: var(--r-pill);
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-xs); color: var(--ink-2);
+}
+.pulse-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green-500); flex: none; }
+.pulse-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 2.2s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(3); opacity: 0; } }
+
+.h1, .h2, .h3 { color: var(--ink); font-family: var(--font-display); text-wrap: balance; }
+.h1 { font-size: var(--fs-h1); font-weight: 750; letter-spacing: -0.035em; line-height: 1.04; }
+.h2 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.025em; line-height: 1.17; }
+.h3 { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+.lead { font-size: var(--fs-lg); line-height: 1.65; color: var(--text); }
+.muted { color: var(--muted); }
+.text-gradient {
+  background: linear-gradient(92deg, var(--blue) 0%, var(--indigo) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--ink); --btn-fg: #fff; --btn-bd: transparent;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.75rem 1.35rem; border-radius: var(--r-pill);
+  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bd);
+  font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.005em; line-height: 1.2; white-space: nowrap;
+  cursor: pointer; overflow: hidden; isolation: isolate;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.2s, border-color 0.2s, color 0.2s;
+  will-change: transform;
+}
+.btn::before { /* sheen */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s var(--ease);
+}
+.btn:hover::before { transform: translateX(120%); }
+.btn:hover { box-shadow: var(--sh-md); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn--primary { --btn-bg: var(--cta); box-shadow: 0 1px 2px color-mix(in srgb, var(--cta) 30%, transparent), 0 8px 20px -8px color-mix(in srgb, var(--cta) 55%, transparent), inset 0 1px 0 rgba(255,255,255,0.18); }
+.btn--primary:hover { --btn-bg: var(--cta-hover); box-shadow: 0 1px 2px color-mix(in srgb, var(--cta) 30%, transparent), 0 14px 30px -10px color-mix(in srgb, var(--cta) 60%, transparent); }
+.btn--dark { --btn-bg: var(--ink); }
+.btn--dark:hover { --btn-bg: #14244d; }
+.btn--secondary { --btn-bg: #fff; --btn-fg: var(--ink); --btn-bd: var(--line-2); box-shadow: var(--sh-xs); }
+.btn--secondary::before { background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--blue) 8%, transparent) 50%, transparent 70%); }
+.btn--secondary:hover { --btn-bd: #b9c4d8; }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); padding-inline: 0.5rem; min-height: 44px; }
+.btn--ghost:hover { box-shadow: none; color: var(--blue); }
+.btn--sm { min-height: 40px; padding: 0.5rem 1rem; font-size: 0.875rem; }
+.btn--lg { min-height: 54px; padding: 0.9rem 1.65rem; font-size: 1rem; }
+.btn .btn__arrow { transition: transform 0.3s var(--ease-spring); flex: none; }
+.btn:hover .btn__arrow { transform: translateX(4px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+@media (max-width: 520px) {
+  .btn-row--stack-mobile { flex-direction: column; align-items: stretch; }
+  .btn-row--stack-mobile .btn { width: 100%; }
+}
+
+.link-arrow { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--blue); }
+.link-arrow svg { transition: transform 0.3s var(--ease-spring); }
+.link-arrow:hover svg { transform: translateX(4px); }
+
+/* ---------- Tags & badges ---------- */
+.tag {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.7rem; border-radius: var(--r-pill);
+  font-size: 0.8125rem; font-weight: 500; color: var(--ink-2);
+  background: var(--bg-soft); border: 1px solid var(--line);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.tag:hover { background: #fff; border-color: var(--line-2); transform: translateY(-1px); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill);
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.badge--soon { background: var(--amber-50); color: var(--amber); border: 1px solid var(--blue-200); }
+.badge--blue { background: var(--blue-50); color: var(--blue-600); border: 1px solid var(--blue-100); }
+.badge--green { background: var(--green-50); color: var(--green); border: 1px solid var(--blue-200); }
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--sh-xs); overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+.card--hover:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); border-color: var(--line-2); }
+
+/* cursor spotlight — driven by --mx/--my set in JS */
+.spotlight::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200%), color-mix(in srgb, var(--blue) 7%, transparent), transparent 45%);
+  opacity: 0; transition: opacity 0.35s;
+}
+.spotlight:hover::after { opacity: 1; }
+
+.icon-tile {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px;
+  background: var(--tile-bg, var(--blue-50)); color: var(--tile-fg, var(--blue));
+  border: 1px solid var(--tile-bd, color-mix(in srgb, var(--blue) 14%, transparent));
+  transition: transform 0.4s var(--ease-spring);
+}
+.card:hover .icon-tile, .feature:hover .icon-tile { transform: rotate(-6deg) scale(1.06); }
+.tone-net { --tile-bg: var(--blue-50); --tile-fg: var(--blue); --tile-bd: color-mix(in srgb, var(--blue) 16%, transparent); --accent: var(--blue); }
+.tone-guard { --tile-bg: var(--green-50); --tile-fg: var(--green); --tile-bd: color-mix(in srgb, var(--green) 16%, transparent); --accent: var(--green); }
+.tone-hr { --tile-bg: var(--amber-50); --tile-fg: var(--amber); --tile-bd: color-mix(in srgb, var(--amber) 18%, transparent); --accent: var(--amber); }
+.tone-indigo { --tile-bg: var(--indigo-50); --tile-fg: var(--indigo); --tile-bd: color-mix(in srgb, var(--indigo) 16%, transparent); --accent: var(--indigo); }
+.tone-red { --tile-bg: var(--red-50); --tile-fg: var(--red); --tile-bd: rgba(217,48,37,.16); --accent: var(--red); }
+
+/* ---------- Decorative backgrounds ---------- */
+.bg-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: 0.55;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+}
+.bg-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(11, 23, 54, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 10%, transparent 75%);
+}
+
+/* ---------- Checklist ---------- */
+.checklist { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.checklist li { display: flex; gap: 0.75rem; align-items: flex-start; color: var(--ink-2); font-weight: 500; }
+.checklist .check {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+  background: var(--tile-bg, var(--blue-50)); color: var(--tile-fg, var(--blue));
+}
+
+/* ---------- Scroll reveal ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal='fade'] { transform: none; }
+.js [data-reveal='scale'] { transform: scale(0.97); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- Shared loop helpers ---------- */
+[data-loop].is-paused, [data-loop].is-paused * { animation-play-state: paused !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.skel { display: block; height: 8px; border-radius: 6px; background: linear-gradient(90deg, #e9eef6 0%, #f4f7fb 40%, #e9eef6 80%); background-size: 200% 100%; animation: shimmer 3.2s linear infinite; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes wordIn { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.wd { display: inline-block; animation: wordIn 0.9s var(--ease) both; animation-delay: calc(var(--w) * 55ms + 80ms); }
+@keyframes orbit { from { transform: rotate(0deg) translateX(var(--r)) rotate(0deg); } to { transform: rotate(360deg) translateX(var(--r)) rotate(-360deg); } }
+.split > *, .grid > * { min-width: 0; }
+
+/* ---------- Design variations (only both rendered while the switcher is on) ---------- */
+
+/* ---------- Section headings: one line on desktop (font scaled to fit by interactions.ts) ---------- */
+.section-title { text-align: center; }
+@media (min-width: 1024px) { .fit-line { white-space: nowrap; width: 100%; max-width: 100%; justify-self: stretch; text-wrap: nowrap; } }
+@keyframes tourBar { to { transform: scaleX(1); } }
+
+
+/* ---------- CTA button style 2 — Press: tactile button (hard offset shadow, ink border) ----------
+   Hover presses the button into its shadow and swaps the fill; click presses it flat.
+   `translate` is used (not transform) so it composes with the magnetic hover effect. */
+html[data-btn='2'] .btn--primary,
+html[data-btn='2'] .btn--secondary {
+  --ink-b: #1a1033;
+  border: 2px solid var(--ink-b); border-radius: 12px; font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink-b);
+  transition: background-color 0.25s ease, color 0.25s ease, translate 0.2s ease, box-shadow 0.2s ease;
+}
+html[data-btn='2'] .btn--primary::before,
+html[data-btn='2'] .btn--secondary::before { display: none; }
+html[data-btn='2'] .btn--primary:hover,
+html[data-btn='2'] .btn--secondary:hover { translate: 2px 2px; box-shadow: 2px 2px 0 var(--ink-b); }
+html[data-btn='2'] .btn--primary:active,
+html[data-btn='2'] .btn--secondary:active { translate: 4px 4px; box-shadow: 0 0 0 var(--ink-b); }
+html[data-btn='2'] .btn--secondary { --btn-bg: #fff; --btn-fg: var(--ink-b); }
+html[data-btn='2'] .btn--secondary:hover { --btn-bg: var(--ink-b); --btn-fg: #fff; }
+html[data-btn='2'] .btn--sm { box-shadow: 3px 3px 0 var(--ink-b); }
+/* Press: brand colour (purple; the page colour inside the bottom CTA) → ink on hover with lilac text */
+html[data-btn='2'] .btn--primary { --btn-bg: var(--cta); --btn-fg: #fff; }
+html[data-btn='2'] .btn--primary:hover { --btn-bg: var(--ink-b); --btn-fg: #d8c8ff; }
+html[data-btn='2'] .btn--primary:hover .btn__arrow { color: #d8c8ff; }
+
+/* ---------- SellNexx four-colour mark before section labels (the only multi-colour accent) ---------- */
+.eyebrow:not(.eyebrow--pill)::before {
+  content: ''; flex: none; width: 20px; height: 6px; border-radius: 2px; background: var(--brand-bar);
+  transform-origin: left; transition: transform 0.5s var(--ease);
+}
+:is([data-reveal], .sh):not(.is-in) .eyebrow:not(.eyebrow--pill)::before { transform: scaleX(0.25); }
+
+/* ---------- Four-colour card icons: icons (and hover edge) cycle blue → yellow → red → green ---------- */
+:is(.grid, .capgrid) > :nth-child(4n+1) { --bc: var(--c1-ink); --bs: var(--c1-soft); --bb: var(--c1); }
+:is(.grid, .capgrid) > :nth-child(4n+2) { --bc: var(--c2-ink); --bs: var(--c2-soft); --bb: var(--c2); }
+:is(.grid, .capgrid) > :nth-child(4n+3) { --bc: var(--c3-ink); --bs: var(--c3-soft); --bb: var(--c3); }
+:is(.grid, .capgrid) > :nth-child(4n+4) { --bc: var(--c4-ink); --bs: var(--c4-soft); --bb: var(--c4); }
+.grid > .card .icon-tile,
+.grid > .feature .icon-tile { --tile-bg: var(--bs); --tile-fg: var(--bc); --tile-bd: color-mix(in srgb, var(--bb) 28%, transparent); }
+.grid > .card--hover::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--bb); z-index: 2;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease);
+}
+.grid > .card--hover:hover::before { transform: scaleX(1); }
+.grid > .card--hover:hover { border-color: color-mix(in srgb, var(--bb) 35%, var(--line)); }
+.grid > .spotlight::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200%), color-mix(in srgb, var(--bb) 9%, transparent), transparent 45%); }
+

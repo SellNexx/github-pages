@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'dark' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: boolean;
+  magnetic?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', size = 'md', arrow = false, magnetic = false, class: className, ...rest } = Astro.props;
+---
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, { 'btn--sm': size === 'sm', 'btn--lg': size === 'lg' }, className]}
+  data-magnetic={magnetic ? '' : undefined}
+  {...rest}
+>
+  <slot />
+  {arrow && <Icon name="arrowRight" size={size === 'lg' ? 18 : 16} class="btn__arrow" />}
+</a>

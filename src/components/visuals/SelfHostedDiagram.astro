@@ -1,0 +1,58 @@
+---
+import Icon from '../Icon.astro';
+interface Props { layers: { label: string; sub: string; icon: string }[] }
+const { layers } = Astro.props;
+const [env, ...stack] = layers;
+---
+<div class="shd" data-inview data-loop role="img" aria-label={`Architecture: ${layers.map((l) => l.label).join(' → ')}. Network telemetry is not sent to an external cloud by default.`}>
+  <div class="shd__env" aria-hidden="true">
+    <div class="shd__env-head">
+      <span class="icon-tile"><Icon name={env.icon} size={18} /></span>
+      <span><strong>{env.label}</strong><small>{env.sub}</small></span>
+      <span class="shd__lock"><Icon name="lock" size={14} /> Boundary</span>
+    </div>
+    <ol class="shd__stack" role="list">
+      {stack.map((l, i) => (
+        <li style={`--i:${i}`}>
+          {i > 0 && <span class="shd__link"><i></i></span>}
+          <div class:list={['shd__node', { 'shd__node--core': i === 0 }]}>
+            <span class="icon-tile"><Icon name={l.icon} size={20} /></span>
+            <span><strong>{l.label}</strong><small>{l.sub}</small></span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="shd__cloud" aria-hidden="true">
+    <span class="shd__blocked"><i></i><b><Icon name="x" size={12} stroke={2.6} /></b></span>
+    <span class="shd__cloud-box"><Icon name="cloudOff" size={22} /><span>No telemetry egress<br />by default</span></span>
+  </div>
+</div>
+<style>
+  .shd { position: relative; display: grid; gap: 1rem; }
+  @media (min-width: 700px) { .shd { grid-template-columns: 1fr auto; align-items: center; gap: 0; } }
+  .shd__env { position: relative; padding: 1.25rem; border-radius: var(--r-xl); border: 1.5px dashed var(--blue-200); background: linear-gradient(180deg, rgba(234,242,254,.7), rgba(255,255,255,.9)); }
+  .shd__env::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 18%, transparent); animation: envGlow 3.5s ease-in-out infinite; pointer-events: none; }
+  @keyframes envGlow { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--blue) 0%, transparent); } 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 12%, transparent); } }
+  .shd__env-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem; }
+  .shd__env-head .icon-tile { width: 36px; height: 36px; border-radius: 10px; }
+  .shd strong { display: block; font-family: var(--font-display); color: var(--ink); font-size: 0.9375rem; letter-spacing: -0.01em; }
+  .shd small { display: block; font-size: 0.75rem; color: var(--muted); }
+  .shd__lock { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-600); background: #fff; border: 1px solid var(--blue-100); padding: 0.25rem 0.55rem; border-radius: var(--r-pill); }
+  .shd__stack { display: grid; justify-items: center; }
+  .shd__stack li { display: grid; justify-items: center; width: 100%; }
+  .shd__node { display: flex; align-items: center; gap: 0.8rem; width: min(100%, 320px); padding: 0.9rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-sm); opacity: 0; transform: translateY(10px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--i) * 0.25s); }
+  .shd.is-in .shd__node { opacity: 1; transform: none; }
+  .shd__node--core { border-color: var(--blue-200); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 8%, transparent), var(--sh-md); --tile-bg: var(--blue); --tile-fg: #fff; }
+  .shd__link { position: relative; width: 2px; height: 30px; background: var(--blue-100); overflow: hidden; }
+  .shd__link i { position: absolute; left: 0; width: 2px; height: 10px; background: var(--blue); border-radius: 2px; animation: packet 1.4s linear infinite; animation-delay: calc(var(--i) * 0.3s); }
+  @keyframes packet { from { top: -10px; } to { top: 30px; } }
+  .shd__cloud { display: flex; align-items: center; justify-content: center; gap: 0; }
+  .shd__blocked { position: relative; display: none; width: 64px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); }
+  .shd__blocked b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-50); color: var(--blue); border: 1px solid var(--blue-200); }
+  .shd__cloud-box { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: var(--r-md); background: var(--bg-soft); border: 1px dashed var(--line-2); color: var(--muted); font-size: 0.8125rem; font-weight: 600; line-height: 1.35; }
+  @media (min-width: 700px) {
+    .shd__blocked { display: block; }
+    .shd__cloud-box { flex-direction: column; text-align: center; padding: 1rem; max-width: 150px; }
+  }
+</style>

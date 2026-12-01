@@ -1,0 +1,394 @@
+---
+import Icon from './Icon.astro';
+import { nav, site, navExtras } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const isActive = (href?: string) => !!href && href.split('#')[0] === current;
+// Only the first dropdown containing the current page (by exact, non-anchor link) is highlighted.
+const activeGroup = nav.find((n) => n.children?.some((c) => !c.href.includes('#') && isActive(c.href)))?.label;
+const groupActive = (label: string) => label === activeGroup;
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+const key = (href: string) => href.replace(/^\//, '').split('#')[0];
+const groups = (children: { group?: string }[]) => [...new Set(children.map((c) => c.group ?? ''))];
+---
+<header class="nav" data-nav>
+  <div class="nav__progress" aria-hidden="true"><span data-progress></span></div>
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="SellNexx home">
+      <img src={site.logo} alt="SellNexx" width="140" height="23" />
+    </a>
+
+    <nav class="nav__primary" aria-label="Primary">
+      <ul class="nav__list" role="list">
+        {nav.map((item) =>
+          item.children ? (
+            <li class="nav__item has-menu" data-menu>
+              <button
+                class:list={['nav__link', { 'is-active': groupActive(item.label) }]}
+                type="button"
+                aria-expanded="false"
+                aria-controls={`menu-${slug(item.label)}`}
+              >
+                {item.label}
+                <Icon name="chevronDown" size={15} class="nav__chev" />
+              </button>
+              <div class:list={['menu', `menu--${slug(item.label)}`]} id={`menu-${slug(item.label)}`}>
+                <span class="menu__caret" aria-hidden="true"></span>
+                <div class="mm">
+                  {item.label === 'Products' ? (
+                    <div class="mm__layout mm__layout--products" data-pv-root>
+                      <div class="mm__col">
+                        <p class="mm__label">Products</p>
+                        <ul class="mm__list" role="list" data-hl>
+                          <li class="mm__hl" aria-hidden="true"></li>
+                          {item.children.map((c, i) => {
+                            const x = navExtras.products[key(c.href)];
+                            return (
+                              <li style={`--i:${i}`}>
+                                <a href={c.href} class:list={['mm__item', `tone-${c.tone ?? 'net'}`, { 'is-preview': i === 0 }]} data-pv={key(c.href)} aria-current={isActive(c.href) ? 'page' : undefined}>
+                                  <span class="icon-tile mm__icon"><Icon name={c.icon ?? 'box'} size={20} /></span>
+                                  <span class="mm__text">
+                                    <span class="mm__title">{c.label}<span class:list={['mm__status', { 'mm__status--soon': x?.status === 'Coming soon' }]}><i></i>{x?.status}</span></span>
+                                    <span class="mm__desc">{c.description}</span>
+                                  </span>
+                                  <Icon name="arrowRight" size={16} class="mm__arrow" />
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        <div class="mm__foot">
+                          <a href="/#products" class="mm__foot-link">Compare all products <Icon name="arrowRight" size={15} /></a>
+                        </div>
+                      </div>
+                      <div class="mm__preview" aria-hidden="true">
+                        {item.children.map((c, i) => {
+                          const k = key(c.href); const x = navExtras.products[k];
+                          return (
+                            <a href={c.href} tabindex="-1" class:list={['mm__pv', `tone-${c.tone ?? 'net'}`, { 'is-on': i === 0 }]} data-pv-panel={k}>
+                              <div class="mm__pv-media">
+                                {x?.shot ? <img src={x.shot} alt="" width="800" height="569" loading="lazy" decoding="async" /> : (
+                                  <div class="mm__pv-soon"><span>{c.label}</span><em>In development</em></div>
+                                )}
+                              </div>
+                              <div class="mm__pv-body">
+                                <span class="mm__pv-head">
+                                  {x?.logo ? <img src={x.logo} alt="" width={x.logoW} height={x.logoH} class="mm__pv-logo" /> : <strong class="mm__pv-name">{c.label}</strong>}
+                                  <span class="mm__pv-pillar">{x?.pillar}</span>
+                                </span>
+                                <span class="mm__pv-line">{x?.line}</span>
+                                <span class="mm__pv-cta">{x?.cta} <Icon name="arrowRight" size={15} /></span>
+                              </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : item.label === 'Solutions' ? (
+                    <div class="mm__layout mm__layout--solutions">
+                      <div class="mm__groups">
+                        {groups(item.children).map((g) => (
+                          <div class="mm__col">
+                            <p class="mm__label">{g}</p>
+                            <ul class="mm__list" role="list" data-hl>
+                              <li class="mm__hl" aria-hidden="true"></li>
+                              {item.children!.filter((c) => (c.group ?? '') === g).map((c, i) => (
+                                <li style={`--i:${i}`}>
+                                  <a href={c.href} class:list={['mm__item mm__item--compact', `tone-${c.tone ?? 'net'}`]}>
+                                    <span class="icon-tile mm__icon"><Icon name={c.icon ?? 'box'} size={18} /></span>
+                                    <span class="mm__text"><span class="mm__title">{c.label}</span><span class="mm__desc">{c.description}</span></span>
+                                    <Icon name="arrowRight" size={15} class="mm__arrow" />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <a href={navExtras.solutions.cta.href} class="mm__promo">
+                        <span class="mm__promo-orb" aria-hidden="true"></span>
+                        <span class="icon-tile mm__promo-icon"><Icon name="compass" size={22} /></span>
+                        <span class="mm__promo-title">{navExtras.solutions.title}</span>
+                        <span class="mm__promo-text">{navExtras.solutions.text}</span>
+                        <span class="mm__promo-btn">{navExtras.solutions.cta.label} <Icon name="arrowRight" size={15} /></span>
+                      </a>
+                    </div>
+                  ) : (
+                    <div class="mm__layout mm__layout--resources">
+                      <div class="mm__col">
+                        <p class="mm__label">{item.label}</p>
+                        <ul class="mm__list mm__list--grid" role="list" data-hl>
+                          <li class="mm__hl" aria-hidden="true"></li>
+                          {item.children.map((c, i) => (
+                            <li style={`--i:${i}`}>
+                              <a href={c.href} class:list={['mm__item mm__item--compact', `tone-${c.tone ?? 'net'}`]}>
+                                <span class="icon-tile mm__icon"><Icon name={c.icon ?? 'box'} size={18} /></span>
+                                <span class="mm__text"><span class="mm__title">{c.label}</span><span class="mm__desc">{c.description}</span></span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <a href={navExtras.resources.href} class="mm__feature">
+                        <span class="mm__feature-media"><img src={navExtras.resources.shot} alt="" width="800" height="569" loading="lazy" decoding="async" /><span class="mm__play"><Icon name="play" size={22} /></span></span>
+                        <span class="mm__feature-k">{navExtras.resources.kicker}</span>
+                        <span class="mm__feature-t">{navExtras.resources.title}</span>
+                        <span class="mm__feature-x">{navExtras.resources.text}</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li class="nav__item">
+              <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          )
+        )}
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="/contact" class="btn btn--primary btn--sm nav__cta" data-magnetic>
+        Talk to Sales <Icon name="arrowRight" size={16} class="btn__arrow" />
+      </a>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="mobile" id="mobile-menu" data-mobile hidden>
+    <nav class="mobile__inner container" aria-label="Mobile">
+      <ul role="list" class="mobile__list">
+        {nav.map((item, i) =>
+          item.children ? (
+            <li class="mobile__group" style={`--i:${i}`}>
+              <details open={item.label === 'Products'}>
+                <summary>{item.label}<Icon name="chevronDown" size={18} /></summary>
+                <ul role="list">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href} class={`mobile__sublink tone-${c.tone ?? 'net'}`}>
+                        <span class="icon-tile"><Icon name={c.icon ?? 'box'} size={18} /></span>
+                        <span>
+                          <span class="mobile__subtitle">{c.label}{c.badge && <span class="badge badge--soon">{c.badge}</span>}</span>
+                          {c.description && <span class="mobile__subdesc">{c.description}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li class="mobile__group" style={`--i:${i}`}>
+              <a class="mobile__link" href={item.href}>{item.label}<Icon name="arrowRight" size={18} /></a>
+            </li>
+          )
+        )}
+      </ul>
+      <div class="mobile__cta">
+        <a href="/contact" class="btn btn--primary btn--lg">Talk to Sales <Icon name="arrowRight" size={18} class="btn__arrow" /></a>
+        <a href={`mailto:${site.salesEmail}`} class="mobile__mail"><Icon name="mail" size={16} />{site.salesEmail}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  }
+  .nav.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 24px -18px rgba(11, 23, 54, 0.35); background: rgba(255, 255, 255, 0.9); }
+  .nav.menu-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; border-bottom-color: var(--line); }
+  .nav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+  .nav__progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: var(--brand-bar); opacity: 0.95; }
+  .nav__inner { display: flex; align-items: center; gap: 2rem; height: var(--nav-h); transition: height 0.3s var(--ease); }
+  .nav.is-scrolled .nav__inner { height: 64px; }
+  .nav__logo { display: inline-flex; flex: none; padding: 0.25rem 0; transition: opacity 0.2s, transform 0.3s var(--ease); }
+  .nav__logo:hover { transform: translateY(-1px); }
+  .nav__logo img { height: 23px; width: auto; }
+
+  .nav__primary { flex: 1; display: flex; justify-content: center; }
+  .nav__list { display: flex; align-items: center; gap: 0.25rem; }
+  .nav__item { position: relative; }
+  .nav__link {
+    position: relative; display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.55rem 0.85rem; border-radius: var(--r-pill); border: 0; background: none; cursor: pointer;
+    font-size: 0.9375rem; font-weight: 550; color: var(--ink-2);
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav__link::after {
+    content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem; height: 2px; border-radius: 2px;
+    background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+  }
+  .nav__link:hover, .has-menu.is-open > .nav__link { color: var(--ink); background: var(--bg-soft); }
+  .nav__link.is-active { color: var(--blue); }
+  .nav__link.is-active::after { transform: scaleX(1); }
+  :global(.nav__chev) { transition: transform 0.3s var(--ease); opacity: 0.7; }
+  .has-menu.is-open :global(.nav__chev) { transform: rotate(180deg); }
+
+  /* ---------- Mega menus ---------- */
+  .nav__inner { position: relative; }
+  .nav__item.has-menu { position: static; }
+  .menu {
+    --caret-x: 50%;
+    position: absolute; top: calc(100% - 4px); left: 50%; width: min(var(--mw, 820px), calc(100vw - 2 * var(--gutter)));
+    opacity: 0; visibility: hidden; transform: translate(-50%, 10px) scale(0.985); transform-origin: var(--caret-x) top;
+    transition: opacity 0.22s var(--ease), transform 0.32s var(--ease), visibility 0s linear 0.32s;
+  }
+  .menu::before { content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 24px; } /* hover bridge */
+  .menu--products { --mw: 880px; }
+  .menu--solutions { --mw: 900px; }
+  .menu--resources { --mw: 780px; }
+  .has-menu.is-open > .menu { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
+  .menu__caret { position: absolute; top: -6px; left: var(--caret-x); width: 14px; height: 14px; margin-left: -7px; background: #fff; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); border-radius: 3px 0 0 0; z-index: 1; transition: left 0.3s var(--ease); }
+  .mm {
+    position: relative; overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 2px 4px rgba(11,23,54,.04), 0 30px 70px -24px rgba(11,23,54,.28);
+  }
+  .mm__layout { display: grid; }
+  .mm__layout--products { grid-template-columns: 1fr 340px; }
+  .mm__layout--solutions { grid-template-columns: 1fr 260px; }
+  .mm__layout--resources { grid-template-columns: 1fr 280px; }
+  .mm__col { padding: 1.35rem 1.1rem 1.1rem; display: flex; flex-direction: column; min-width: 0; }
+  .mm__groups { display: grid; grid-template-columns: 1fr 1fr; }
+  .mm__groups .mm__col + .mm__col { border-left: 1px solid var(--line); }
+  .mm__label { padding: 0 0.75rem 0.65rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .mm__list { position: relative; display: grid; gap: 0.15rem; }
+  .mm__list--grid { grid-template-columns: 1fr 1fr; }
+  /* sliding hover highlight */
+  .mm__hl { position: absolute; left: var(--hl-x, 0); top: var(--hl-y, 0); width: var(--hl-w, 0); height: var(--hl-h, 0); border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: top 0.32s var(--ease), left 0.32s var(--ease), width 0.32s var(--ease), height 0.32s var(--ease), opacity 0.2s; }
+  .mm__list.has-hl .mm__hl { opacity: 1; }
+  .mm__list li:not(.mm__hl) { position: relative; opacity: 0; transform: translateY(6px); transition: opacity 0.35s var(--ease), transform 0.4s var(--ease); }
+  .has-menu.is-open .mm__list li:not(.mm__hl) { opacity: 1; transform: none; transition-delay: calc(0.05s + var(--i) * 0.04s); }
+  .mm__item { position: relative; display: flex; align-items: center; gap: 0.85rem; padding: 0.8rem 0.75rem; border-radius: 14px; }
+  .mm__item--compact { padding: 0.7rem 0.75rem; align-items: flex-start; }
+  .mm__icon { width: 42px; height: 42px; border-radius: 12px; flex: none; transition: transform 0.4s var(--ease-spring), background 0.25s, color 0.25s; }
+  .mm__item--compact .mm__icon { width: 36px; height: 36px; border-radius: 10px; }
+  .mm__item:hover .mm__icon, .mm__item:focus-visible .mm__icon, .mm__item.is-preview .mm__icon { background: var(--tile-fg); color: #fff; transform: rotate(-6deg) scale(1.05); }
+  .mm__text { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+  .mm__title { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-weight: 650; color: var(--ink); font-size: 0.9375rem; }
+  .mm__desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.45; }
+  .mm__status { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.45rem; border-radius: var(--r-pill); font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; background: var(--green-50); color: var(--green); }
+  .mm__status i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .mm__status--soon { background: var(--amber-50); color: var(--amber); }
+  :global(.mm__arrow) { flex: none; color: var(--tile-fg, var(--blue)); opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.3s var(--ease); }
+  .mm__item:hover :global(.mm__arrow), .mm__item:focus-visible :global(.mm__arrow), .mm__item.is-preview :global(.mm__arrow) { opacity: 1; transform: none; }
+  .mm__foot { margin-top: auto; padding: 0.9rem 0.75rem 0.1rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); margin-inline: 0.1rem; }
+  .mm__foot-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; font-weight: 650; color: var(--cta); }
+  .mm__foot-link :global(svg) { transition: transform 0.3s var(--ease-spring); }
+  .mm__foot-link:hover :global(svg) { transform: translateX(4px); }
+  .mm__mark { display: inline-flex; gap: 3px; }
+  .mm__mark i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  /* product preview pane — purple panel, same family as the Solutions promo */
+  .mm { --menu-grad: linear-gradient(150deg, #7c3aed 0%, #6d28d9 55%, #5b21b6 100%); }
+  .mm__preview { position: relative; isolation: isolate; margin: 0.6rem; border-radius: 16px; background: var(--menu-grad); overflow: hidden; min-height: 340px; color: #fff; }
+  .mm__preview::after { content: ''; position: absolute; z-index: -1; width: 240px; height: 240px; right: -90px; bottom: -100px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 30px rgba(255,255,255,.05), 0 0 0 60px rgba(255,255,255,.035); }
+  .mm__pv { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.9rem; padding: 1.3rem; opacity: 0; transform: translateY(8px); transition: opacity 0.3s var(--ease), transform 0.4s var(--ease); pointer-events: none; }
+  .mm__pv.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .mm__pv-media { position: relative; height: 150px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); flex: none; }
+  .mm__pv-media img { position: absolute; left: 14px; top: 14px; width: calc(100% + 60px); max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); transition: transform 0.8s var(--ease); }
+  .mm__pv.is-on .mm__pv-media img { transform: translate(-4px, -3px); }
+  .mm__pv-soon { position: absolute; inset: 10px; display: grid; place-content: center; gap: 0.3rem; text-align: center; border-radius: 10px; border: 1.5px dashed rgba(255,255,255,.45); }
+  .mm__pv-soon span { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; color: #fff; }
+  .mm__pv-soon em { font-style: normal; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #e9d5ff; }
+  .mm__pv-body { position: relative; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .mm__pv-head { display: flex; align-items: center; gap: 0.6rem; }
+  .mm__pv-logo { height: 16px; width: auto; padding: 6px 10px; border-radius: 8px; background: #fff; box-sizing: content-box; }
+  .mm__pv-name { font-family: var(--font-display); font-size: 1.125rem; color: #fff; }
+  .mm__pv-pillar { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .mm__pv-line { font-size: 0.8125rem; color: rgba(255,255,255,.88); line-height: 1.5; }
+  .mm__pv-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; padding: 0.55rem 0.95rem; border-radius: var(--r-pill); background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 700; box-shadow: 0 8px 20px -10px rgba(0,0,0,.4); }
+  .mm__pv-cta :global(svg) { color: var(--cta); }
+  /* solutions promo */
+  .mm__promo { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; gap: 0.6rem; margin: 0.6rem; padding: 1.4rem; border-radius: 16px; color: #fff; background: var(--menu-grad); }
+  .mm__promo-orb { position: absolute; z-index: -1; width: 220px; height: 220px; right: -80px; bottom: -90px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 0 0 30px rgba(255,255,255,.06), 0 0 0 60px rgba(255,255,255,.04); transition: transform 0.8s var(--ease); }
+  .mm__promo:hover .mm__promo-orb { transform: scale(1.12) translate(-10px, -10px); }
+  .mm__promo-icon { --tile-bg: rgba(255,255,255,.16); --tile-fg: #fff; --tile-bd: rgba(255,255,255,.25); }
+  .mm__promo-title { font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; margin-top: 0.4rem; }
+  .mm__promo-text { font-size: 0.8125rem; line-height: 1.5; color: rgba(255,255,255,.85); }
+  .mm__promo-btn { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; padding: 0.55rem 0.95rem; border-radius: var(--r-pill); background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 700; box-shadow: 0 8px 20px -10px rgba(0,0,0,.4); transition: transform 0.3s var(--ease); }
+  .mm__promo-btn :global(svg) { color: var(--cta); transition: transform 0.3s var(--ease-spring); }
+  .mm__promo:hover .mm__promo-btn { transform: translateY(-2px); }
+  .mm__promo:hover .mm__promo-btn :global(svg) { transform: translateX(3px); }
+  /* resources feature */
+  .mm__feature { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.6rem; padding: 0.6rem 0.6rem 1.1rem; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); transition: border-color 0.25s, box-shadow 0.3s; }
+  .mm__feature:hover { border-color: var(--blue-100); box-shadow: var(--sh-md); }
+  .mm__feature-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 11px; border: 1px solid var(--line); background: #fff; margin-bottom: 0.5rem; }
+  .mm__feature-media img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 0.8s var(--ease); }
+  .mm__feature:hover .mm__feature-media img { transform: scale(1.06); }
+  .mm__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--blue); box-shadow: var(--sh-md); transition: transform 0.35s var(--ease-spring); }
+  .mm__feature:hover .mm__play { transform: scale(1.12); }
+  .mm__feature-k, .mm__feature-t, .mm__feature-x { padding-inline: 0.5rem; }
+  .mm__feature-k { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+  .mm__feature-t { font-family: var(--font-display); font-weight: 750; color: var(--ink); font-size: 1rem; letter-spacing: -0.015em; }
+  .mm__feature-x { font-size: 0.8125rem; color: var(--muted); line-height: 1.45; }
+  @media (max-width: 1180px) {
+    .mm__layout--solutions { grid-template-columns: 1fr 220px; }
+    .mm__desc { font-size: 0.75rem; }
+  }
+
+  .nav__actions { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+  .nav__burger {
+    display: none; position: relative; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; cursor: pointer; box-shadow: var(--sh-xs);
+  }
+  .nav__burger span {
+    position: absolute; left: 13px; right: 13px; height: 1.75px; border-radius: 2px; background: var(--ink);
+    transition: transform 0.35s var(--ease), opacity 0.2s, top 0.35s var(--ease);
+  }
+  .nav__burger span:nth-child(1) { top: 15px; }
+  .nav__burger span:nth-child(2) { top: 21px; }
+  .nav__burger span:nth-child(3) { top: 27px; }
+  .nav__burger[aria-expanded='true'] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .nav__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+  .nav__burger[aria-expanded='true'] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+  .mobile {
+    position: fixed; inset: var(--nav-h) 0 0 0; background: #fff; overflow-y: auto; overscroll-behavior: contain;
+    border-top: 1px solid var(--line);
+    opacity: 0; transform: translateY(-8px); transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+  }
+  .mobile.is-open { opacity: 1; transform: none; }
+  .mobile__inner { padding-block: 1rem 2.5rem; display: flex; flex-direction: column; min-height: 100%; }
+  .mobile__list { display: grid; }
+  .mobile__group { border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(10px); transition: opacity 0.4s var(--ease), transform 0.45s var(--ease); transition-delay: calc(var(--i) * 45ms + 60ms); }
+  .mobile.is-open .mobile__group { opacity: 1; transform: none; }
+  .mobile summary, .mobile__link {
+    display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0.25rem; cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); letter-spacing: -0.02em; list-style: none;
+  }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary :global(svg) { transition: transform 0.3s var(--ease); color: var(--muted); }
+  .mobile details[open] summary :global(svg) { transform: rotate(180deg); }
+  .mobile details ul { display: grid; gap: 0.25rem; padding: 0 0 1rem; }
+  .mobile__sublink { display: flex; gap: 0.85rem; align-items: center; padding: 0.6rem 0.25rem; border-radius: var(--r-md); }
+  .mobile__sublink:active { background: var(--bg-soft); }
+  .mobile__subtitle { display: flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--ink); }
+  .mobile__subtitle .badge { font-size: 0.6rem; padding: 0.12rem 0.4rem; }
+  .mobile__subdesc { display: block; font-size: 0.8125rem; color: var(--muted); }
+  .mobile__cta { margin-top: 2rem; display: grid; gap: 1rem; justify-items: center; }
+  .mobile__cta .btn { width: 100%; }
+  .mobile__mail { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+
+  @media (max-width: 1023px) {
+    .nav__primary { display: none; }
+    .nav__burger { display: inline-block; }
+    .nav__inner { justify-content: space-between; }
+  }
+  @media (max-width: 480px) {
+    .nav__cta { display: none; }
+  }
+  @media (min-width: 1024px) { .mobile { display: none !important; } }
+</style>
