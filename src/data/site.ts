@@ -59,6 +59,7 @@ export const nav: NavItem[] = [
   {
     label: 'Resources',
     children: [
+      { label: 'Blog', description: 'Guides on IT operations and security', href: '/blog', icon: 'fileText', tone: 'net' },
       { label: 'NettNexx Integrations', description: 'Works with what you already run', href: '/netnexx#integrations', icon: 'plug', tone: 'net' },
       { label: 'NettNexx Security Model', description: 'How data control is enforced', href: '/netnexx#security', icon: 'shield', tone: 'net' },
       { label: 'GuardNexx Deployment Models', description: 'Cloud SaaS, On-Premises, Hybrid', href: '/guardnexx#deployment', icon: 'layers', tone: 'guard' },
@@ -104,6 +105,7 @@ export const footer = {
     {
       title: 'Resources',
       links: [
+        { label: 'Blog', href: '/blog' },
         { label: 'NettNexx Integrations', href: '/netnexx#integrations' },
         { label: 'GuardNexx Deployment', href: '/guardnexx#deployment' },
         { label: 'Implementation', href: '/guardnexx#implementation' },

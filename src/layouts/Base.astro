@@ -85,6 +85,8 @@ const jsonLd = [organization, ...schema];
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={title} />
 
+    <slot name="head" />
+
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 
     <!-- Enables reveal-on-scroll styles only when JS runs (no hidden content without JS). -->
