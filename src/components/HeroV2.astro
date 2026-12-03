@@ -23,8 +23,9 @@ const deploy = [
   <div class="h2v__grid" aria-hidden="true"></div>
   <div class="container h2v__inner">
     <div class="h2v__copy">
-      <p class="eyebrow eyebrow--pill h2v__eyebrow"><span class="pulse-dot"></span>{hero.eyebrow}</p>
-      <H class="h1 h2v__title" id={hid} role={H === 'p' ? 'heading' : undefined} aria-level={H === 'p' ? 1 : undefined}>
+      <H class="h2v__h" id={hid} role={H === 'p' ? 'heading' : undefined} aria-level={H === 'p' ? 1 : undefined}>
+      <span class="eyebrow eyebrow--pill h2v__eyebrow"><span class="pulse-dot"></span>{hero.eyebrow}</span>
+      <span class="h1 h2v__title">
         {hero.titleLines.map((line) => (
           <span class="h2v__line">
             {line.map((part) => (part.hl
@@ -33,6 +34,7 @@ const deploy = [
             ))}
           </span>
         ))}
+      </span>
       </H>
       <p class="lead h2v__lead">{hero.body}</p>
       <div class="btn-row btn-row--stack-mobile h2v__ctas">
@@ -61,6 +63,8 @@ const deploy = [
   .h2v__inner { position: relative; display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
   @media (min-width: 1024px) { .h2v__inner { grid-template-columns: 1.05fr 0.95fr; } }
   .h2v__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .h2v__h { display: grid; gap: 1.5rem; justify-items: start; margin: 0; font: inherit; }
+  .h2v__title { display: block; }
   .h2v__eyebrow { animation: fadeUp 0.8s var(--ease) both; }
   .h2v__copy { container-type: inline-size; }
   .h2v__title { max-width: none; font-size: min(var(--fs-h1), 10.6cqi); }

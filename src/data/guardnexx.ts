@@ -1,15 +1,15 @@
 // GuardNexx product page content
 export const guardnexx = {
   seo: {
-    title: 'GuardNexx | Device, Identity & Data Protection Platform',
+    title: 'GuardNexx | Endpoint Security, MDM & Zero Trust Platform',
     description:
-      'GuardNexx unifies device management, identity and access, ZTNA, encryption, DLP, AI governance and compliance across Windows, macOS, Linux and Android.',
+      'GuardNexx unifies endpoint security, device management (MDM), zero trust access, encryption, DLP and compliance across Windows, macOS, Linux and Android.',
   },
   hero: {
-    eyebrow: 'Enterprise device & data protection platform',
+    eyebrow: 'Endpoint security & device management platform',
     title: 'Secure identities. Control devices. Protect data.',
     highlight: 'Control devices.',
-    body: 'GuardNexx brings identity and access control, device management, zero-trust access, encryption, data protection, AI governance and compliance into one platform.',
+    body: 'GuardNexx is an endpoint security platform that brings identity and access control, device management (MDM), zero trust network access, encryption, data loss prevention, AI governance and compliance into one console.',
     primary: { label: 'Request a GuardNexx Demo', href: '/contact?product=guardnexx' },
     secondary: { label: 'Explore Capabilities', href: '#platform' },
     chips: ['Windows', 'macOS', 'Linux', 'Android'],
@@ -35,8 +35,8 @@ export const guardnexx = {
     lead: 'Six layers of protection, managed from one platform, so identity, device and data controls work together instead of in isolation.',
     items: [
       { title: 'Identity & Access', icon: 'fingerprint', description: 'Control who can access which resources, with identity-aware access policies and user provisioning.' },
-      { title: 'Device Management', icon: 'laptop', description: 'Inventory, group, score and remediate devices across Windows, macOS, Linux and Android from one console.' },
-      { title: 'Zero-Trust Access', icon: 'shieldCheck', description: 'Authenticate and authorize every access request while validating device posture, instead of trusting the network.' },
+      { title: 'Device Management', icon: 'laptop', description: 'Device management (MDM) to inventory, group, score and remediate devices across Windows, macOS, Linux and Android from one console.' },
+      { title: 'Zero Trust Access', icon: 'shieldCheck', description: 'Zero trust network access (ZTNA): authenticate and authorize every access request while validating device posture, instead of trusting the network.' },
       { title: 'Device Encryption', icon: 'lock', description: 'Apply and track encryption policies across the fleet so data at rest stays protected on every device.' },
       { title: 'AI Governance', icon: 'sparkles', description: 'Set policies for how AI tools are used with organizational data, and see where those tools are in use.' },
       { title: 'Compliance & Privacy', icon: 'clipboardCheck', description: 'Operational workflows designed around DPDP, GDPR and CCPA requirements, managed alongside your security controls.' },
@@ -45,7 +45,7 @@ export const guardnexx = {
   devices: {
     eyebrow: 'Device management',
     title: 'Know what is connected. Control what it can do.',
-    lead: 'A single inventory of managed devices, with the policy, compliance and remediation controls to keep them in line.',
+    lead: 'Endpoint and device management in a single inventory of managed devices, with the policy, compliance and remediation controls to keep them in line.',
     features: [
       { label: 'Device inventory', icon: 'list' },
       { label: 'Hardware and software tracking', icon: 'cpu' },
@@ -60,7 +60,7 @@ export const guardnexx = {
     platforms: ['Windows', 'macOS', 'Linux', 'Android'],
   },
   zeroTrust: {
-    eyebrow: 'Zero-Trust Network Access',
+    eyebrow: 'Zero Trust Network Access (ZTNA)',
     title: 'Move beyond VPN-only access.',
     body: 'GuardNexx provides Zero-Trust Network Access capabilities that authenticate and authorize access on a per-request basis while validating device posture.',
     features: [

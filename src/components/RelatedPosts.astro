@@ -1,0 +1,47 @@
+---
+// "Related guides": blog articles about one product, shown near the end of its page.
+import { getCollection } from 'astro:content';
+import Container from './Container.astro';
+import SectionHeader from './SectionHeader.astro';
+import Icon from './Icon.astro';
+import { formatDate, readingTime } from '../data/blog';
+interface Props { product: 'nettnexx' | 'guardnexx' | 'hrnexx'; name: string; tone?: 'net' | 'guard' | 'hr'; id: string }
+const { product, name, tone = 'net', id } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.product === product))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const small = (src: string) => src.replace(/-1600\.webp$/, '-800.webp');
+---
+{posts.length > 0 && (
+  <section class="section section--lined" aria-labelledby={id}>
+    <Container>
+      <SectionHeader eyebrow="Related guides" title={`Learn more from the ${name} team.`} lead={`Practical articles on the problems ${name} is built to solve.`} id={id} tone={tone}>
+        <a href="/blog" class="link-arrow">All articles <Icon name="arrowRight" size={17} /></a>
+      </SectionHeader>
+      <div class="rp" data-stagger>
+        {posts.map((p) => (
+          <a class="rp__card" href={`/blog/${p.id}`}>
+            <img src={small(p.data.image)} alt={p.data.imageAlt} width="800" height="450" loading="lazy" decoding="async" />
+            <span class="rp__cat">{p.data.category}</span>
+            <span class="rp__title">{p.data.title}</span>
+            <span class="rp__text">{p.data.excerpt}</span>
+            <span class="rp__meta">{formatDate(p.data.date)} · {readingTime(p.body ?? '')} min read</span>
+          </a>
+        ))}
+      </div>
+    </Container>
+  </section>
+)}
+
+<style>
+  .rp { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+  .rp__card { flex: 1 1 100%; max-width: 400px; }
+  @media (min-width: 760px) { .rp__card { flex: 0 1 calc((100% - 3rem) / 3); min-width: 300px; } }
+  .rp__card { display: grid; align-content: start; gap: 0.6rem; padding: 0.75rem 0.75rem 1.5rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: #fff; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+  .rp__card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+  .rp__card img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; }
+  .rp__cat { padding: 0.4rem 0.5rem 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cta); }
+  .rp__title { padding: 0 0.5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.35; color: var(--ink); }
+  .rp__text { padding: 0 0.5rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text); }
+  .rp__meta { padding: 0 0.5rem; font-size: 0.8125rem; color: var(--muted); }
+</style>

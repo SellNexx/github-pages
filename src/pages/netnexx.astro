@@ -9,6 +9,7 @@ import CapabilityCard from '../components/CapabilityCard.astro';
 import ComparisonBlock from '../components/ComparisonBlock.astro';
 import LogoGrid from '../components/LogoGrid.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import ProductWindow from '../components/visuals/ProductWindow.astro';
 import Convergence from '../components/visuals/Convergence.astro';
 import SelfHostedDiagram from '../components/visuals/SelfHostedDiagram.astro';
@@ -217,6 +218,8 @@ const schema = [
       </ol>
     </Container>
   </section>
+
+  <RelatedPosts product="nettnexx" name="NettNexx" tone="net" id="ne-guides" />
 
   <CTASection tone="net" title={d.cta.title} body={d.cta.body} primary={d.cta.primary} secondary={d.cta.secondary} />
 </Base>

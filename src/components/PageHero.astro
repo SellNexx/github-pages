@@ -50,8 +50,9 @@ tokens.forEach((t, i) => {
             <span class="phero__by">by <strong>SellNexx</strong></span>
           </div>
         )}
-        <p class="eyebrow eyebrow--pill phero__eyebrow"><span class="pulse-dot"></span>{eyebrow}</p>
-        <h1 class="h1 phero__title">
+        <h1 class="phero__h">
+        <span class="eyebrow eyebrow--pill phero__eyebrow"><span class="pulse-dot"></span>{eyebrow}</span>
+        <span class="h1 phero__title">
           {lines.map((line) => (
             <span class={stackLines ? 'phero__line' : 'phero__run'}>
               {line.map((t, j) => (
@@ -59,6 +60,7 @@ tokens.forEach((t, i) => {
               ))}
             </span>
           ))}
+        </span>
         </h1>
         <p class="lead phero__lead">{lead}</p>
         {(primary || secondary) && (
@@ -90,6 +92,9 @@ tokens.forEach((t, i) => {
   .phero__copy { display: grid; gap: 1.5rem; justify-items: start; }
   .phero--centered .phero__copy { justify-items: center; text-align: center; max-width: 820px; margin-inline: auto; }
   .phero__eyebrow { color: var(--ink-2); }
+  /* The keyword line (eyebrow) and the headline share one <h1>, laid out as before. */
+  .phero__h { display: grid; gap: 1.5rem; justify-items: inherit; margin: 0; font: inherit; }
+  .phero__title { display: block; }
   .phero__brand { display: inline-flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0.95rem 0.55rem 0.85rem; margin-bottom: -0.35rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-sm); animation: fadeUp 0.8s var(--ease) both; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
   .phero__brand:hover { transform: translateY(-2px); box-shadow: var(--sh-md); }
   .phero__brand img { height: 22px; width: auto; }

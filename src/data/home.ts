@@ -1,19 +1,19 @@
 // Homepage content
 export const home = {
   seo: {
-    title: 'SellNexx | Enterprise IT Operations & Security Software',
+    title: 'SellNexx | Network Monitoring & Endpoint Security Software',
     description:
-      'SellNexx builds enterprise software for IT operations, network management, device security and compliance. Explore NettNexx, GuardNexx and HRNexx.',
+      'Enterprise IT software from SellNexx: NettNexx for self-hosted network monitoring and GuardNexx for endpoint security, device management and compliance.',
   },
   hero: {
-    eyebrow: 'Enterprise software for modern IT teams',
+    eyebrow: 'Network monitoring & endpoint security software',
     /** Banner headline, one array per line (always 3 lines). `hl` marks the highlighted words. */
     titleLines: [
       [{ t: 'Software that helps' }],
       [{ t: 'IT teams ' }, { t: 'operate', hl: true }, { t: ',' }],
       [{ t: 'secure', hl: true }, { t: ' and ' }, { t: 'scale', hl: true }, { t: '.' }],
     ] as { t: string; hl?: boolean }[][],
-    body: 'SellNexx builds focused enterprise software for IT operations, network visibility, device security, compliance and workforce management — designed to solve complex operational problems without adding unnecessary complexity.',
+    body: 'SellNexx builds focused enterprise software for IT operations, network monitoring, endpoint security, compliance and workforce management — designed to solve complex operational problems without adding unnecessary complexity.',
     primary: { label: 'Explore Our Products', href: '#products' },
     secondary: { label: 'Talk to Sales', href: '/contact' },
   },
@@ -40,7 +40,7 @@ export const home = {
         name: 'NettNexx', pillar: 'Operate', tone: 'net', icon: 'network',
         subtitle: 'Unified Network Operations. Self-Hosted. Answer-First.',
         description:
-          "NettNexx brings wireless, wired networks, WAN, firewalls, virtualization, servers, storage and IT assets into a single self-hosted operations platform. It doesn't just show dashboards. It helps teams understand what's wrong, identify the likely cause and take approved action.",
+          "NettNexx brings wireless, wired networks, WAN, firewalls, virtualization, servers, storage and IT assets into a single self-hosted network monitoring and operations platform. It doesn't just show dashboards. It helps teams understand what's wrong, identify the likely cause and take approved action.",
         tags: ['Network Operations', 'Self-Hosted', 'Wireless', 'Infrastructure', 'Firewall', 'Virtualization', 'AI Assistant'],
         cta: { label: 'Explore NettNexx', href: '/netnexx' },
       },
@@ -48,7 +48,7 @@ export const home = {
         name: 'GuardNexx', pillar: 'Protect', tone: 'guard', icon: 'shieldCheck',
         subtitle: 'Enterprise Device & Data Protection.',
         description:
-          'GuardNexx combines identity and access control, device management, zero-trust access, encryption, DLP, AI governance and compliance in one platform, so security policies follow every user, device and piece of data.',
+          'GuardNexx is an endpoint security platform that combines identity and access control, device management (MDM), zero trust access, encryption, DLP, AI governance and compliance in one platform, so security policies follow every user, device and piece of data.',
         tags: ['Device Management', 'Identity & Access', 'ZTNA', 'Encryption', 'DLP', 'AI Governance', 'Compliance'],
         cta: { label: 'Explore GuardNexx', href: '/guardnexx' },
       },

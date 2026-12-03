@@ -1,15 +1,15 @@
 // NettNexx product page content
 export const netnexx = {
   seo: {
-    title: 'NettNexx | Self-Hosted Network Operations & Monitoring Platform',
+    title: 'NettNexx | Self-Hosted Network Monitoring Software (On-Premises)',
     description:
-      'NettNexx is a self-hosted network operations platform for wireless, infrastructure, WAN, firewall, virtualization and server monitoring, with no data egress.',
+      'Self-hosted, on-premises network monitoring software for Wi-Fi, switches, WAN, firewalls, virtualization and servers. One live console, with no data egress.',
   },
   hero: {
-    eyebrow: 'Self-hosted network operations platform',
+    eyebrow: 'Self-hosted network monitoring platform',
     title: 'Your entire network. One live console. On your server.',
     highlight: 'One live console.',
-    body: 'NettNexx unifies wireless, wired infrastructure, WAN, firewalls, virtualization, storage and IT assets into a single operations platform — while keeping your network data inside your environment.',
+    body: 'NettNexx is self-hosted network monitoring software that unifies Wi-Fi, wired infrastructure, WAN, firewalls, virtualization, storage and IT assets in one console. It runs on-premises, so your network data stays inside your environment.',
     primary: { label: 'Request a NettNexx Demo', href: '/contact?product=nettnexx' },
     secondary: { label: 'See How NettNexx Works', href: '#how-it-works' },
     chips: ['Single Docker service', 'No external database', 'No telemetry egress by default'],
@@ -47,12 +47,12 @@ export const netnexx = {
   capabilities: {
     eyebrow: 'Capabilities',
     title: 'Everything you need to operate the environment.',
-    lead: 'Nine integrated modules cover every layer your team is responsible for, from RF conditions at the wireless edge to RAID health in the server room.',
+    lead: 'Nine integrated modules cover network monitoring at every layer your team is responsible for, from Wi-Fi access point monitoring at the wireless edge to RAID health in the server room.',
     items: [
-      { title: 'Wireless & RF', icon: 'wifi', description: 'Monitor access points, radios, clients, RF health, channel utilization, interference, rogue SSIDs and slow-client conditions.', points: ['Access points', 'Radios', 'Rogue SSIDs'] },
-      { title: 'Infrastructure & WAN', icon: 'route', description: 'Monitor switches, routers, ports, ISP/WAN links, servers and storage, with capacity trends across every site.', points: ['Switches', 'ISP/WAN links', 'Capacity'] },
+      { title: 'Wireless & RF', icon: 'wifi', description: 'Wi-Fi monitoring for access points, radios, clients, RF health, channel utilization, interference, rogue SSIDs and slow-client conditions.', points: ['Access points', 'Radios', 'Rogue SSIDs'] },
+      { title: 'Infrastructure & WAN', icon: 'route', description: 'SNMP monitoring of switches, routers, ports, ISP/WAN links, servers and storage, with capacity trends across every site.', points: ['Switches', 'ISP/WAN links', 'Capacity'] },
       { title: 'Virtualization', icon: 'layers', description: 'Monitor hypervisor hosts and virtual machines, including history and right-sizing opportunities.', points: ['Hosts', 'VMs', 'Right-sizing'] },
-      { title: 'Firewall & Exposure', icon: 'flame', description: 'Monitor public exposure, virtual IPs, applications, VPN activity, logins and source blocking.', points: ['Virtual IPs', 'VPN', 'Source blocking'] },
+      { title: 'Firewall & Exposure', icon: 'flame', description: 'Firewall monitoring for public exposure, virtual IPs, applications, VPN activity, logins and source blocking.', points: ['Virtual IPs', 'VPN', 'Source blocking'] },
       { title: 'Assets & HR Reconciliation', icon: 'users', description: 'Connect asset information with HR data to surface devices associated with former employees.', points: ['Asset inventory', 'Leaver devices'] },
       { title: 'Server RAID Health', icon: 'hardDrive', description: 'Monitor RAID state, disk health, hot spares, rebuild progress and defect trends across your physical servers.', points: ['Disk health', 'Rebuilds', 'Defect trends'] },
       { title: 'AI Command Assistant', icon: 'sparkles', description: 'Use plain-language commands to query the environment, with a propose-and-approve workflow before anything changes.', points: ['Plain language', 'Propose → approve'] },
@@ -104,7 +104,7 @@ export const netnexx = {
   selfHosted: {
     eyebrow: 'Self-hosted by design',
     title: 'Your network data stays in your environment.',
-    body: 'NettNexx runs on your own infrastructure as a single Docker service.',
+    body: 'NettNexx runs on-premises, on your own infrastructure, as a single Docker service.',
     points: [
       { icon: 'database', text: 'No external database.' },
       { icon: 'cloudOff', text: 'No per-device cloud subscription.' },

@@ -10,6 +10,7 @@ import CapabilityCard from '../components/CapabilityCard.astro';
 import Timeline from '../components/Timeline.astro';
 import DeploymentTabs from '../components/DeploymentTabs.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import Screenshot from '../components/Screenshot.astro';
 import ScreenshotTabs from '../components/ScreenshotTabs.astro';
 import { screens } from '../data/screens';
@@ -203,6 +204,8 @@ const schema = [
       <p class="impl-note">{d.implementation.note}</p>
     </Container>
   </section>
+
+  <RelatedPosts product="guardnexx" name="GuardNexx" tone="guard" id="gu-guides" />
 
   <CTASection tone="guard" title={d.cta.title} body={d.cta.body} primary={d.cta.primary} secondary={d.cta.secondary} />
 </Base>
