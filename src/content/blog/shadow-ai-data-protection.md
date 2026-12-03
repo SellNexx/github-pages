@@ -3,7 +3,7 @@ title: 'Shadow AI: How to Let Employees Use AI Tools Without Leaking Sensitive D
 seoTitle: 'Shadow AI: Prevent AI Data Leaks Without Banning AI | SellNexx'
 description: 'What shadow AI is, why banning AI tools rarely works, and a practical approach to AI governance: discover usage, set allow, mask and block policies, and keep records.'
 excerpt: 'Employees are already using AI tools at work, approved or not. Banning them rarely works. Here is a practical way to keep the productivity and lose the data risk.'
-date: 2026-12-03T10:00:00Z
+date: 2026-12-03T02:00:00Z
 author: 'SellNexx Team'
 category: 'Device & Data Security'
 product: 'guardnexx'

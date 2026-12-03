@@ -25,6 +25,18 @@ const I = {
   ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   eyeoff: '<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/>',
+  smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  router: '<rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6.01 18H6M10.01 18H10M15 10v4M17.84 7.17a4 4 0 0 0-5.66 0M20.66 4.34a8 8 0 0 0-11.31 0"/>',
+  key: '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4M21 2l-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  trash: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
   laptop: '<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
 };
 const icon = (n, size, color, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
@@ -236,6 +248,183 @@ svg.flow{position:absolute;inset:0}
   <div class="row"><span class="ic" style="background:#fce8e6">${icon('ban', 24, '#d93025', 2.2)}</span><div><b>Unapproved AI site</b><small>Does not meet requirements</small></div><span class="pill" style="background:#fce8e6;color:#d93025">${icon('ban', 15, '#d93025', 2.6)}BLOCK</span></div>
 </div>`);
 
+// ---------- Cover: SNMP monitoring ----------
+const coverSnmp = () => {
+  const devs = [
+    { x: 150, y: 200, ic: 'network', n: 'Core switch', c: '#1a73e8' },
+    { x: 150, y: 400, ic: 'router', n: 'WAN router', c: '#e8a100' },
+    { x: 150, y: 600, ic: 'flame', n: 'Firewall', c: '#ea4335' },
+    { x: 150, y: 800, ic: 'wifi', n: 'Access point', c: '#34a853' },
+  ];
+  const hub = { x: 640, y: 470 };
+  return shell(`
+.dev{position:absolute;left:90px;width:300px;height:120px;transform:translateY(-50%);display:flex;align-items:center;gap:16px;padding:0 22px}
+.dev .ic{display:grid;place-items:center;width:58px;height:58px;border-radius:16px}
+.dev b{display:block;font:700 20px Inter}.dev small{font:500 14px Inter;color:#716a8f}
+.dev .st{margin-left:auto;width:12px;height:12px;border-radius:50%;background:#34a853;box-shadow:0 0 0 5px rgba(52,168,83,.18)}
+svg.flow{position:absolute;inset:0}
+.hub{position:absolute;left:${hub.x - 95}px;top:${hub.y - 95}px;width:190px;display:grid;justify-items:center;text-align:center}
+.hub__tile{width:190px;height:190px;border-radius:50px;display:grid;place-items:center;background:linear-gradient(145deg,#8b5cf6,#5b21b6);box-shadow:0 40px 70px -24px rgba(91,33,182,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.hub b{margin-top:16px;font:800 22px Manrope}.hub small{font:500 15px Inter;color:#716a8f}
+.port{position:absolute;padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid #e2d6fb;font:700 14px Inter;color:#5b21b6;box-shadow:0 8px 20px -12px rgba(76,29,149,.4)}
+.oid{left:930px;top:110px;width:580px;padding:28px 30px}
+.r{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid #f0ebfa;align-items:center}
+.r:last-child{border-bottom:0}
+.r b{font:700 18px Inter}.r code{grid-column:1;font:500 14px ui-monospace,Menlo,monospace;color:#8a82a8}
+.r .v{grid-row:1/3;grid-column:2;font:800 20px Manrope;color:#5b21b6}
+.sec{left:930px;top:620px;width:580px;padding:24px 30px;display:flex;align-items:center;gap:18px}
+.lv{display:flex;gap:10px;margin-left:auto}
+.lv span{padding:8px 14px;border-radius:999px;font:800 13px Inter;letter-spacing:.04em;border:1.5px solid #e6dff6;color:#a59fbf}
+.lv span.on{background:#e6f4ea;border-color:#34a853;color:#188038}
+.tagpos{position:absolute;left:90px;top:60px}
+`, `
+<div class="tagpos tag"><span>${icon('network', 15, '#fff', 2.6)}</span>SNMP monitoring</div>
+<svg class="flow" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  ${devs.map((d) => `<path d="M390 ${d.y} C 500 ${d.y}, 470 ${hub.y}, ${hub.x - 95} ${hub.y}" stroke="${d.c}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M390 ${d.y} C 500 ${d.y}, 470 ${hub.y}, ${hub.x - 95} ${hub.y}" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 18"/>`).join('')}
+  <path d="M${hub.x + 95} ${hub.y - 40} C 870 ${hub.y - 40}, 860 330, 930 330" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+  <path d="M${hub.x + 95} ${hub.y + 40} C 870 ${hub.y + 40}, 860 680, 930 680" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>
+${devs.map((d) => `<div class="card dev" style="top:${d.y}px"><span class="ic" style="background:${d.c}1f">${icon(d.ic, 28, d.c, 2.2)}</span><div><b>${d.n}</b><small>SNMP agent</small></div><span class="st"></span></div>`).join('')}
+<div class="port" style="left:430px;top:300px">Poll · UDP 161</div>
+<div class="port" style="left:440px;top:690px">Traps · UDP 162</div>
+<div class="hub"><div class="hub__tile">${icon('server', 84, '#fff', 1.7)}</div><b>NettNexx</b><small>SNMP manager</small></div>
+<div class="card oid">
+  <div class="h">Standard OIDs</div><div class="sub" style="margin-top:4px">Read on every poll</div>
+  <div style="margin-top:10px">
+    <div class="r"><b>ifHCInOctets</b><code>1.3.6.1.2.1.31.1.1.1.6</code><span class="v">64-bit</span></div>
+    <div class="r"><b>ifOperStatus</b><code>1.3.6.1.2.1.2.2.1.8</code><span class="v" style="color:#188038">up</span></div>
+    <div class="r"><b>sysUpTime</b><code>1.3.6.1.2.1.1.3.0</code><span class="v">${icon('clock', 22, '#5b21b6', 2.4)}</span></div>
+  </div>
+</div>
+<div class="card sec"><span class="ic" style="display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#f3eefe">${icon('lock', 26, '#7c3aed', 2.2)}</span><div><div class="h" style="font-size:20px">SNMPv3</div><div class="sub">Security level</div></div>
+  <div class="lv"><span>noAuth</span><span>auth</span><span class="on">authPriv</span></div></div>`);
+};
+
+// ---------- Cover: MDM vs UEM ----------
+const coverMdmUem = () => {
+  const ep = [['laptop', 'Windows', '#1a73e8'], ['laptop', 'macOS', '#5f6368'], ['monitor', 'Linux', '#e8a100'], ['smartphone', 'Android', '#34a853']];
+  return shell(`
+.col{top:180px;padding:30px;height:560px}
+.mdm{left:90px;width:400px}
+.uem{left:560px;width:950px}
+.lbl{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font:800 15px Inter;letter-spacing:.1em}
+.big{margin-top:18px;font:800 40px/1.1 Manrope;letter-spacing:-.02em}
+.dv{display:grid;place-items:center;border-radius:22px;background:#f7f4fd;border:1.5px solid #ece5fa}
+.mdm .dv{margin-top:30px;height:230px}
+.feat{margin-top:26px;display:grid;gap:12px}
+.feat span{display:flex;align-items:center;gap:10px;font:600 17px Inter;color:#33284f}
+.feat i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#e6f4ea}
+.grid4{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid4 .dv{height:190px;align-content:center;gap:12px}
+.grid4 .dv b{font:700 17px Inter}
+.bar{margin-top:26px;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:22px;background:linear-gradient(145deg,#8b5cf6,#5b21b6);color:#fff;box-shadow:0 30px 60px -28px rgba(91,33,182,.8)}
+.bar b{font:800 22px Manrope}.bar small{display:block;font:500 15px Inter;opacity:.85}
+.pills{margin-left:auto;display:flex;gap:10px}
+.pills span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);font:700 14px Inter}
+.vs{position:absolute;left:497px;top:432px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1a1033;color:#fff;font:800 18px Manrope;box-shadow:0 14px 30px -10px rgba(26,16,51,.6)}
+.tagpos{position:absolute;left:90px;top:110px}
+`, `
+<div class="tagpos tag"><span>${icon('laptop', 15, '#fff', 2.6)}</span>Endpoint management</div>
+<div class="card col mdm">
+  <span class="lbl" style="background:#f3eefe;color:#6d28d9">MDM</span>
+  <div class="big">Mobile devices</div>
+  <div class="dv">${icon('smartphone', 110, '#7c3aed', 1.5)}</div>
+  <div class="feat"><span><i>${icon('check', 15, '#188038', 3)}</i>Passcode &amp; encryption</span><span><i>${icon('check', 15, '#188038', 3)}</i>Remote lock &amp; wipe</span></div>
+</div>
+<div class="vs">vs</div>
+<div class="card col uem">
+  <span class="lbl" style="background:#1a1033;color:#fff">UEM</span>
+  <div class="big">Every endpoint. One console.</div>
+  <div class="grid4">${ep.map(([ic, n, c]) => `<div class="dv">${icon(ic, 56, c, 1.8)}<b>${n}</b></div>`).join('')}</div>
+  <div class="bar">${icon('shield', 40, '#fff', 2)}<div><b>GuardNexx</b><small>One inventory · one policy model</small></div>
+    <div class="pills"><span>Inventory</span><span>Compliance</span><span>Self-healing</span></div></div>
+</div>`);
+};
+
+// ---------- Cover: Zero trust vs VPN ----------
+const coverZt = () => {
+  const apps = ['HR app', 'Finance', 'Git server', 'File share'];
+  return shell(`
+.pane{top:150px;height:620px;padding:30px}
+.vpn{left:90px;width:640px}.zt{left:790px;width:720px}
+.lbl{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font:800 15px Inter;letter-spacing:.1em}
+.ttl{margin-top:14px;font:800 30px Manrope;letter-spacing:-.02em}
+.user{position:absolute;display:grid;justify-items:center;gap:8px;font:700 16px Inter}
+.user span{display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:#f3eefe}
+.net{position:absolute;left:300px;top:150px;width:300px;height:380px;border-radius:26px;border:2.5px dashed #f2b8b5;background:#fdf3f2;padding:20px;display:grid;gap:14px;align-content:center}
+.app{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;font:700 17px Inter;box-shadow:0 10px 24px -16px rgba(26,16,51,.4)}
+.app i{margin-left:auto;width:10px;height:10px;border-radius:50%}
+.nt{position:absolute;left:300px;top:545px;width:300px;text-align:center;font:700 15px Inter;color:#d93025}
+.checks{position:absolute;left:250px;top:160px;display:grid;gap:14px}
+.ck{display:flex;align-items:center;gap:12px;width:210px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid #e2d6fb;font:700 16px Inter;box-shadow:0 10px 24px -16px rgba(76,29,149,.4)}
+.ck em{margin-left:auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e6f4ea;font-style:normal}
+.zapps{position:absolute;left:520px;top:200px;display:grid;gap:14px;width:170px}
+.zapps .app{padding:14px}
+.zapps .off{opacity:.38;box-shadow:none;border:1.5px dashed #ddd3f5;background:transparent}
+svg.f{position:absolute;inset:0}
+.tagpos{position:absolute;left:90px;top:82px}
+`, `
+<div class="tagpos tag"><span>${icon('key', 15, '#fff', 2.6)}</span>Remote access</div>
+<div class="card pane vpn">
+  <span class="lbl" style="background:#fce8e6;color:#d93025">VPN</span>
+  <div class="ttl">Trusted once, reaches everything</div>
+  <svg class="f" width="640" height="680" fill="none"><path d="M150 340 H300" stroke="#ea4335" stroke-width="16" stroke-linecap="round" opacity=".25"/><path d="M150 340 H300" stroke="#ea4335" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="user" style="left:50px;top:290px"><span>${icon('user', 36, '#7c3aed', 2)}</span>User</div>
+  <div class="net">${apps.map((a) => `<div class="app">${icon('server', 20, '#ea4335', 2.2)}${a}<i style="background:#ea4335"></i></div>`).join('')}</div>
+  <div class="nt">Whole network reachable</div>
+</div>
+<div class="card pane zt">
+  <span class="lbl" style="background:#e6f4ea;color:#188038">ZERO TRUST</span>
+  <div class="ttl">Checked on every request</div>
+  <svg class="f" width="720" height="680" fill="none">
+    <path d="M140 340 H250" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+    <path d="M460 340 C 490 340, 490 226, 520 226" stroke="#34a853" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="user" style="left:50px;top:290px"><span>${icon('user', 36, '#7c3aed', 2)}</span>User</div>
+  <div class="checks">${[['user', 'Identity'], ['laptop', 'Device posture'], ['file', 'Policy']].map(([ic, n]) => `<div class="ck">${icon(ic, 20, '#7c3aed', 2.2)}${n}<em>${icon('check', 14, '#188038', 3.2)}</em></div>`).join('')}
+    <div class="ck" style="background:linear-gradient(145deg,#8b5cf6,#5b21b6);color:#fff;border:0">${icon('shield', 20, '#fff', 2.2)}GuardNexx ZTNA</div></div>
+  <div class="zapps">${apps.map((a, i) => `<div class="app${i ? ' off' : ''}">${icon(i ? 'lock' : 'server', 20, i ? '#a59fbf' : '#188038', 2.2)}${a}${i ? '' : '<i style="background:#34a853"></i>'}</div>`).join('')}</div>
+</div>`);
+};
+
+// ---------- Cover: DPDP compliance checklist ----------
+const coverDpdp = () => {
+  const items = [['database', 'Data inventory', 'done'], ['file', 'Notice & consent', 'done'], ['user', 'Data principal requests', 'done'], ['lock', 'Security safeguards', 'prog'], ['bell', 'Breach response · 72 hours', 'prog'], ['trash', 'Retention & erasure', 'todo']];
+  const st = { done: ['#e6f4ea', '#188038', 'Done'], prog: ['#fef7e0', '#b06000', 'In progress'], todo: ['#f3f1f8', '#8a82a8', 'To do'] };
+  return shell(`
+.list{left:90px;top:110px;width:820px;padding:30px 34px}
+.row{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid #f0ebfa}
+.row:last-child{border-bottom:0}
+.row .ic{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#f3eefe}
+.row b{font:700 20px Inter}
+.row .p{margin-left:auto;padding:7px 14px;border-radius:999px;font:800 13px Inter;letter-spacing:.04em}
+.cb{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:2px solid #ddd3f5}
+.cb.on{background:#34a853;border-color:#34a853}
+.tl{left:970px;top:110px;width:540px;padding:30px}
+.step{position:relative;padding:0 0 26px 40px}
+.step:before{content:'';position:absolute;left:9px;top:26px;bottom:-4px;width:3px;background:#ece5fa}
+.step:last-child:before{display:none}
+.step i{position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px currentColor}
+.step b{display:block;font:800 20px Manrope}.step small{font:500 15px Inter;color:#716a8f}
+.pen{left:970px;top:600px;width:540px;padding:24px 30px;display:flex;align-items:center;gap:18px}
+.pen .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fce8e6}
+.tagpos{position:absolute;left:90px;top:50px}
+`, `
+<div class="tagpos tag"><span>${icon('file', 15, '#fff', 2.6)}</span>DPDP Act · India</div>
+<div class="card list">
+  <div class="h" style="font-size:24px">DPDP compliance checklist</div><div class="sub" style="margin:4px 0 8px">For IT and security teams</div>
+  ${items.map(([ic, n, s]) => { const [bg, c, t] = st[s]; return `<div class="row"><span class="cb${s === 'done' ? ' on' : ''}">${s === 'done' ? icon('check', 18, '#fff', 3.2) : ''}</span><span class="ic">${icon(ic, 24, '#7c3aed', 2.2)}</span><b>${n}</b><span class="p" style="background:${bg};color:${c}">${t}</span></div>`; }).join('')}
+</div>
+<div class="card tl">
+  <div class="h" style="margin-bottom:22px">Key dates</div>
+  <div class="step" style="color:#1a73e8"><i></i><b>Aug 2023</b><small>DPDP Act passed</small></div>
+  <div class="step" style="color:#7c3aed"><i></i><b>Nov 2025</b><small>DPDP Rules notified</small></div>
+  <div class="step" style="color:#ea4335"><i></i><b>May 2027</b><small>Most obligations apply</small></div>
+</div>
+<div class="card pen"><span class="ic">${icon('alert', 28, '#d93025', 2.2)}</span><div><div class="h" style="font-size:20px">Breach report to the Board</div><div class="sub">Detailed report within 72 hours</div></div></div>`);
+};
+
 // ---------- Open Graph ----------
 const ogHtml = (p, coverPng) => `<!doctype html><html><head><style>${FONTS}
 *{margin:0;box-sizing:border-box} body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Manrope,Inter,system-ui,sans-serif;color:#1a1033;
@@ -258,6 +447,10 @@ const posts = [
   { slug: 'self-hosted-network-monitoring', cover: coverHtml, og: { kicker: 'SellNexx Blog', title: 'Self-Hosted Network Monitoring', sub: 'Why IT teams are keeping network data in-house' } },
   { slug: 'wifi-channel-planning-guide', cover: coverWifi, og: { kicker: 'SellNexx Blog · NettNexx', title: 'Wi-Fi Channel Planning Guide', sub: 'Faster, more reliable enterprise Wi-Fi' } },
   { slug: 'shadow-ai-data-protection', cover: coverShadowAI, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Shadow AI Without the Data Leaks', sub: 'Let employees use AI tools safely' } },
+  { slug: 'snmp-monitoring-guide', cover: coverSnmp, og: { kicker: 'SellNexx Blog · NettNexx', title: 'SNMP Monitoring Guide', sub: 'v2c vs v3, OIDs, MIBs and traps' } },
+  { slug: 'mdm-vs-uem', cover: coverMdmUem, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'MDM vs UEM', sub: 'What is the difference, and which you need' } },
+  { slug: 'zero-trust-vs-vpn', cover: coverZt, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Zero Trust vs VPN', sub: 'Remote access beyond the tunnel' } },
+  { slug: 'dpdp-compliance-checklist', cover: coverDpdp, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'DPDP Compliance Checklist', sub: 'What IT and security teams need in place' } },
 ];
 
 // Only regenerate the posts named on the command line (default: all).

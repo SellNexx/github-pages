@@ -3,7 +3,7 @@ title: 'Wi-Fi Channel Planning: A Practical Guide to Faster, More Reliable Enter
 seoTitle: 'Wi-Fi Channel Planning Guide for Enterprise Networks | SellNexx'
 description: 'Learn how Wi-Fi channel planning works on 5 GHz, how to read channel utilization and co-channel interference, and what to fix first when the Wi-Fi feels slow.'
 excerpt: 'Most "slow Wi-Fi" tickets are not about signal strength. They are about access points sharing airtime. Here is how to read your channel plan and what to fix first.'
-date: 2026-12-03T09:00:00Z
+date: 2026-12-03T01:00:00Z
 author: 'SellNexx Team'
 category: 'Network Operations'
 product: 'nettnexx'

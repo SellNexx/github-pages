@@ -308,6 +308,10 @@ if (d.faq.length) {
   .prose :global(ul), .prose :global(ol) { display: grid; gap: 0.6em; padding-left: 0; list-style: none; }
   .prose :global(ul > li) { position: relative; padding-left: 1.6em; }
   .prose :global(ul > li)::before { content: ''; position: absolute; left: 0.35em; top: 0.7em; width: 7px; height: 7px; border-radius: 2px; background: var(--cta); transform: rotate(45deg); }
+  /* Checklists (- [ ] items): a checkbox instead of the diamond bullet. */
+  .prose :global(li.task-list-item) { padding-left: 2.1em; }
+  .prose :global(li.task-list-item)::before { display: none; }
+  .prose :global(li.task-list-item > input) { appearance: none; position: absolute; left: 0; top: 0.28em; width: 1.2em; height: 1.2em; margin: 0; border-radius: 6px; border: 2px solid var(--line-2); background: #fff; }
   .prose :global(ol) { counter-reset: n; }
   .prose :global(ol > li) { position: relative; padding-left: 2.6em; counter-increment: n; }
   .prose :global(ol > li)::before { content: counter(n); position: absolute; left: 0; top: 0.1em; display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--bg-tint); color: var(--cta); font-size: 0.85em; font-weight: 700; font-family: var(--font-display); }
