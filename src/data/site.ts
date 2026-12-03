@@ -59,15 +59,13 @@ export const nav: NavItem[] = [
   {
     label: 'Resources',
     children: [
-      { label: 'Blog', description: 'Guides on IT operations and security', href: '/blog', icon: 'fileText', tone: 'net' },
       { label: 'NettNexx Integrations', description: 'Works with what you already run', href: '/netnexx#integrations', icon: 'plug', tone: 'net' },
       { label: 'NettNexx Security Model', description: 'How data control is enforced', href: '/netnexx#security', icon: 'shield', tone: 'net' },
       { label: 'GuardNexx Deployment Models', description: 'Cloud SaaS, On-Premises, Hybrid', href: '/guardnexx#deployment', icon: 'layers', tone: 'guard' },
       { label: 'GuardNexx Implementation', description: 'From onboarding to protection', href: '/guardnexx#implementation', icon: 'workflow', tone: 'guard' },
     ],
   },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 /** Extra content for the desktop mega menus. */

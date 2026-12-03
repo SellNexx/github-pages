@@ -4,6 +4,7 @@ import { nav, site, navExtras } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
 const isActive = (href?: string) => !!href && href.split('#')[0] === current;
+const inSection = (href?: string) => isActive(href) || (!!href && href !== '/' && current.startsWith(href.split('#')[0] + '/'));
 // Only the first dropdown containing the current page (by exact, non-anchor link) is highlighted.
 const activeGroup = nav.find((n) => n.children?.some((c) => !c.href.includes('#') && isActive(c.href)))?.label;
 const groupActive = (label: string) => label === activeGroup;
@@ -142,7 +143,7 @@ const groups = (children: { group?: string }[]) => [...new Set(children.map((c) 
             </li>
           ) : (
             <li class="nav__item">
-              <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <a href={item.href} class:list={['nav__link', { 'is-active': inSection(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
