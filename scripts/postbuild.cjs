@@ -11,3 +11,11 @@ for (const f of fs.readdirSync(dist)) {
     console.log(`postbuild: ${f} → ${path.relative(dist, dir)}/index.html`);
   }
 }
+
+// The old site's sitemap lived at /sitemap.xml and is still registered in Google Search Console.
+// Serve the current page list there too, so that entry keeps working.
+const sm = path.join(dist, 'sitemap-0.xml');
+if (fs.existsSync(sm)) {
+  fs.copyFileSync(sm, path.join(dist, 'sitemap.xml'));
+  console.log('postbuild: sitemap-0.xml → sitemap.xml');
+}
