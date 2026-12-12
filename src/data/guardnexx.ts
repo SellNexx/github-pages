@@ -172,4 +172,13 @@ export const guardnexx = {
     primary: { label: 'Request a GuardNexx Demo', href: '/contact?product=guardnexx' },
     secondary: { label: 'Talk to Sales', href: '/contact' },
   },
+  faq: [
+    { q: "What is GuardNexx?", a: "GuardNexx is an endpoint security platform from SellNexx. It brings identity and access control, device management (MDM), zero trust network access, encryption, data loss prevention, AI governance and compliance workflows into one console." },
+    { q: "Which operating systems does GuardNexx support?", a: "GuardNexx manages Windows, macOS, Linux and Android devices from one console." },
+    { q: "Can GuardNexx replace our VPN?", a: "GuardNexx includes Zero Trust Network Access that authenticates and authorizes each access request while validating device posture, with internal application publishing and network segmentation. Micro-VPN capabilities cover use cases that still need a network-level connection, so you can move away from VPN-only access step by step." },
+    { q: "How does GuardNexx handle shadow AI?", a: "The Shadow-AI Firewall shows which AI services are used and lets you set a policy per domain: allow through the redaction proxy, which masks personal data and secrets in prompts, or block. The GuardNexx agent pushes the proxy configuration to Chrome and Edge through enterprise policy, and only AI domains are routed through the proxy." },
+    { q: "Does GuardNexx make us DPDP, GDPR or CCPA compliant?", a: "GuardNexx provides operational workflows designed around DPDP, GDPR and CCPA, including data inventory, records of processing activities, data subject requests, consent management, a breach workflow and a tamper-evident Audit Vault. These workflows support your compliance program; they do not by themselves constitute legal compliance or certification." },
+    { q: "How is GuardNexx deployed?", a: "Choose Cloud SaaS hosted by SellNexx, on-premises in your own environment, or hybrid with a cloud control plane and on-premises agent infrastructure. GuardNexx is also designed for white-label deployment by MSPs, MSSPs and IT service providers." },
+    { q: "How long does a GuardNexx rollout take?", a: "Indicative phases are onboarding (1 to 2 weeks), agent rollout (2 to 4 weeks), policy enforcement (2 to 4 weeks), then ongoing advanced protection. Actual duration depends on environment size and scope." },
+  ],
 };

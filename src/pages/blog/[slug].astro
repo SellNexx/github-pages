@@ -39,13 +39,14 @@ const schema: Record<string, unknown>[] = [
     image: [new URL(d.image, site.url).href, new URL(d.ogImage, site.url).href],
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
-    author: { '@type': 'Organization', name: d.author, url: site.url },
+    author: { '@type': 'Organization', name: d.author, url: `${site.url}/about` },
     publisher: { '@id': `${site.url}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     articleSection: d.category,
     keywords: d.keywords.join(', '),
     wordCount: words,
     inLanguage: 'en',
+    ...(d.sources.length ? { citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, ...(s.publisher ? { publisher: { '@type': 'Organization', name: s.publisher } } : {}) })) } : {}),
   },
 ];
 if (d.faq.length) {
@@ -79,6 +80,12 @@ if (d.faq.length) {
           <span class="post-meta__by">By <strong>{d.author}</strong></span>
           <span class="post-meta__dot" aria-hidden="true"></span>
           <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          {d.updated && formatDate(d.updated) !== formatDate(d.date) && (
+            <>
+              <span class="post-meta__dot" aria-hidden="true"></span>
+              <span>Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>
+            </>
+          )}
           <span class="post-meta__dot" aria-hidden="true"></span>
           <span class="post-meta__read"><Icon name="clock" size={15} />{minutes} min read</span>
         </div>
@@ -172,6 +179,17 @@ if (d.faq.length) {
           </section>
         )}
 
+        {d.sources.length > 0 && (
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 class="sources__title" id="sources-title">Sources and further reading</h2>
+            <ol>
+              {d.sources.map((src) => (
+                <li><a href={src.url} target="_blank" rel="noopener">{src.title}</a>{src.publisher && <span class="sources__pub"> — {src.publisher}</span>}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         <footer class="post-foot">
           {d.keywords.length > 0 && (
             <div class="post-tags">
@@ -183,7 +201,8 @@ if (d.faq.length) {
             <span class="author__mark" aria-hidden="true"><img src="/favicon.svg" alt="" width="34" height="34" /></span>
             <div>
               <p class="author__name">{d.author}</p>
-              <p class="author__bio">{blogMeta.authorBio}</p>
+              <p class="author__bio">{blogMeta.authorBio} <a href="/about">About SellNexx</a></p>
+              <p class="author__note">Spotted an error or out-of-date detail? Email <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a> and we will correct it.</p>
             </div>
           </div>
         </footer>
@@ -303,6 +322,9 @@ if (d.faq.length) {
   .prose :global(h3) { margin-top: 1.9em; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.35; color: var(--ink); scroll-margin-top: calc(var(--nav-h) + 24px); }
   .prose :global(h2 + p), .prose :global(h3 + p) { margin-top: 0.75em; }
   .prose :global(strong) { color: var(--ink-2); font-weight: 650; }
+  .prose :global(figure.post-shot) { margin: 2rem 0; }
+  .prose :global(figure.post-shot img) { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: var(--sh-md); }
+  .prose :global(figure.post-shot figcaption) { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); text-align: center; }
   .prose :global(a) { color: var(--cta); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--cta) 35%, transparent); transition: text-decoration-color 0.2s; }
   .prose :global(a:hover) { text-decoration-color: var(--cta); }
   .prose :global(ul), .prose :global(ol) { display: grid; gap: 0.6em; padding-left: 0; list-style: none; }
@@ -354,6 +376,15 @@ if (d.faq.length) {
   .faq__item[open] .faq__icon { transform: rotate(180deg); background: var(--cta); color: #fff; }
   .faq__item p { padding: 0 1.25rem 1.2rem; font-size: 1rem; line-height: 1.7; color: var(--text); }
 
+  /* ---------- Sources ---------- */
+  .sources { margin-top: 3rem; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+  .sources__title { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.85rem; }
+  .sources ol { list-style: decimal; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  .sources li { font-size: 0.9375rem; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+  .sources li::marker { color: var(--muted); font-weight: 600; }
+  .sources a { color: var(--cta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--cta) 35%, transparent); }
+  .sources__pub { color: var(--muted); }
+
   /* ---------- Footer: tags + author ---------- */
   .post-foot { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); display: grid; gap: 1.75rem; }
   .post-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
@@ -364,6 +395,8 @@ if (d.faq.length) {
   .author__mark { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
   .author__name { font-weight: 700; color: var(--ink); }
   .author__bio { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.6; color: var(--text); }
+  .author__bio a, .author__note a { color: var(--cta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .author__note { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 
   /* ---------- Keep reading ---------- */
   .more__title { text-align: center; margin-bottom: 2.5rem; }

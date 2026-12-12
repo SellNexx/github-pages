@@ -4,6 +4,7 @@ seoTitle: 'Wi-Fi Channel Planning Guide for Enterprise Networks | SellNexx'
 description: 'Learn how Wi-Fi channel planning works on 5 GHz, how to read channel utilization and co-channel interference, and what to fix first when the Wi-Fi feels slow.'
 excerpt: 'Most "slow Wi-Fi" tickets are not about signal strength. They are about access points sharing airtime. Here is how to read your channel plan and what to fix first.'
 date: 2026-12-03T01:00:00Z
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Network Operations'
 product: 'nettnexx'
@@ -32,6 +33,13 @@ faq:
     a: 'As a practical rule of thumb: under about 30% at peak is comfortable, 30 to 50% is worth watching, 50 to 70% is where users may notice slowdowns, and above 70% users will feel it. Always measure at the busiest time of day.'
   - q: 'Should I use DFS channels?'
     a: 'DFS channels add useful capacity on 5 GHz, especially in dense offices. The trade-off is that a radio must leave a DFS channel if it detects radar, so check whether radar events occur at your site and make sure channels you pinned by hand are tracked.'
+sources:
+  - title: 'Channel Planning Best Practices'
+    url: 'https://documentation.meraki.com/MR/WiFi_Basics_and_Best_Practices/Channel_Planning_Best_Practices'
+    publisher: 'Cisco Meraki Documentation'
+  - title: 'High Density Wi-Fi Deployments'
+    url: 'https://documentation.meraki.com/MR/Deployment_Guides/High_Density_Wi-Fi_Deployments'
+    publisher: 'Cisco Meraki Documentation'
 ---
 
 When users say "the Wi-Fi is slow," the instinct is to look at signal strength. Usually the signal is fine. What has gone wrong is **airtime**: several access points within earshot of each other are on the same channel, taking turns to talk, and every client in that area gets a slice of what should have been a whole channel.
@@ -103,6 +111,11 @@ When a channel plan is under strain, work through the fixes in this order. Each 
 ## How NettNexx makes channel planning readable
 
 Most wireless consoles show channel numbers and leave the interpretation to you. The [NettNexx](/netnexx) Channel Plan view is built to answer the questions above in plain language:
+
+<figure class="post-shot">
+  <img src="/images/nettnexx-wifi-channel-planning-1600.webp" srcset="/images/nettnexx-wifi-channel-planning-800.webp 800w, /images/nettnexx-wifi-channel-planning-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx Channel Plan view showing 5 GHz channel blocks in use, shared and free across access points" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The NettNexx Channel Plan view: 5 GHz blocks in use, shared and free, with clients now and at peak. Identifying details are masked.</figcaption>
+</figure>
 
 - **Blocks, not just channels.** It shows how many 5 GHz blocks are in use, how many are free, and which are shared by more than one access point.
 - **Peak-aware.** It shows clients now and at peak over the last 24 hours, so you judge sharing by the busiest time.

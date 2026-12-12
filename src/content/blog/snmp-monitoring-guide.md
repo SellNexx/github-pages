@@ -4,6 +4,7 @@ seoTitle: 'SNMP Monitoring Guide: v2c vs v3, OIDs, MIBs and Traps | SellNexx'
 description: 'How SNMP monitoring works: polling and traps, OIDs and MIBs, SNMP v2c vs v3, which metrics to collect, how often to poll, and how to secure SNMP on your network.'
 excerpt: 'SNMP is still the common language of network devices. Here is how it works, which version to use, what to collect, and the mistakes that quietly break your graphs.'
 date: 2026-12-03T03:00:00Z
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Network Operations'
 product: 'nettnexx'
@@ -32,6 +33,19 @@ faq:
     a: 'SNMP agents on devices listen on UDP port 161 for polling requests. Traps and informs are sent from devices to the monitoring system on UDP port 162.'
   - q: 'How often should I poll devices with SNMP?'
     a: 'For most networks, polling every one to five minutes is a good balance. Critical links can be polled more often, but very frequent polling adds load to devices and the monitoring system and rarely changes the decisions you make.'
+sources:
+  - title: 'RFC 3411: An Architecture for Describing SNMP Management Frameworks'
+    url: 'https://www.rfc-editor.org/rfc/rfc3411'
+    publisher: 'IETF / RFC Editor'
+  - title: 'RFC 3414: User-based Security Model (USM) for SNMPv3'
+    url: 'https://www.rfc-editor.org/rfc/rfc3414'
+    publisher: 'IETF / RFC Editor'
+  - title: 'RFC 3416: Version 2 of the Protocol Operations for SNMP'
+    url: 'https://www.rfc-editor.org/rfc/rfc3416'
+    publisher: 'IETF / RFC Editor'
+  - title: 'RFC 2863: The Interfaces Group MIB'
+    url: 'https://www.rfc-editor.org/rfc/rfc2863'
+    publisher: 'IETF / RFC Editor'
 ---
 
 Almost every switch, router, firewall, access point, UPS and printer on your network can describe its own health. The language most of them speak is **SNMP**, the Simple Network Management Protocol. It has been around since the late 1980s, and it is still the foundation of network device monitoring in most organizations.
@@ -142,6 +156,11 @@ This is where many teams struggle: SNMP graphs live in one tool, wireless in ano
 ## How NettNexx uses SNMP
 
 [NettNexx](/netnexx) is a self-hosted network monitoring platform that uses SNMP as one of several sources, alongside syslog and integrations with the platforms you already run:
+
+<figure class="post-shot">
+  <img src="/images/nettnexx-network-monitoring-dashboard-1600.webp" srcset="/images/nettnexx-network-monitoring-dashboard-800.webp 800w, /images/nettnexx-network-monitoring-dashboard-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx global dashboard showing access points, clients, channel utilization, band health and infrastructure health" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The NettNexx global dashboard: wireless, band and infrastructure health in one view. Identifying details are masked.</figcaption>
+</figure>
 
 - **SNMP and syslog collection** for switches, routers, ports, WAN links and other network devices.
 - **One console for every layer**, so SNMP data sits next to wireless, firewall, virtualization and server RAID health instead of in a separate tool.

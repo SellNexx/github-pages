@@ -1,0 +1,33 @@
+---
+// Product FAQ: questions buyers ask, answered only with facts stated elsewhere on the product page.
+import Container from './Container.astro';
+import SectionHeader from './SectionHeader.astro';
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[]; name: string; tone?: 'net' | 'guard' | 'hr'; id: string }
+const { items, name, tone = 'net', id } = Astro.props;
+---
+<section class="section section--soft section--lined" aria-labelledby={id}>
+  <Container>
+    <SectionHeader eyebrow="FAQ" title={`${name}: frequently asked questions`} lead="Straight answers to the questions IT and security teams ask us most." id={id} tone={tone} />
+    <div class="pfaq">
+      {items.map((f, i) => (
+        <details class="pfaq__item" open={i === 0}>
+          <summary><span>{f.q}</span><span class="pfaq__icon" aria-hidden="true"><Icon name="chevronDown" size={18} /></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .pfaq { max-width: 820px; margin-inline: auto; display: grid; gap: 0.75rem; }
+  .pfaq__item { border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; transition: border-color 0.2s, box-shadow 0.25s var(--ease); }
+  .pfaq__item:hover { border-color: var(--line-2); box-shadow: var(--sh-sm); }
+  .pfaq__item[open] { border-color: color-mix(in srgb, var(--cta) 35%, var(--line)); box-shadow: var(--sh-sm); }
+  .pfaq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; font-weight: 650; font-size: 1.0625rem; color: var(--ink); cursor: pointer; list-style: none; }
+  .pfaq__item summary::-webkit-details-marker { display: none; }
+  .pfaq__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-tint); color: var(--cta); transition: transform 0.3s var(--ease), background 0.2s, color 0.2s; }
+  .pfaq__item[open] .pfaq__icon { transform: rotate(180deg); background: var(--cta); color: #fff; }
+  .pfaq__item p { padding: 0 1.25rem 1.2rem; font-size: 1rem; line-height: 1.7; color: var(--text); }
+</style>

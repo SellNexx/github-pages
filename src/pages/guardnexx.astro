@@ -11,6 +11,7 @@ import Timeline from '../components/Timeline.astro';
 import DeploymentTabs from '../components/DeploymentTabs.astro';
 import CTASection from '../components/CTASection.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
+import ProductFAQ from '../components/ProductFAQ.astro';
 import Screenshot from '../components/Screenshot.astro';
 import ScreenshotTabs from '../components/ScreenshotTabs.astro';
 import { screens } from '../data/screens';
@@ -33,6 +34,11 @@ const schema = [
     featureList: [...d.platform.items.map((p) => p.title), ...d.dataProtection.items.map((p) => p.title)],
     publisher: { '@id': `${site.url}/#organization` },
     brand: { '@type': 'Brand', name: 'GuardNexx' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
@@ -204,6 +210,8 @@ const schema = [
       <p class="impl-note">{d.implementation.note}</p>
     </Container>
   </section>
+
+  <ProductFAQ items={d.faq} name="GuardNexx" tone="guard" id="gu-faq" />
 
   <RelatedPosts product="guardnexx" name="GuardNexx" tone="guard" id="gu-guides" />
 

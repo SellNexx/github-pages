@@ -4,6 +4,7 @@ seoTitle: 'DPDP Compliance Checklist for IT & Security Teams | SellNexx'
 description: 'A practical DPDP Act compliance checklist for IT and security teams: data inventory, notice and consent, data principal rights, security safeguards, 72-hour breach reporting and retention.'
 excerpt: 'India''s DPDP Rules are now notified and the main obligations apply from 2027. Here is a practical checklist of what IT and security teams need to have in place, and when.'
 date: 2026-12-03T06:00:00Z
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Compliance & Privacy'
 product: 'guardnexx'
@@ -32,6 +33,13 @@ faq:
     a: 'A personal data breach must be reported to the Data Protection Board and to affected Data Principals without delay. A detailed report must be given to the Board within 72 hours of becoming aware of the breach, unless the Board allows a longer period. Other reporting obligations, such as to CERT-In, may also apply.'
   - q: 'What are the penalties under the DPDP Act?'
     a: 'Penalties are set per breach of obligation. The highest is up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach. Failing to notify a breach can lead to a penalty of up to ₹200 crore.'
+sources:
+  - title: 'Backgrounder: Digital Personal Data Protection Rules, 2025'
+    url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2190655'
+    publisher: 'Press Information Bureau, Government of India'
+  - title: 'Digital Data Protection Act rules notified by MeitY: key highlights'
+    url: 'https://www.ey.com/en_in/technical/alerts-hub/2025/11/digital-data-protection-act-rules-notified-by-meity'
+    publisher: 'EY India'
 ---
 
 India's **Digital Personal Data Protection Act, 2023 (DPDP Act)** is no longer a future concern. The **DPDP Rules** were notified in November 2025, and most obligations for organizations apply about **18 months later, around May 2027**.
@@ -132,6 +140,11 @@ Other obligations, such as reporting certain cyber incidents to CERT-In, may app
 ## How GuardNexx supports DPDP compliance work
 
 [GuardNexx](/guardnexx) brings privacy operations and security controls into one platform, with workflows designed around DPDP, GDPR and CCPA requirements:
+
+<figure class="post-shot">
+  <img src="/images/guardnexx-tamper-evident-audit-log-1600.webp" srcset="/images/guardnexx-tamper-evident-audit-log-800.webp 800w, /images/guardnexx-tamper-evident-audit-log-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx Audit Vault showing a hash-chained, tamper-evident log of sensitive actions" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The GuardNexx Audit Vault: a hash-chained, tamper-evident record of sensitive actions. Identifying details are masked.</figcaption>
+</figure>
 
 - **Data inventory** to map where personal and sensitive data lives.
 - **Records of processing activities (RoPA)**, kept in one place.

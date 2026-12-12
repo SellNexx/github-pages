@@ -10,6 +10,7 @@ import ComparisonBlock from '../components/ComparisonBlock.astro';
 import LogoGrid from '../components/LogoGrid.astro';
 import CTASection from '../components/CTASection.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
+import ProductFAQ from '../components/ProductFAQ.astro';
 import ProductWindow from '../components/visuals/ProductWindow.astro';
 import Convergence from '../components/visuals/Convergence.astro';
 import SelfHostedDiagram from '../components/visuals/SelfHostedDiagram.astro';
@@ -32,6 +33,11 @@ const schema = [
     featureList: d.capabilities.items.map((c) => c.title),
     publisher: { '@id': `${site.url}/#organization` },
     brand: { '@type': 'Brand', name: 'NettNexx' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
@@ -218,6 +224,8 @@ const schema = [
       </ol>
     </Container>
   </section>
+
+  <ProductFAQ items={d.faq} name="NettNexx" tone="net" id="nn-faq" />
 
   <RelatedPosts product="nettnexx" name="NettNexx" tone="net" id="ne-guides" />
 

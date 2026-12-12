@@ -187,4 +187,12 @@ export const netnexx = {
     primary: { label: 'Request a Demo', href: '/contact?product=nettnexx' },
     secondary: { label: 'Talk to a NettNexx Specialist', href: '/contact?product=nettnexx' },
   },
+  faq: [
+    { q: "What is NettNexx?", a: "NettNexx is self-hosted network monitoring software from SellNexx. It brings Wi-Fi, switches and routers, ISP/WAN links, firewalls, virtualization, server RAID health, device logs and IT assets into one live console that runs on your own infrastructure." },
+    { q: "Is NettNexx cloud-based or on-premises?", a: "NettNexx is self-hosted. It runs on-premises as a single Docker service, with no external database and no telemetry egress by default, so your network data stays inside your environment." },
+    { q: "What can NettNexx monitor?", a: "Nine integrated modules cover Wireless and RF, Infrastructure and WAN, Virtualization, Firewall and Exposure, Assets and HR Reconciliation, Server RAID Health, a Live Network Map, Device Logs and the AI Command Assistant." },
+    { q: "Which tools and protocols does NettNexx integrate with?", a: "NettNexx works with SNMP and syslog, FortiGate/FortiOS, LibreNMS, XCP-ng and Xen Orchestra, OCS Inventory, Snipe-IT, HR systems, server RAID agents, chat platforms for alerts and optional AI models. Contact us to confirm support for the specific versions in your environment." },
+    { q: "Can the AI Command Assistant change my network on its own?", a: "No. The assistant turns a plain-language request into a proposed action. Nothing is executed until an authorized person reviews and approves it, and the decision is recorded." },
+    { q: "How is NettNexx licensed?", a: "Licensing is modular: you license only the capabilities your environment needs today and add more as you grow. There is no per-device cloud subscription. For pricing for your environment, request a demo." },
+  ],
 };

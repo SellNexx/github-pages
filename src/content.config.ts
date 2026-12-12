@@ -24,6 +24,8 @@ const blog = defineCollection({
     keywords: z.array(z.string()).default([]),
     takeaways: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** Primary sources and further reading, shown at the end of the article and cited in JSON-LD. */
+    sources: z.array(z.object({ title: z.string(), url: z.string().url(), publisher: z.string().optional() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

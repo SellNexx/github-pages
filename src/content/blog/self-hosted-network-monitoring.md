@@ -4,6 +4,7 @@ seoTitle: 'Self-Hosted Network Monitoring: A Practical Guide | SellNexx'
 description: 'What self-hosted network monitoring is, how it compares with cloud monitoring, and what to look for in an on-premises platform that keeps network data in-house.'
 excerpt: 'Your network telemetry is a detailed map of your organization. Here is how to decide where it should live, and what a good self-hosted monitoring platform needs to do.'
 date: 2026-12-02
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Network Operations'
 product: 'nettnexx'
@@ -32,6 +33,16 @@ faq:
     a: 'A well-designed self-hosted platform keeps working when your internet link is down, because collection, storage and dashboards all run locally. That is useful precisely when you need monitoring most: during a WAN outage.'
   - q: 'Who should choose self-hosted network monitoring?'
     a: 'It suits organizations with data-residency or regulatory requirements, multi-site and campus networks, MSPs that want a consistent toolset across clients, and infrastructure teams that want network, server and storage health in one place without another cloud subscription.'
+sources:
+  - title: 'SP 800-92: Guide to Computer Security Log Management'
+    url: 'https://csrc.nist.gov/pubs/sp/800/92/final'
+    publisher: 'NIST'
+  - title: 'RFC 3411: An Architecture for Describing SNMP Management Frameworks'
+    url: 'https://www.rfc-editor.org/rfc/rfc3411'
+    publisher: 'IETF / RFC Editor'
+  - title: 'RFC 5424: The Syslog Protocol'
+    url: 'https://www.rfc-editor.org/rfc/rfc5424'
+    publisher: 'IETF / RFC Editor'
 ---
 
 Every access point, switch, firewall and server on your network is constantly describing itself: what it is, where it sits, which addresses it uses, who is connected to it and how it is performing. Collected together, that telemetry is one of the most detailed maps of your organization that exists.
@@ -128,6 +139,11 @@ Self-hosted monitoring is a particularly strong fit for:
 ## How NettNexx approaches self-hosted network monitoring
 
 We built [NettNexx](/netnexx) around both halves of this problem: **where network data lives** and **how many tools it takes to understand it**.
+
+<figure class="post-shot">
+  <img src="/images/nettnexx-live-network-topology-map-1600.webp" srcset="/images/nettnexx-live-network-topology-map-800.webp 800w, /images/nettnexx-live-network-topology-map-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx network map showing firewalls, switches, servers and access points with their status" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The NettNexx live network map, running self-hosted. Identifying details are masked.</figcaption>
+</figure>
 
 - **Self-hosted by design.** NettNexx runs on your infrastructure as a single Docker service, with no external database and no telemetry egress by default.
 - **One live console.** Wireless and RF, infrastructure and WAN, firewall exposure, virtualization, server RAID health, device logs and IT assets in one place, with a live network map.

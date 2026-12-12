@@ -4,6 +4,7 @@ seoTitle: 'Shadow AI: Prevent AI Data Leaks Without Banning AI | SellNexx'
 description: 'What shadow AI is, why banning AI tools rarely works, and a practical approach to AI governance: discover usage, set allow, mask and block policies, and keep records.'
 excerpt: 'Employees are already using AI tools at work, approved or not. Banning them rarely works. Here is a practical way to keep the productivity and lose the data risk.'
 date: 2026-12-03T02:00:00Z
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Device & Data Security'
 product: 'guardnexx'
@@ -32,6 +33,13 @@ faq:
     a: 'Usually not. Blanket bans are hard to enforce and tend to push usage onto personal devices and accounts, where you have no visibility at all. A better approach is to allow approved tools, mask sensitive data in prompts, and block only the services that do not meet your requirements.'
   - q: 'How do you prevent sensitive data from reaching AI tools?'
     a: 'Combine policy with technical controls: route AI traffic through a proxy that applies per-service policies, mask personal data and secrets in prompts before they leave, block unapproved AI domains, and keep an audit trail of what was allowed, masked or blocked.'
+sources:
+  - title: 'What is shadow AI?'
+    url: 'https://www.ibm.com/think/topics/shadow-ai'
+    publisher: 'IBM'
+  - title: 'AI Risk Management Framework'
+    url: 'https://www.nist.gov/itl/ai-risk-management-framework'
+    publisher: 'NIST'
 ---
 
 Somewhere in your organization, right now, someone is pasting text into an AI tool. It might be a customer email they want to reply to faster, a contract clause they want summarized, or a block of code they want debugged. Most of the time it helps them do their job better. Occasionally, that text contains a customer's personal details, a confidential figure or an API key.
@@ -112,6 +120,11 @@ Technical controls work best alongside clear communication:
 ## How GuardNexx helps you govern AI usage
 
 [GuardNexx](/guardnexx) brings AI governance into the same platform as your device, identity and data protection controls:
+
+<figure class="post-shot">
+  <img src="/images/guardnexx-shadow-ai-firewall-1600.webp" srcset="/images/guardnexx-shadow-ai-firewall-800.webp 800w, /images/guardnexx-shadow-ai-firewall-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx Shadow-AI Firewall showing the browser proxy settings, intercept counts and a policy for each AI domain" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The GuardNexx Shadow-AI Firewall: a policy per AI domain, with counts of intercepted, masked, blocked and allowed requests. Identifying details are masked.</figcaption>
+</figure>
 
 - **Shadow-AI Firewall.** See which AI services are used and set a policy for each domain: allow via the proxy, mask, or block.
 - **Redaction proxy.** Personal data and secrets in prompts are masked before they reach the AI model.

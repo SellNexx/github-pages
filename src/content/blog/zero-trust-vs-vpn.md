@@ -4,6 +4,7 @@ seoTitle: 'Zero Trust vs VPN: ZTNA Explained for IT Teams | SellNexx'
 description: 'Zero trust vs VPN explained: how each handles remote access, why VPN-only access creates risk, what ZTNA checks on every request, and how to move step by step.'
 excerpt: 'A VPN asks "are you allowed in?" once. Zero trust asks "should this user, on this device, reach this app, right now?" every time. Here is what that difference means in practice.'
 date: 2026-12-03T05:00:00Z
+updated: 2026-12-12
 author: 'SellNexx Team'
 category: 'Device & Data Security'
 product: 'guardnexx'
@@ -32,6 +33,13 @@ faq:
     a: 'Device posture is the security state of the device making a request: for example whether it is managed, encrypted and compliant with policy. Zero trust access uses posture as one of the signals that decide whether access is allowed.'
   - q: 'Is zero trust only for large enterprises?'
     a: 'No. The principles apply to organizations of any size, and starting with a small number of sensitive applications is a practical first step for smaller teams.'
+sources:
+  - title: 'SP 800-207: Zero Trust Architecture'
+    url: 'https://csrc.nist.gov/pubs/sp/800/207/final'
+    publisher: 'NIST'
+  - title: 'Zero Trust Maturity Model'
+    url: 'https://www.cisa.gov/zero-trust-maturity-model'
+    publisher: 'CISA'
 ---
 
 For years, remote access meant one thing: connect to the **VPN**, and you are "inside." That model was built for a world where applications lived in one data centre and most staff worked in the office.
@@ -101,6 +109,11 @@ Not quite. Some tasks, such as certain administration work or legacy application
 ## How GuardNexx delivers zero trust access
 
 [GuardNexx](/guardnexx) includes [Zero Trust Network Access](/guardnexx#zero-trust) alongside device management, identity and data protection, so access decisions can use everything the platform knows:
+
+<figure class="post-shot">
+  <img src="/images/guardnexx-endpoint-security-dashboard-1600.webp" srcset="/images/guardnexx-endpoint-security-dashboard-800.webp 800w, /images/guardnexx-endpoint-security-dashboard-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx dashboard showing device compliance, MFA coverage, policy rollout and endpoint security status" width="1600" height="1138" loading="lazy" decoding="async" />
+  <figcaption>The GuardNexx dashboard: device compliance, MFA coverage and endpoint security, the same signals zero trust access checks. Identifying details are masked.</figcaption>
+</figure>
 
 - **Internal application publishing**, so users reach specific applications instead of the whole network.
 - **Per-request authentication** for every access, not just at login.
