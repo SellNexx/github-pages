@@ -139,25 +139,23 @@ Other obligations, such as reporting certain cyber incidents to CERT-In, may app
 
 ## How GuardNexx supports DPDP compliance work
 
-[GuardNexx](/guardnexx) brings privacy operations and security controls into one platform, with workflows designed around DPDP, GDPR and CCPA requirements:
+[GuardNexx](/guardnexx) brings privacy operations and security controls into one platform, with workflows designed around DPDP, GDPR and CCPA. It covers a data inventory, records of processing activities (RoPA), data subject request (DSR) management, consent management and a breach workflow. Device encryption, DLP and device management enforce safeguards on the endpoints where personal data actually lives.
 
 <figure class="post-shot">
   <img src="/images/guardnexx-tamper-evident-audit-log-1600.webp" srcset="/images/guardnexx-tamper-evident-audit-log-800.webp 800w, /images/guardnexx-tamper-evident-audit-log-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx Audit Vault showing a hash-chained, tamper-evident log of sensitive actions" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The GuardNexx Audit Vault: a hash-chained, tamper-evident record of sensitive actions. Identifying details are masked.</figcaption>
 </figure>
 
-- **Data inventory** to map where personal and sensitive data lives.
-- **Records of processing activities (RoPA)**, kept in one place.
-- **Data subject request (DSR) management** with a defined workflow.
-- **Consent management** as part of privacy operations.
-- **Breach workflow** to follow a structured process when a potential breach is identified.
-- **Device encryption, DLP and device management** to enforce safeguards on the endpoints where data actually lives.
-- **Audit Vault**, a hash-chained, tamper-evident record of sensitive actions for evidence.
+### Why the audit trail is built the way it is
+
+Two of the checklist items above pull against each other: keep access logs for at least a year, and be able to show they have not been changed. A log file kept for a year is easy. Proving that nobody edited or deleted a line in it is harder.
+
+The GuardNexx Audit Vault links each entry to the one before it with a hash, so altering or removing any entry breaks the chain, and the page shows whether the chain verifies. Batches of events are then sealed with a Merkle root, so a sealed period can be checked as a whole. When the Board, an auditor or a customer asks, you can export the log as CSV or download a certificate from the Audit Vault.
 
 GuardNexx workflows support your compliance program; they do not by themselves constitute legal compliance or certification. See [compliance and privacy in GuardNexx](/guardnexx#compliance).
 
-## The bottom line
+## Start with the inventory
 
-DPDP compliance is a legal obligation with a very practical core: know where personal data is, protect it, log access, respond to breaches within 72 hours, and erase data when it is no longer needed. With most obligations applying around May 2027, the best time for IT and security teams to start is now.
+DPDP has a practical core: know where personal data is, protect it, log access, report breaches within 72 hours, and erase data you no longer need. Almost every item on this checklist depends on the first one. If you do only one thing this quarter, build the data inventory, including laptops and phones.
 
 If you would like to see how GuardNexx can support your DPDP program, we would be glad to [walk you through it](/contact?product=guardnexx).

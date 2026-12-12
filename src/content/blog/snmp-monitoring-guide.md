@@ -155,18 +155,16 @@ This is where many teams struggle: SNMP graphs live in one tool, wireless in ano
 
 ## How NettNexx uses SNMP
 
-[NettNexx](/netnexx) is a self-hosted network monitoring platform that uses SNMP as one of several sources, alongside syslog and integrations with the platforms you already run:
+[NettNexx](/netnexx) is a self-hosted network monitoring platform, and SNMP is one of its sources rather than the whole product. It collects SNMP and syslog from switches, routers, ports and WAN links, and puts that data next to wireless, firewall, virtualization and server RAID health in one console.
 
 <figure class="post-shot">
   <img src="/images/nettnexx-network-monitoring-dashboard-1600.webp" srcset="/images/nettnexx-network-monitoring-dashboard-800.webp 800w, /images/nettnexx-network-monitoring-dashboard-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx global dashboard showing access points, clients, channel utilization, band health and infrastructure health" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The NettNexx global dashboard: wireless, band and infrastructure health in one view. Identifying details are masked.</figcaption>
 </figure>
 
-- **SNMP and syslog collection** for switches, routers, ports, WAN links and other network devices.
-- **One console for every layer**, so SNMP data sits next to wireless, firewall, virtualization and server RAID health instead of in a separate tool.
-- **Cross-referenced events**, so the likely cause appears next to the alert rather than across five browser tabs.
-- **Self-hosted by design**, running as a single Docker service, with no telemetry egress by default. Your SNMP data stays on infrastructure you own.
-- **Works with existing tools**, including [LibreNMS and other integrations](/netnexx#integrations).
+One design choice is worth explaining, because it applies whatever tool you use. Many teams already poll their devices with an existing system such as LibreNMS. In the environment shown above, firewalls, servers and switches are imported from LibreNMS, and NettNexx adds the layers around them. We prefer that to polling every device a second time: each extra manager adds load on device CPUs, another set of credentials to protect, and another copy of the same graphs that can disagree with the first. If a good SNMP poller is already running, reuse its data.
+
+The other choice is where the data ends up. NettNexx runs as a single Docker service on your own infrastructure, with no telemetry egress by default, so the description of your network that SNMP produces stays on hardware you own. The [integrations list](/netnexx#integrations) shows what else it connects to.
 
 ## SNMP monitoring checklist
 
@@ -179,8 +177,8 @@ This is where many teams struggle: SNMP graphs live in one tool, wireless in ano
 7. Alert on what needs action: links down, rising errors, high utilization, hardware warnings.
 8. Review graphs at your busiest times, not just when something breaks.
 
-## The bottom line
+## Where to start this week
 
-SNMP is old, but it is still the most widely supported way to see inside network devices. Use SNMPv3 with authPriv, poll sensibly, use 64-bit counters, restrict access, and combine SNMP with syslog and the rest of your environment. Done well, it turns hundreds of devices into one clear picture of network health.
+SNMP is old, but it is still the most widely supported way to see inside network devices. If you do only three things, move to SNMPv3 with authPriv, switch fast links to 64-bit counters, and restrict which addresses can query your devices. Then add syslog, so you have the reason behind each alert as well as the graph.
 
 If you would like to see your own devices in one self-hosted console, we would be glad to show you [NettNexx](/netnexx).

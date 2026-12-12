@@ -125,23 +125,23 @@ Managing personal devices needs care. Be clear about what the organization can s
 
 ## How GuardNexx approaches endpoint management
 
-[GuardNexx](/guardnexx) brings device management together with identity, access and data protection in one platform:
+[GuardNexx](/guardnexx) manages Windows, macOS, Linux and Android devices from one console, with hardware and software inventory, user provisioning, device grouping, compliance scoring, software deployment and remote lock and wipe. Devices are part of the same platform as identity, [zero trust access](/blog/zero-trust-vs-vpn) and data protection, and it can run as Cloud SaaS, on-premises or [hybrid](/guardnexx#deployment).
 
 <figure class="post-shot">
   <img src="/images/guardnexx-device-management-inventory-1600.webp" srcset="/images/guardnexx-device-management-inventory-800.webp 800w, /images/guardnexx-device-management-inventory-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx Devices page listing enrolled endpoints with approval, compliance and disk encryption status" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The GuardNexx Devices page: approval, compliance and disk encryption status for each endpoint. Identifying details are masked.</figcaption>
 </figure>
 
-- **One console for Windows, macOS, Linux and Android** devices.
-- **Device inventory** with hardware and software tracking, user provisioning and device grouping.
-- **Compliance scoring** to see at a glance which devices meet policy.
-- **Drift detection and self-healing** that bring devices back to their approved baseline automatically.
-- **Software deployment and remote lock and wipe** for lost or stolen devices.
-- **Connected to zero trust access**, so device posture is checked before access is granted.
-- **Cloud SaaS, on-premises or hybrid** [deployment](/guardnexx#deployment), depending on how much infrastructure control you need.
+New devices do not simply appear in the fleet: each one is approved or revoked by an administrator, and the Devices page shows at a glance which endpoints are compliant, which are unencrypted and USB activity per device.
 
-## The bottom line
+### What configuration drift looks like in practice
 
-MDM manages phones and tablets. UEM manages every endpoint from one place. If your organization runs more than one kind of device, and most do, a unified approach gives you one inventory, one policy model and one honest answer to "are our devices secure?"
+"Self-healing" is easy to promise, so here is what it means in GuardNexx. You declare a baseline, for example *Corporate laptops, strict*, requiring the firewall, antivirus and disk encryption. When a device drifts from it, GuardNexx records what was expected and what it found.
+
+Not every drift can be fixed the same way. A firewall switched off is turned back on within seconds and logged as auto-fixed. A disk that has become unencrypted is a different matter: re-encrypting it is not something we want to do silently in the background, so it is flagged for manual action, and the baseline can isolate the device if the drift is critical. We think that distinction matters more than the word "automatic": a tool that claims to fix everything silently is either doing risky things on its own or not telling you what it skipped.
+
+## One inventory, one answer
+
+MDM manages phones and tablets. UEM manages every endpoint from one place. If you run more than one kind of device, a unified approach gives you one inventory and one policy model. Above all, it gives you one honest answer to "are our devices secure?", including the devices it could not fix on its own.
 
 If you would like to see how that works across your own fleet, we would be glad to show you [GuardNexx](/guardnexx).

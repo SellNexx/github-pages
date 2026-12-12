@@ -68,7 +68,7 @@ Network data is easy to treat as "just metrics." In practice it reveals far more
 - **Exposure:** which services are published, which virtual IPs exist and where VPN logins come from.
 - **People and devices:** which users connect where, and which devices are assigned to whom.
 
-In the wrong hands, that is a ready-made reconnaissance report. Which is why more IT and security teams now apply the same **data-residency and access-control expectations** to network telemetry that they already apply to customer and financial data.
+In the wrong hands, that is a ready-made reconnaissance report. That is why we think network telemetry deserves the same **data-residency and access-control expectations** you already apply to customer and financial data.
 
 > If a document described every device, address and exposed service in your organization, you would think carefully about where it was stored. Network telemetry is that document, updated every few seconds.
 
@@ -138,18 +138,22 @@ Self-hosted monitoring is a particularly strong fit for:
 
 ## How NettNexx approaches self-hosted network monitoring
 
-We built [NettNexx](/netnexx) around both halves of this problem: **where network data lives** and **how many tools it takes to understand it**.
+We built [NettNexx](/netnexx) around both halves of this problem: **where network data lives** and **how many tools it takes to understand it**. A few decisions shaped it, and they are worth checking in any platform you evaluate.
 
 <figure class="post-shot">
   <img src="/images/nettnexx-live-network-topology-map-1600.webp" srcset="/images/nettnexx-live-network-topology-map-800.webp 800w, /images/nettnexx-live-network-topology-map-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx network map showing firewalls, switches, servers and access points with their status" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The NettNexx live network map, running self-hosted. Identifying details are masked.</figcaption>
 </figure>
 
-- **Self-hosted by design.** NettNexx runs on your infrastructure as a single Docker service, with no external database and no telemetry egress by default.
-- **One live console.** Wireless and RF, infrastructure and WAN, firewall exposure, virtualization, server RAID health, device logs and IT assets in one place, with a live network map.
-- **Answers, not just dashboards.** Devices, events and logs are cross-referenced so the likely cause sits next to the alert.
-- **Human-approved actions.** The AI Command Assistant proposes actions in plain language; nothing changes until an authorized person approves it, and the decision is recorded.
-- **Works with your stack.** SNMP, syslog, FortiGate, LibreNMS, XCP-ng and Xen Orchestra, OCS Inventory, Snipe-IT and more. See the [full integrations list](/netnexx#integrations).
+**One service, no external database.** NettNexx runs as a single Docker service. A monitoring tool that needs its own database cluster becomes one more system your team has to monitor, patch and back up, which defeats part of the point of self-hosting.
+
+**Nothing leaves by default.** There is no telemetry egress unless you enable it. The optional AI Command Assistant can use an external model, but that is a choice you make, not a default.
+
+**Read-only where it can be.** NettNexx reads access points with a read-only credential, and every stored secret is encrypted. The map above is built from whatever is integrated, so it reflects your environment as it actually reports itself.
+
+**People approve changes.** When the AI Command Assistant proposes an action, such as blocking a source address on the edge firewall, nothing happens until an authorized person approves it, and the decision is recorded.
+
+**Reuse what already works.** SNMP, syslog, FortiGate, LibreNMS, XCP-ng and Xen Orchestra, OCS Inventory and Snipe-IT are all sources rather than replacements. See the [full integrations list](/netnexx#integrations).
 
 ## Getting started: a five-step evaluation plan
 
@@ -159,8 +163,8 @@ We built [NettNexx](/netnexx) around both halves of this problem: **where networ
 4. **Pilot on one site.** Deploy on a single location or network segment and compare the experience with your current tools.
 5. **Measure what matters.** Judge the pilot on how quickly your team reaches the cause of real incidents, not on the number of charts.
 
-## The bottom line
+## Keep the map where you keep the business
 
-Network telemetry is a detailed, constantly updated map of your organization. Self-hosted network monitoring lets you keep that map on infrastructure you own, and the right platform also replaces a handful of disconnected consoles with one operational view.
+Network telemetry is a detailed, constantly updated map of your organization. Self-hosting keeps that map on infrastructure you own. The harder part is the second problem: replacing a handful of disconnected consoles with one view your team can actually diagnose from. Judge any platform on both.
 
 If that is the direction you are heading, we would be glad to show you how [NettNexx](/netnexx) works in an environment like yours.

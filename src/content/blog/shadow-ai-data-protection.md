@@ -75,7 +75,7 @@ Faced with these risks, the tempting response is to block every AI domain. In pr
 
 - **People work around them,** using personal phones, home networks or personal accounts, where you have no visibility at all.
 - **New AI services appear constantly,** so a block list is always behind.
-- **The business loses real productivity gains** that competitors are happy to keep.
+- **The business loses real productivity gains**, and the need that drove people to the tool does not go away.
 
 A better goal is to make the **safe path the easy path**: approved tools that people can use freely, with sensitive data protected automatically.
 
@@ -85,7 +85,7 @@ Effective AI governance does not need to be complicated. It comes down to four s
 
 ### 1. Discover
 
-Start by finding out which AI services are actually in use, by whom, and how often. Most organizations find more than they expected. This turns AI governance from guesswork into a list you can make decisions about.
+Start by finding out which AI services are actually in use, by whom, and how often. This turns AI governance from guesswork into a list you can make decisions about.
 
 ### 2. Decide a policy per AI service
 
@@ -119,18 +119,18 @@ Technical controls work best alongside clear communication:
 
 ## How GuardNexx helps you govern AI usage
 
-[GuardNexx](/guardnexx) brings AI governance into the same platform as your device, identity and data protection controls:
+[GuardNexx](/guardnexx) puts AI governance in the same platform as device, identity and data protection controls. The Shadow-AI Firewall lists the AI services in use and gives each domain a policy: allow it through the redaction proxy, where personal data and secrets are masked before the prompt reaches the model, or block it.
 
 <figure class="post-shot">
   <img src="/images/guardnexx-shadow-ai-firewall-1600.webp" srcset="/images/guardnexx-shadow-ai-firewall-800.webp 800w, /images/guardnexx-shadow-ai-firewall-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx Shadow-AI Firewall showing the browser proxy settings, intercept counts and a policy for each AI domain" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The GuardNexx Shadow-AI Firewall: a policy per AI domain, with counts of intercepted, masked, blocked and allowed requests. Identifying details are masked.</figcaption>
 </figure>
 
-- **Shadow-AI Firewall.** See which AI services are used and set a policy for each domain: allow via the proxy, mask, or block.
-- **Redaction proxy.** Personal data and secrets in prompts are masked before they reach the AI model.
-- **Targeted routing.** The GuardNexx agent pushes the proxy configuration to Chrome and Edge through enterprise policy. Only AI domains route through the proxy; all other traffic stays direct.
-- **Data protection alongside it.** AI governance sits next to [DLP, web filtering and encryption](/guardnexx#data-protection), so one set of policies covers how sensitive data moves.
-- **Audit Vault.** A hash-chained, tamper-evident record of sensitive actions supports security reviews and privacy obligations.
+How the traffic gets to the proxy was the decision we spent the most time on. Sending all web traffic through an inspection proxy is the usual approach, and it makes every page slower and every proxy outage a company-wide outage. GuardNexx does the opposite. Its agent pushes a proxy auto-configuration (PAC) setting to Chrome and Edge through enterprise browser policy, and that file routes only AI domains to the proxy. Everything else stays direct, so normal browsing is untouched.
+
+There is one honest trade-off. Masking text inside an encrypted HTTPS request means the device has to trust the proxy's certificate. GuardNexx makes that root certificate optional: without it you can still see AI usage and allow or block by domain, and you install it only when you want prompt-level redaction. That lets you start with visibility and add redaction once the policy is agreed.
+
+Every decision is counted (intercepted, masked, blocked and allowed) and sensitive actions are written to the hash-chained [Audit Vault](/guardnexx#autonomous-defense). That includes changes to GuardNexx's own AI settings, such as adding a bring-your-own model provider or a local model. The same policies sit next to [DLP, web filtering and encryption](/guardnexx#data-protection).
 
 ## A 30-day shadow AI action plan
 
@@ -139,8 +139,8 @@ Technical controls work best alongside clear communication:
 3. **Week 3: Protect.** Enable masking for the "mask" services and block the services that do not meet your requirements.
 4. **Week 4: Review.** Check the records, approve tools people clearly need, and adjust the policy.
 
-## The bottom line
+## Make the safe path the easy path
 
-Shadow AI is a sign that your people want to work smarter. The goal is not to stop them; it is to make sure sensitive data stays protected while they do. Discover what is in use, set a clear policy per service, mask sensitive data in prompts, and keep a record. That keeps the productivity of AI and removes most of the risk.
+Shadow AI usually means people have found a tool that helps them. Blocking it pushes them to personal devices, where you see nothing. Find out what is in use, give each service a clear policy, mask sensitive data in prompts, and keep a record. People keep the tool, and you keep control of the data.
 
 If you would like to see how this works on your own devices, we would be glad to show you [GuardNexx](/guardnexx).

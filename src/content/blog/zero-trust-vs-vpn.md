@@ -44,7 +44,7 @@ sources:
 
 For years, remote access meant one thing: connect to the **VPN**, and you are "inside." That model was built for a world where applications lived in one data centre and most staff worked in the office.
 
-Today, applications live in data centres and clouds, people work from anywhere, and attackers target identities and devices rather than firewalls. That is why more organizations are adopting **zero trust**, and specifically **zero trust network access (ZTNA)**, for remote access. This guide explains the difference and how to move without disrupting your users.
+Today, applications live in data centres and clouds, people work from anywhere, and attackers target identities and devices rather than firewalls. That is the case for **zero trust**, and specifically **zero trust network access (ZTNA)**, for remote access. This guide explains the difference and how to move without disrupting your users.
 
 ## How a traditional VPN works
 
@@ -108,21 +108,19 @@ Not quite. Some tasks, such as certain administration work or legacy application
 
 ## How GuardNexx delivers zero trust access
 
-[GuardNexx](/guardnexx) includes [Zero Trust Network Access](/guardnexx#zero-trust) alongside device management, identity and data protection, so access decisions can use everything the platform knows:
+[GuardNexx](/guardnexx) includes [Zero Trust Network Access](/guardnexx#zero-trust): internal applications are published individually, each request is authenticated, and network segmentation limits what any connection can reach. Micro-VPN capabilities cover the cases that still need a network-level connection, scoped by policy.
 
 <figure class="post-shot">
   <img src="/images/guardnexx-endpoint-security-dashboard-1600.webp" srcset="/images/guardnexx-endpoint-security-dashboard-800.webp 800w, /images/guardnexx-endpoint-security-dashboard-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="GuardNexx dashboard showing device compliance, MFA coverage, policy rollout and endpoint security status" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The GuardNexx dashboard: device compliance, MFA coverage and endpoint security, the same signals zero trust access checks. Identifying details are masked.</figcaption>
 </figure>
 
-- **Internal application publishing**, so users reach specific applications instead of the whole network.
-- **Per-request authentication** for every access, not just at login.
-- **Device posture validation**, using the same device inventory and compliance scoring that GuardNexx uses for device management.
-- **Network segmentation** to limit what each connection can reach.
-- **Micro-VPN capabilities** for use cases that still need a network-level connection, scoped by policy.
+The part we care most about is where the posture signal comes from. A ZTNA decision is only as good as what it knows about the device. In GuardNexx, the access check uses the same inventory and compliance scoring that device management uses, so "is this laptop encrypted and compliant?" has one answer across the platform, not one in the MDM tool and another in the access gateway.
 
-## The bottom line
+That is also why the dashboard puts device compliance next to MFA coverage, with a warning when an administrator account has no MFA. Per-request checks do not help much if the identity being checked is protected only by a password.
 
-A VPN asks one question, once: are you allowed in? Zero trust asks a better question, every time: should this user, on this device, reach this application, right now? Moving gradually, starting with your most sensitive applications and your third parties, reduces risk without disrupting the people who depend on remote access every day.
+## Ask the better question, every time
+
+A VPN asks one question, once: are you allowed in? Zero trust asks whether this user, on this device, should reach this application right now, and asks it on every request. You do not have to switch overnight. Start with your most sensitive applications and your third parties, and keep the VPN, tightly scoped, for what still needs it.
 
 If you would like to see how zero trust access works with your own applications and devices, we would be glad to show you [GuardNexx](/guardnexx).

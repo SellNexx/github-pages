@@ -84,6 +84,8 @@ Channel utilization is the percentage of time the channel is busy. It is the sin
 | 50–70% | Users may notice | Plan a change |
 | Over 70% | Users will feel it | Act |
 
+These are the same bands NettNexx prints at the top of its Channel Plan page. We kept them deliberately coarse: the decision is rarely "is it 41% or 44%?" but "is this worth touching at all?"
+
 ### Airtime taken by other networks
 
 Some of a channel's busy time comes from **other Wi-Fi networks**: neighbouring offices, guest networks or devices you do not manage. Measuring how much airtime goes to other networks answers a crucial question: *is sharing a block actually costing anything?* If two of your access points share a block but barely hear each other, the sharing may be harmless. If a neighbour's network is consuming a large share of a block, moving to a quieter block is worth it.
@@ -110,20 +112,22 @@ When a channel plan is under strain, work through the fixes in this order. Each 
 
 ## How NettNexx makes channel planning readable
 
-Most wireless consoles show channel numbers and leave the interpretation to you. The [NettNexx](/netnexx) Channel Plan view is built to answer the questions above in plain language:
+Most wireless consoles show channel numbers and leave the interpretation to you. When we built the Channel Plan view in [NettNexx](/netnexx), we wrote the explanation into the page itself, so it answers three questions directly.
 
 <figure class="post-shot">
   <img src="/images/nettnexx-wifi-channel-planning-1600.webp" srcset="/images/nettnexx-wifi-channel-planning-800.webp 800w, /images/nettnexx-wifi-channel-planning-1600.webp 1600w" sizes="(min-width: 1100px) 720px, 100vw" alt="NettNexx Channel Plan view showing 5 GHz channel blocks in use, shared and free across access points" width="1600" height="1138" loading="lazy" decoding="async" />
   <figcaption>The NettNexx Channel Plan view: 5 GHz blocks in use, shared and free, with clients now and at peak. Identifying details are masked.</figcaption>
 </figure>
 
-- **Blocks, not just channels.** It shows how many 5 GHz blocks are in use, how many are free, and which are shared by more than one access point.
-- **Peak-aware.** It shows clients now and at peak over the last 24 hours, so you judge sharing by the busiest time.
-- **Whether sharing actually costs anything.** It shows how much airtime other Wi-Fi networks take, so you can tell harmless sharing from real competition.
-- **Pinned and DFS channels.** Manually pinned channels can be recorded, so the plan can warn you about pinned DFS channels.
-- **Read-only by design.** Everything is read from the access points; the view itself changes no settings.
+**Why are two access points on the same channel?** On the network in the screenshot, the answer is arithmetic: 13 radios and 12 blocks means at least one pair has to share, and no amount of tuning changes that. So the page counts blocks in use, free and shared, instead of listing channel numbers.
 
-Combined with NettNexx's [access point monitoring](/netnexx#product-tour), radio health and live network map, it gives your team one place to go from "the Wi-Fi is slow" to the actual cause.
+**Does that sharing actually cost anything?** Client count alone never settles it. The page shows each radio's OBSS figure, the share of airtime taken by other Wi-Fi it can hear, measured by the radio itself. The thresholds we use are simple. Under about 10%, two access points barely hear each other and sharing is effectively free. Above 15% at peak, they are genuinely competing and moving one is worth considering. One shared pair on that network carried 73 clients at 1–2% OBSS, which costs almost nothing. Judged by load alone, it would have looked like the first thing to move.
+
+**When should I look?** Read a channel plan at seven in the evening and every radio looks idle. NettNexx shows clients now and the peak over the last 24 hours, and the page tells you to judge sharing by the peak column.
+
+Two smaller decisions came from working with real hardware. Aruba Instant access points do not report which channels were pinned by hand, so NettNexx lets you record that for each radio and then warns you about pinned DFS channels, the ones that will not come back on their own after a radar event. And the whole view is read-only: values are read from the access points with a stored read-only credential, and nothing on the page changes a setting. We think a planning screen should never be able to break the network it is describing.
+
+Alongside NettNexx's [access point monitoring](/netnexx#product-tour), radio health and live network map, that gives your team one place to go from "the Wi-Fi is slow" to the actual cause.
 
 ## A quick channel planning checklist
 
@@ -136,8 +140,8 @@ Combined with NettNexx's [access point monitoring](/netnexx#product-tour), radio
 7. Record channels pinned by hand, especially DFS channels.
 8. Re-check at the next peak and repeat.
 
-## The bottom line
+## Fix the sharing before you buy hardware
 
-Slow Wi-Fi is usually a sharing problem, not a signal problem. Think in blocks, measure at peak, check whether sharing actually costs airtime, and fix power and width before buying hardware. With a clear channel plan in front of them, most teams can resolve the majority of "the Wi-Fi is slow" tickets without new equipment.
+Slow Wi-Fi is usually a sharing problem, not a signal problem. Count your blocks, measure at peak, check what the sharing actually costs in airtime, and adjust power and channel width before adding access points. New hardware only helps if it gets a block of its own.
 
 If you would like to see your own channel plan this way, we would be happy to walk you through [NettNexx](/netnexx).
