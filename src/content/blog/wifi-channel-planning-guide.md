@@ -144,4 +144,4 @@ Alongside NettNexx's [access point monitoring](/netnexx#product-tour), radio hea
 
 Slow Wi-Fi is usually a sharing problem, not a signal problem. Count your blocks, measure at peak, check what the sharing actually costs in airtime, and adjust power and channel width before adding access points. New hardware only helps if it gets a block of its own.
 
-If you would like to see your own channel plan this way, we would be happy to walk you through [NettNexx](/netnexx).
+Want to see your own blocks, OBSS and peak numbers laid out like this? [Request a NettNexx demo](/contact?product=nettnexx).

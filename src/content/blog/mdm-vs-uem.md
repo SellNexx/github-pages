@@ -54,7 +54,7 @@ That shift is why you hear less about **MDM** and more about **UEM**. This guide
 - Enforcing a passcode and encryption.
 - Pushing Wi-Fi, email and VPN settings.
 - Installing or removing work apps.
-- **Remotely locking or wiping** a lost or stolen device.
+- Remotely locking or wiping a lost or stolen device.
 
 MDM solved a real problem when smartphones arrived at work. Its limitation is in the name: it was designed around **mobile** devices.
 
@@ -64,12 +64,12 @@ MDM solved a real problem when smartphones arrived at work. Its limitation is in
 
 Beyond MDM features, UEM typically adds:
 
-- **Laptop and desktop management** across operating systems.
-- **Hardware and software inventory** for every device.
-- **Software deployment** and configuration at scale.
-- **Compliance and posture checks**, such as whether encryption is on and the device meets policy.
-- **Automated remediation** when a device drifts from its approved configuration.
-- **Integration with identity and access control**, so device health can influence who can reach what.
+- Laptop and desktop management across operating systems.
+- Hardware and software inventory for every device.
+- Software deployment and configuration at scale.
+- Compliance and posture checks, such as whether encryption is on and the device meets policy.
+- Automated remediation when a device drifts from its approved configuration.
+- Integration with identity and access control, so device health can influence who can reach what.
 
 ## Where does EMM fit?
 
@@ -144,4 +144,4 @@ Not every drift can be fixed the same way. A firewall switched off is turned bac
 
 MDM manages phones and tablets. UEM manages every endpoint from one place. If you run more than one kind of device, a unified approach gives you one inventory and one policy model. Above all, it gives you one honest answer to "are our devices secure?", including the devices it could not fix on its own.
 
-If you would like to see how that works across your own fleet, we would be glad to show you [GuardNexx](/guardnexx).
+Running a mixed fleet today? [Ask us for a GuardNexx demo](/contact?product=guardnexx) and we will walk you through the drift and compliance views.

@@ -50,20 +50,18 @@ That is **shadow AI**: AI tools used for work without IT or security approval. I
 
 Shadow AI is the AI-era version of shadow IT. It covers any AI service used for work that the organization has not reviewed or approved, including:
 
-- **Public chat assistants** used to draft emails, summarize documents or answer questions.
-- **AI writing and translation tools** built into websites and browser extensions.
-- **Code assistants** that receive snippets of internal source code.
-- **AI features inside other apps** that quietly send content to an external model.
+- Public chat assistants used to draft emails, summarize documents or answer questions.
+- AI writing and translation tools built into websites and browser extensions.
+- Code assistants that receive snippets of internal source code.
+- AI features inside other apps that quietly send content to an external model.
 
 The common thread is that content leaves your environment and is processed by a third party, under terms your organization never agreed to.
 
 ## Why shadow AI is a data protection problem
 
-The risk is not the AI tool itself. It is **what goes into the prompt**:
+The risk is not the AI tool itself. It is **what goes into the prompt**.
 
-- **Personal data:** customer names, phone numbers, addresses and account details pasted for "a quick reply."
-- **Secrets:** API keys, passwords and connection strings inside code or configuration snippets.
-- **Confidential business information:** pricing, contracts, financials and strategy documents.
+In practice that means three kinds of content. Personal data, such as customer names, phone numbers, addresses and account details pasted for "a quick reply". Secrets, such as API keys, passwords and connection strings sitting inside a code or configuration snippet. And confidential business information: pricing, contracts, financials and strategy documents.
 
 Once that content is sent, you lose control over where it is stored and how long it is kept. For organizations with privacy obligations under laws such as **DPDP, GDPR or CCPA**, sending personal data to an unreviewed service can also create a compliance problem, and without visibility you cannot even tell whether it happened.
 
@@ -71,11 +69,9 @@ Once that content is sent, you lose control over where it is stored and how long
 
 ## Why banning AI tools rarely works
 
-Faced with these risks, the tempting response is to block every AI domain. In practice, blanket bans tend to backfire:
+Faced with these risks, the tempting response is to block every AI domain. In practice, blanket bans tend to backfire.
 
-- **People work around them,** using personal phones, home networks or personal accounts, where you have no visibility at all.
-- **New AI services appear constantly,** so a block list is always behind.
-- **The business loses real productivity gains**, and the need that drove people to the tool does not go away.
+People work around a ban, using personal phones, home networks or personal accounts, where you have no visibility at all. New AI services appear every month, so a block list is always behind. And the business loses real productivity gains, while the need that drove people to the tool does not go away.
 
 A better goal is to make the **safe path the easy path**: approved tools that people can use freely, with sensitive data protected automatically.
 
@@ -113,9 +109,9 @@ Keep a tamper-evident record of what was allowed, masked and blocked, and review
 
 Technical controls work best alongside clear communication:
 
-- **Publish a short AI usage policy** that says which tools are approved and what must never be pasted into any AI tool.
-- **Explain the why.** People are far more likely to follow a rule when they understand the risk it addresses.
-- **Offer a better alternative.** When a request to approve a tool comes in, treat it as a signal of a real need.
+- Publish a short AI usage policy that says which tools are approved and what must never be pasted into any AI tool.
+- Explain the why. People are far more likely to follow a rule when they understand the risk it addresses.
+- Offer a better alternative. When a request to approve a tool comes in, treat it as a signal of a real need.
 
 ## How GuardNexx helps you govern AI usage
 
@@ -143,4 +139,4 @@ Every decision is counted (intercepted, masked, blocked and allowed) and sensiti
 
 Shadow AI usually means people have found a tool that helps them. Blocking it pushes them to personal devices, where you see nothing. Find out what is in use, give each service a clear policy, mask sensitive data in prompts, and keep a record. People keep the tool, and you keep control of the data.
 
-If you would like to see how this works on your own devices, we would be glad to show you [GuardNexx](/guardnexx).
+Curious which AI tools your own people use? A [GuardNexx demo](/contact?product=guardnexx) shows how that list is built.

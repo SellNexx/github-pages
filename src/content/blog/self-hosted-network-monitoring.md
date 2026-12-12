@@ -61,12 +61,9 @@ Both models can watch the same things: availability, performance, wireless healt
 
 ## Why network telemetry deserves the same care as business data
 
-Network data is easy to treat as "just metrics." In practice it reveals far more than CPU graphs:
+Network data is easy to treat as "just metrics." In practice it reveals far more than CPU graphs.
 
-- **A complete device inventory:** every access point, switch, firewall, server and virtual machine, often with models and firmware versions.
-- **Addressing and topology:** IP ranges, MAC addresses, VLANs and how everything connects, from the internet edge to the access layer.
-- **Exposure:** which services are published, which virtual IPs exist and where VPN logins come from.
-- **People and devices:** which users connect where, and which devices are assigned to whom.
+Start with the inventory: every access point, switch, firewall, server and virtual machine, often with models and firmware versions. Add addressing and topology, meaning IP ranges, MAC addresses, VLANs and how everything connects from the internet edge to the access layer. Then exposure: which services are published, which virtual IPs exist and where VPN logins come from. And finally people, because the same data shows which users connect where and which devices are assigned to whom.
 
 In the wrong hands, that is a ready-made reconnaissance report. That is why we think network telemetry deserves the same **data-residency and access-control expectations** you already apply to customer and financial data.
 
@@ -131,10 +128,10 @@ You should not have to replace existing tools to gain visibility. Look for suppo
 
 Self-hosted monitoring is a particularly strong fit for:
 
-- **Regulated and data-sensitive organizations** that need network telemetry to stay inside environments they control.
-- **Multi-site and campus networks** that want wireless and infrastructure across locations in one operational view.
-- **MSPs and IT service providers** standardizing how they monitor the environments they manage.
-- **Server and data-centre teams** that want virtualization, storage and RAID health alongside the network.
+- Regulated and data-sensitive organizations that need network telemetry to stay inside environments they control.
+- Multi-site and campus networks that want wireless and infrastructure across locations in one operational view.
+- MSPs and IT service providers standardizing how they monitor the environments they manage.
+- Server and data-centre teams that want virtualization, storage and RAID health alongside the network.
 
 ## How NettNexx approaches self-hosted network monitoring
 
@@ -167,4 +164,4 @@ We built [NettNexx](/netnexx) around both halves of this problem: **where networ
 
 Network telemetry is a detailed, constantly updated map of your organization. Self-hosting keeps that map on infrastructure you own. The harder part is the second problem: replacing a handful of disconnected consoles with one view your team can actually diagnose from. Judge any platform on both.
 
-If that is the direction you are heading, we would be glad to show you how [NettNexx](/netnexx) works in an environment like yours.
+Considering a pilot? [Talk to us about NettNexx](/contact?product=nettnexx). Step 4 above is exactly where we can help.

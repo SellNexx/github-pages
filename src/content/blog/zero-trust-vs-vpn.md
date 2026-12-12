@@ -52,9 +52,9 @@ A VPN creates an encrypted tunnel between a user's device and the corporate netw
 
 That is simple and familiar. The trade-off is in what "inside" means:
 
-- **Access is network-level.** The user can usually reach far more than the applications they need.
-- **Trust is granted at connection time.** Once the tunnel is up, each later request is rarely re-checked.
-- **Device health is often unknown.** Many VPN setups check the user's credentials but know little about the state of the device.
+- Access is network-level. The user can usually reach far more than the applications they need.
+- Trust is granted at connection time. Once the tunnel is up, each later request is rarely re-checked.
+- Device health is often unknown. Many VPN setups check the user's credentials but know little about the state of the device.
 
 ## Why VPN-only access creates risk
 
@@ -74,10 +74,10 @@ Contractors, partners and temporary staff often need one or two applications. A 
 
 Zero trust is a security model built on one principle: **never trust, always verify**. The US National Institute of Standards and Technology describes it in **NIST SP 800-207, Zero Trust Architecture**. In practice it means:
 
-- **No implicit trust from network location.** Being on the office network or the VPN does not make a request trustworthy.
-- **Access is granted per application and per session,** not to the whole network.
-- **Every request is evaluated** against identity, device state and policy.
-- **Least privilege:** users get access to what they need and nothing more.
+- No implicit trust from network location. Being on the office network or the VPN does not make a request trustworthy.
+- Access is granted per application and per session, not to the whole network.
+- Every request is evaluated against identity, device state and policy.
+- Least privilege: users get access to what they need and nothing more.
 
 **Zero trust network access (ZTNA)** applies these principles to remote access: users connect to specific applications through a broker that checks each request, and the applications themselves are not exposed to the internet.
 
@@ -123,4 +123,4 @@ That is also why the dashboard puts device compliance next to MFA coverage, with
 
 A VPN asks one question, once: are you allowed in? Zero trust asks whether this user, on this device, should reach this application right now, and asks it on every request. You do not have to switch overnight. Start with your most sensitive applications and your third parties, and keep the VPN, tightly scoped, for what still needs it.
 
-If you would like to see how zero trust access works with your own applications and devices, we would be glad to show you [GuardNexx](/guardnexx).
+Planning your first step away from the VPN? [Talk to us about GuardNexx ZTNA](/contact?product=guardnexx), and start with the applications that matter most.

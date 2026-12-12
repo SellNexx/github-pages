@@ -107,22 +107,22 @@ Start with the metrics that answer the questions your team is asked most often.
 
 ### Availability
 
-- **Device reachability and uptime.** A `sysUpTime` that suddenly drops means the device restarted, even if nobody noticed an outage.
-- **Interface status.** Watch uplinks, WAN links and links to critical servers, not every access port.
+- Device reachability and uptime. A `sysUpTime` that suddenly drops means the device restarted, even if nobody noticed an outage.
+- Interface status. Watch uplinks, WAN links and links to critical servers, not every access port.
 
 ### Performance
 
-- **Bandwidth utilization** on uplinks and WAN links, calculated from 64-bit octet counters.
-- **Errors and discards.** Rising input errors usually point to cabling, optics or duplex problems. Rising discards usually point to congestion.
-- **CPU and memory** on routers, firewalls and core switches.
+- Bandwidth utilization on uplinks and WAN links, calculated from 64-bit octet counters.
+- Errors and discards. Rising input errors usually point to cabling, optics or duplex problems. Rising discards usually point to congestion.
+- CPU and memory on routers, firewalls and core switches.
 
 ### Environment and hardware
 
-- **Temperature, fans and power supplies**, from vendor MIBs. These are the early warnings that prevent hard failures.
+- Temperature, fans and power supplies, from vendor MIBs. These are the early warnings that prevent hard failures.
 
 ### Wireless
 
-- **Access point status, clients and radio health**, where the controller or access points expose them over SNMP.
+- Access point status, clients and radio health, where the controller or access points expose them over SNMP.
 
 ## Polling intervals and counter wraps: the details that break graphs
 
@@ -181,4 +181,4 @@ The other choice is where the data ends up. NettNexx runs as a single Docker ser
 
 SNMP is old, but it is still the most widely supported way to see inside network devices. If you do only three things, move to SNMPv3 with authPriv, switch fast links to 64-bit counters, and restrict which addresses can query your devices. Then add syslog, so you have the reason behind each alert as well as the graph.
 
-If you would like to see your own devices in one self-hosted console, we would be glad to show you [NettNexx](/netnexx).
+Already polling with LibreNMS or another tool? [See how NettNexx builds on it](/contact?product=nettnexx) instead of replacing it.

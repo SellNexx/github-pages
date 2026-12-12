@@ -158,4 +158,4 @@ GuardNexx workflows support your compliance program; they do not by themselves c
 
 DPDP has a practical core: know where personal data is, protect it, log access, report breaches within 72 hours, and erase data you no longer need. Almost every item on this checklist depends on the first one. If you do only one thing this quarter, build the data inventory, including laptops and phones.
 
-If you would like to see how GuardNexx can support your DPDP program, we would be glad to [walk you through it](/contact?product=guardnexx).
+Want to see the inventory, request and breach workflows on real screens? [Book a GuardNexx walkthrough](/contact?product=guardnexx) and bring your hardest DPDP question.
