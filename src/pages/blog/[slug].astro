@@ -322,6 +322,10 @@ if (d.faq.length) {
   .prose :global(h3) { margin-top: 1.9em; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.35; color: var(--ink); scroll-margin-top: calc(var(--nav-h) + 24px); }
   .prose :global(h2 + p), .prose :global(h3 + p) { margin-top: 0.75em; }
   .prose :global(strong) { color: var(--ink-2); font-weight: 650; }
+  .prose :global(pre) { margin: 1.5rem 0; padding: 1rem 1.25rem; border-radius: var(--r-md); background: #1a1033; color: #ece6ff; font-size: 0.875rem; line-height: 1.6; overflow-x: auto; }
+  .prose :global(pre code) { background: none; padding: 0; color: inherit; font-size: inherit; border: 0; }
+  .prose :global(:not(pre) > code) { padding: 0.1em 0.4em; border-radius: 6px; background: var(--bg-tint); color: var(--ink); font-size: 0.875em; overflow-wrap: anywhere; }
+  .prose :global(hr) { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
   .prose :global(figure.post-shot) { margin: 2rem 0; }
   .prose :global(figure.post-shot img) { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: var(--sh-md); }
   .prose :global(figure.post-shot figcaption) { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); text-align: center; }

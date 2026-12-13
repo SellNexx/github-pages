@@ -128,8 +128,19 @@ const schema = [
     </Container>
   </section>
 
+  <!-- REMOTE ASSIST -->
+  <section class="section" id="remote-assist" aria-labelledby="gn-ra">
+    <Container>
+      <SectionHeader eyebrow={d.remoteAssist.eyebrow} title={d.remoteAssist.title} lead={d.remoteAssist.body} id="gn-ra" tone="guard" />
+      <div class="grid grid-3 grid-3-fixed" data-stagger>
+        {d.remoteAssist.items.map((c) => <FeatureCard title={c.title} description={c.description} icon={c.icon} tone="guard" />)}
+      </div>
+      <p class="ra-note">{d.remoteAssist.note} <a href={d.remoteAssist.article.href}>{d.remoteAssist.article.label}</a></p>
+    </Container>
+  </section>
+
   <!-- DATA PROTECTION -->
-  <section class="section" id="data-protection" aria-labelledby="gn-dp">
+  <section class="section section--soft section--lined" id="data-protection" aria-labelledby="gn-dp">
     <Container>
       <SectionHeader eyebrow={d.dataProtection.eyebrow} title={d.dataProtection.title} lead={d.dataProtection.lead} id="gn-dp" tone="guard" />
       <div class="grid grid-4 grid-4-fixed" data-stagger>
@@ -285,6 +296,8 @@ const schema = [
   .ind__item:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: var(--blue-200); }
   .ind__item:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
 
+  .ra-note { margin: 1.5rem auto 0; max-width: 760px; text-align: center; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+  .ra-note a { color: var(--cta); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
   .impl-note { margin-top: 1.5rem; text-align: center; font-size: 0.8125rem; color: var(--muted); }
 
 </style>

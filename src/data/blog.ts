@@ -56,7 +56,7 @@ export const productInfo: Record<string, ProductCard | undefined> = {
     logo: '/guardnexx-logo.svg',
     logoW: 160,
     title: 'Secure identities. Control devices. Protect data.',
-    text: 'Identity, device management, zero-trust access, encryption, DLP, AI governance and compliance in one platform.',
+    text: 'Identity, device management, zero-trust access, consented remote assist, encryption, DLP, AI governance and compliance in one platform.',
     shot: '/images/guardnexx-endpoint-security-dashboard-800.webp',
     shotAlt: 'GuardNexx security dashboard',
     primary: { label: 'Request a GuardNexx Demo', href: '/contact?product=guardnexx' },

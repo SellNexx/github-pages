@@ -3,13 +3,13 @@ export const guardnexx = {
   seo: {
     title: 'GuardNexx | Endpoint Security, MDM & Zero Trust Platform',
     description:
-      'GuardNexx unifies endpoint security, device management (MDM), zero trust access, encryption, DLP and compliance across Windows, macOS, Linux and Android.',
+      'GuardNexx unifies endpoint security, MDM, zero trust access, consented remote assist, DLP and compliance across Windows, macOS, Linux and Android.',
   },
   hero: {
     eyebrow: 'Endpoint security & device management platform',
     title: 'Secure identities. Control devices. Protect data.',
     highlight: 'Control devices.',
-    body: 'GuardNexx is an endpoint security platform that brings identity and access control, device management (MDM), zero trust network access, encryption, data loss prevention, AI governance and compliance into one console.',
+    body: 'GuardNexx is an endpoint security platform that brings identity and access control, device management (MDM), zero trust network access, consented remote assist, encryption, data loss prevention, AI governance and compliance into one console.',
     primary: { label: 'Request a GuardNexx Demo', href: '/contact?product=guardnexx' },
     secondary: { label: 'Explore Capabilities', href: '#platform' },
     chips: ['Windows', 'macOS', 'Linux', 'Android'],
@@ -56,6 +56,9 @@ export const guardnexx = {
       { label: 'Automated remediation', icon: 'refresh' },
       { label: 'Software deployment', icon: 'download' },
       { label: 'Remote lock and wipe', icon: 'lock' },
+      { label: 'Removable media (USB) control', icon: 'hardDrive' },
+      { label: 'Enforcement reported per device', icon: 'clipboardCheck' },
+      { label: 'Consented remote assist', icon: 'monitor' },
     ],
     platforms: ['Windows', 'macOS', 'Linux', 'Android'],
   },
@@ -73,6 +76,21 @@ export const guardnexx = {
     vpn: { label: 'VPN-only access', points: ['Network-level access once connected', 'Trust granted at the tunnel', 'Limited view of device state'] },
     ztna: { label: 'GuardNexx ZTNA', points: ['Access per application, per request', 'Identity and posture checked each time', 'Segmented by policy'] },
     checks: ['Identity', 'Device posture', 'Policy', 'Application'],
+  },
+  remoteAssist: {
+    eyebrow: 'Consented remote assist',
+    title: 'Remote support your people will actually accept.',
+    body: 'Shell, screen and full control across Windows, macOS and Linux, with no VPN and no inbound firewall rule on the endpoint. We designed it from one question: what would have to be true for the person at the keyboard to accept it willingly?',
+    items: [
+      { title: 'A reason is mandatory', icon: 'fileText', description: 'A session cannot be created without a ticket reference or a written reason, stored before anything connects.' },
+      { title: 'Single-use, 60-second tokens', icon: 'key', description: 'Each session token works once, for one side of the relay, and expires after 60 seconds. A leaked link is useless.' },
+      { title: 'The user accepts, or nothing happens', icon: 'user', description: 'The prompt names the technician and the exact capability requested. If the user declines, the session ends. There is no override.' },
+      { title: 'Visible for the whole session', icon: 'eye', description: 'An indicator stays on screen for the entire session, and a notification confirms when it ends.' },
+      { title: 'A real transcript', icon: 'terminal', description: 'Shell sessions are stored as readable command lines, not a single line saying a session occurred.' },
+      { title: 'Closing the window ends it', icon: 'x', description: 'If the technician disconnects, the endpoint is told immediately and the shell is closed after a five-second grace period.' },
+    ],
+    note: 'On macOS, the user grants Screen Recording and, for control, Accessibility; no vendor can grant these silently. On Linux, capture and input go through the desktop portal, which the user can withdraw.',
+    article: { label: 'Read how we built it', href: '/blog/consented-remote-assist' },
   },
   dataProtection: {
     eyebrow: 'Data protection',
@@ -104,7 +122,7 @@ export const guardnexx = {
     title: 'Detect. Decide. Remediate.',
     lead: 'Autonomous controls that notice what changed, decide what matters and act — with a tamper-evident record of every step.',
     tour: [
-      { id: 'gd-audit', label: 'Audit Vault', icon: 'archive', screen: 'guardAudit', description: 'A hash-chained, tamper-evident record of sensitive actions — the evidence trail for security reviews and privacy obligations.' },
+      { id: 'gd-audit', label: 'Audit Vault', icon: 'archive', screen: 'guardAudit', description: 'A hash chain, Merkle seals and a signed seal chain whose key is kept outside the database. Verification recomputes everything on demand and shows the exact event where a chain breaks.' },
       { id: 'gd-heal', label: 'Drift Detection & Self-Healing', icon: 'refresh', screen: 'guardSelfHealing', description: 'Declare a baseline. Devices that drift from it are remediated or isolated automatically.' },
       { id: 'gd-ai', label: 'Shadow AI', icon: 'sparkles', screen: 'guardShadowAI', description: 'See and control which AI services are used, with policies for allowed, redacted and blocked domains.' },
     ],
@@ -114,7 +132,7 @@ export const guardnexx = {
       { label: 'Remediate', icon: 'refresh' },
     ],
     items: [
-      { title: 'Audit Vault', icon: 'archive', description: 'Keep a record of security events and administrative changes for review.' },
+      { title: 'Audit Vault', icon: 'archive', description: 'A tamper-evident record of security events and administrative changes. Editing or deleting an entry cannot be done quietly.' },
       { title: 'Drift Detection', icon: 'radar', description: 'Identify devices that move away from their approved configuration.' },
       { title: 'Self-Healing', icon: 'refresh', description: 'Automatically bring drifting devices back in line with policy.' },
       { title: 'Shadow AI', icon: 'sparkles', description: 'Surface unsanctioned AI tool usage across the organization.' },
@@ -180,5 +198,8 @@ export const guardnexx = {
     { q: "Does GuardNexx make us DPDP, GDPR or CCPA compliant?", a: "GuardNexx provides operational workflows designed around DPDP, GDPR and CCPA, including data inventory, records of processing activities, data subject requests, consent management, a breach workflow and a tamper-evident Audit Vault. These workflows support your compliance program; they do not by themselves constitute legal compliance or certification." },
     { q: "How is GuardNexx deployed?", a: "Choose Cloud SaaS hosted by SellNexx, on-premises in your own environment, or hybrid with a cloud control plane and on-premises agent infrastructure. GuardNexx is also designed for white-label deployment by MSPs, MSSPs and IT service providers." },
     { q: "How long does a GuardNexx rollout take?", a: "Indicative phases are onboarding (1 to 2 weeks), agent rollout (2 to 4 weeks), policy enforcement (2 to 4 weeks), then ongoing advanced protection. Actual duration depends on environment size and scope." },
+    { q: "Can a technician see an employee's screen without permission?", a: "No. Screen and control sessions show a prompt on the endpoint that names the technician and the exact capability requested. If the user declines, the session ends, and there is no administrator override. Every session also needs a ticket reference or reason, recorded before anything connects." },
+    { q: "Can GuardNexx block USB storage on every operating system?", a: "On Windows and Linux, GuardNexx prevents the storage driver from attaching to removable media, so the drive is never usable. On macOS, the GuardNexx agent detects and ejects removable volumes, and for hard enforcement we recommend an MDM restriction profile. Compliance reporting shows what each device actually enforces, not just what the policy says." },
+    { q: "Can an administrator quietly edit or delete audit log entries?", a: "Not without it being detected. Audit Vault events are hash-chained, sealed in batches with a Merkle root, and the seals are chained and signed with a key that is kept outside the database. Verification recomputes the whole structure on demand and reports the exact event where the chain stops holding." },
   ],
 };

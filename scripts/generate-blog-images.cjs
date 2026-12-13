@@ -425,6 +425,116 @@ const coverDpdp = () => {
 <div class="card pen"><span class="ic">${icon('alert', 28, '#d93025', 2.2)}</span><div><div class="h" style="font-size:20px">Breach report to the Board</div><div class="sub">Detailed report within 72 hours</div></div></div>`);
 };
 
+
+// ---------- Cover: Tamper-evident audit log ----------
+const coverAudit = () => {
+  const ev = ['a3f9…', '7c21…', 'e04b…', '19d8…'];
+  return shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.chain{left:90px;top:120px;width:1420px;padding:30px 34px}
+.evs{display:flex;align-items:center;gap:14px;margin-top:18px}
+.ev{flex:1;padding:16px 18px;border-radius:16px;background:#f7f4fe;border:1.5px solid #e6dcfb}
+.ev b{display:block;font:700 17px Inter}.ev code{font:600 15px ui-monospace,Menlo,monospace;color:#7c3aed}
+.ln{width:26px;height:3px;background:#c9b6f5;border-radius:2px;flex:none}
+.ev.bad{background:#fff4f2;border-color:#f5c2bb}.ev.bad code{color:#d93025}
+.tree{left:90px;top:430px;width:640px;padding:28px 32px}
+.seal{left:770px;top:430px;width:740px;padding:28px 32px}
+.row{display:flex;align-items:center;gap:16px;margin-top:16px}
+.ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#f3eefe;flex:none}
+.pill{margin-left:auto;padding:7px 14px;border-radius:999px;font:800 13px Inter;letter-spacing:.04em}
+`, `
+<div class="tagpos tag"><span>${icon('lock', 15, '#fff', 2.6)}</span>Audit Vault · Evidence</div>
+<div class="card chain"><div class="h">Per-event hash chain</div><div class="sub">hash(n) = SHA-256( hash(n−1) | event )</div>
+<div class="evs">${ev.map((h, i) => `${i ? '<span class="ln"></span>' : ''}<div class="ev${i === 2 ? ' bad' : ''}"><b>Event ${48199 + i}</b><code>${h}</code></div>`).join('')}</div>
+<div class="row"><span class="ic" style="background:#fce8e6">${icon('alert', 26, '#d93025', 2.2)}</span><div><div class="h" style="font-size:20px">Chain breaks at event 48,201</div><div class="sub">Intact through 48,200 · verified on demand</div></div><span class="pill" style="background:#fce8e6;color:#c5221f">Tampering detected</span></div></div>
+<div class="card tree"><div class="h">Merkle seal</div><div class="sub">Batches folded in chain order</div>
+<svg width="560" height="150" viewBox="0 0 560 150" style="margin-top:14px"><g stroke="#c9b6f5" stroke-width="3" fill="none"><path d="M280 26 L140 74 M280 26 L420 74 M140 74 L70 124 M140 74 L210 124 M420 74 L350 124 M420 74 L490 124"/></g>
+<g fill="#7c3aed"><circle cx="280" cy="24" r="16"/></g><g fill="#a78bfa"><circle cx="140" cy="74" r="12"/><circle cx="420" cy="74" r="12"/></g><g fill="#ddd0fb"><circle cx="70" cy="124" r="11"/><circle cx="210" cy="124" r="11"/><circle cx="350" cy="124" r="11"/><circle cx="490" cy="124" r="11"/></g></svg></div>
+<div class="card seal"><div class="h">Signed seal chain</div><div class="sub">HMAC-SHA256( serverKey, sealHash(n) )</div>
+<div class="row"><span class="ic">${icon('database', 26, '#7c3aed', 2.2)}</span><b style="font:700 19px Inter">Database</b><span class="pill" style="background:#f3f1f8;color:#5b5478">Events · hashes · roots</span></div>
+<div class="row"><span class="ic" style="background:#e6f4ea">${icon('key', 26, '#188038', 2.2)}</span><b style="font:700 19px Inter">Signing key</b><span class="pill" style="background:#e6f4ea;color:#188038">Held outside the database</span></div></div>`);
+};
+
+// ---------- Cover: Consented remote assist ----------
+const coverConsent = () => shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.lap{left:90px;top:120px;width:900px;height:640px;padding:0;overflow:hidden}
+.bar{height:52px;background:#f6f3fd;border-bottom:1px solid #ece6fa;display:flex;align-items:center;gap:8px;padding:0 20px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ddd3f5}
+.ind{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fce8e6;color:#c5221f;font:800 13px Inter;letter-spacing:.04em}
+.ind b{width:9px;height:9px;border-radius:50%;background:#ea4335}
+.dlg{position:absolute;left:170px;top:190px;width:560px;padding:30px;border-radius:22px;background:#fff;box-shadow:0 40px 80px -30px rgba(46,16,101,.5),0 0 0 1px #e6dcfb}
+.dlg p{font:500 17px Inter;color:#4d456b;margin-top:10px;line-height:1.5}
+.btns{display:flex;gap:12px;margin-top:24px}.btns span{flex:1;text-align:center;padding:14px;border-radius:14px;font:700 17px Inter}
+.side{left:1040px;top:120px;width:470px;padding:28px 30px}
+.it{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #f0ebfa;font:650 17px Inter}
+.it:last-child{border-bottom:0}.it .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#f3eefe;flex:none}
+`, `
+<div class="tagpos tag"><span>${icon('monitor', 15, '#fff', 2.6)}</span>Consented remote assist</div>
+<div class="card lap"><div class="bar"><i></i><i></i><i></i><span class="ind"><b></b>Session request</span></div>
+<div class="dlg"><div class="h" style="font-size:24px">IT Support wants to control your screen</div>
+<p>The technician <b style="color:#1a1033">will be able to move your mouse and type</b>.</p>
+<p style="font-size:15px;color:#716a8f">Reason: INC-2041 · printer driver not installing</p>
+<div class="btns"><span style="background:#7c3aed;color:#fff">Accept</span><span style="background:#f3f1f8;color:#1a1033">Decline</span></div></div></div>
+<div class="card side"><div class="h" style="margin-bottom:8px">Every session</div>
+${[['fileText', 'Reason recorded first'], ['key', 'Single-use 60s token'], ['user', 'User accepts · no override'], ['eye', 'Visible indicator'], ['code', 'Real transcript'], ['x', 'Closing the tab ends it']].map(([i, t]) => `<div class="it"><span class="ic">${icon(i === 'fileText' ? 'file' : i === 'eye' ? 'scan' : i, 22, '#7c3aed', 2.2)}</span>${t}</div>`).join('')}</div>`);
+
+// ---------- Cover: USB device control ----------
+const coverUsb = () => {
+  const cols = [['Windows', 'Driver blocked', 'Prevent binding', '#188038', '#e6f4ea'], ['Linux', 'Driver blocked', 'Module + udev rule', '#188038', '#e6f4ea'], ['macOS', 'Auto-eject', 'MDM profile for hard enforcement', '#b06000', '#fef7e0']];
+  return shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.col{top:120px;width:440px;padding:34px 30px}
+.col .ic{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#f3eefe;margin-bottom:18px}
+.st{display:inline-block;margin-top:18px;padding:9px 16px;border-radius:999px;font:800 15px Inter;letter-spacing:.03em}
+.steps{left:90px;top:640px;width:1420px;padding:26px 34px;display:flex;align-items:center;gap:18px}
+.sp{display:flex;align-items:center;gap:12px;font:700 19px Inter}.sp i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#f3eefe;color:#7c3aed;font:800 16px Manrope;font-style:normal}
+.ar{flex:1;height:2px;background:#e2d6fb}
+.meter{left:90px;top:440px;width:1420px;padding:30px 34px;display:flex;align-items:center;gap:30px}
+.track{flex:1;height:22px;border-radius:12px;background:#f3f1f8;overflow:hidden}.track i{display:block;height:100%;width:94%;background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:12px}
+.big{font:800 54px Manrope;letter-spacing:-.03em}
+`, `
+<div class="tagpos tag"><span>${icon('lock', 15, '#fff', 2.6)}</span>Removable media control</div>
+${cols.map(([n, s, d, c, bg], i) => `<div class="card col" style="left:${90 + i * 490}px"><span class="ic">${icon(n === 'macOS' ? 'laptop' : n === 'Linux' ? 'server' : 'monitor', 30, '#7c3aed', 2)}</span><div class="h" style="font-size:28px">${n}</div><div class="sub" style="margin-top:6px;font-size:17px">${d}</div><span class="st" style="background:${bg};color:${c}">${s}</span></div>`).join('')}
+<div class="card meter"><div><div class="h">Enforced, not configured</div><div class="sub">What each endpoint reports it is actually enforcing</div></div><div class="track"><i></i></div><div class="big">94<span style="font-size:28px;color:#716a8f"> / 100</span></div></div>
+<div class="card steps">${['Monitor', 'Read exceptions', 'Enforce + arm pilot', 'Widen by group'].map((t, i) => `${i ? '<span class="ar"></span>' : ''}<span class="sp"><i>${i + 1}</i>${t}</span>`).join('')}</div>`);
+};
+
+// ---------- Cover: CERT-In log retention ----------
+const coverCertIn = () => shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.ret{left:90px;top:120px;width:1420px;padding:30px 34px}
+.days{display:flex;gap:4px;margin-top:22px;height:90px;align-items:flex-end}
+.days i{flex:1;border-radius:4px;background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+.ax{display:flex;justify-content:space-between;margin-top:10px;font:600 15px Inter;color:#716a8f}
+.k{top:470px;width:450px;padding:28px 30px}
+.k .ic{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;margin-bottom:16px}
+.big{font:800 48px Manrope;letter-spacing:-.03em;margin-top:4px}
+`, `
+<div class="tagpos tag"><span>${icon('file', 15, '#fff', 2.6)}</span>CERT-In directions · India</div>
+<div class="card ret"><div class="h" style="font-size:26px">Logs of all ICT systems · rolling 180 days</div><div class="sub">Maintained securely, within Indian jurisdiction</div>
+<div class="days">${Array.from({ length: 60 }, (_, i) => `<i style="height:${40 + Math.round(45 * Math.abs(Math.sin(i * 1.7)) + (i % 7) * 2)}%;opacity:${0.45 + (i / 60) * 0.55}"></i>`).join('')}</div>
+<div class="ax"><span>180 days ago</span><span>Today</span></div></div>
+<div class="card k" style="left:90px"><span class="ic" style="background:#fce8e6">${icon('bell', 28, '#d93025', 2.2)}</span><div class="sub">Report listed incidents within</div><div class="big">6 hours</div></div>
+<div class="card k" style="left:575px"><span class="ic" style="background:#e8f0fe">${icon('clock', 28, '#1a73e8', 2.2)}</span><div class="sub">Clocks synchronised to</div><div class="big" style="font-size:40px">NIC / NPL NTP</div></div>
+<div class="card k" style="left:1060px"><span class="ic" style="background:#e6f4ea">${icon('globe', 28, '#188038', 2.2)}</span><div class="sub">Logs stored</div><div class="big" style="font-size:40px">Within India</div></div>`);
+
+// ---------- Cover: Secure remote support checklist ----------
+const coverRemote = () => {
+  const items = ['One approved tool', 'No inbound access', 'Reason before connect', 'Single-use tokens', 'User consent', 'Visible session', 'Real transcript', 'Ends when tech leaves', 'MFA for technicians', 'Watch for unapproved tools'];
+  return shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.list{left:90px;top:120px;width:1420px;padding:34px 38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:14px}
+.row{display:flex;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid #f0ebfa;font:700 23px Inter}
+.n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f3eefe;color:#7c3aed;font:800 17px Manrope;flex:none}
+.cb{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#34a853}
+`, `
+<div class="tagpos tag"><span>${icon('shield', 15, '#fff', 2.6)}</span>Secure remote support</div>
+<div class="card list"><div class="h" style="font-size:26px">The 10-point checklist</div><div class="sub">Useful for IT, closed to attackers</div>
+<div class="grid">${items.map((t, i) => `<div class="row"><span class="n">${i + 1}</span>${t}<span class="cb">${icon('check', 18, '#fff', 3.2)}</span></div>`).join('')}</div></div>`);
+};
+
 // ---------- Open Graph ----------
 const ogHtml = (p, coverPng) => `<!doctype html><html><head><style>${FONTS}
 *{margin:0;box-sizing:border-box} body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Manrope,Inter,system-ui,sans-serif;color:#1a1033;
@@ -451,6 +561,11 @@ const posts = [
   { slug: 'mdm-vs-uem', cover: coverMdmUem, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'MDM vs UEM', sub: 'What is the difference, and which you need' } },
   { slug: 'zero-trust-vs-vpn', cover: coverZt, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Zero Trust vs VPN', sub: 'Remote access beyond the tunnel' } },
   { slug: 'dpdp-compliance-checklist', cover: coverDpdp, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'DPDP Compliance Checklist', sub: 'What IT and security teams need in place' } },
+  { slug: 'tamper-evident-audit-log', cover: coverAudit, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Your Audit Log Is Not Evidence', sub: 'Hash chains, Merkle seals and a key kept elsewhere' } },
+  { slug: 'consented-remote-assist', cover: coverConsent, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Consent Is the Feature', sub: 'Building remote assist employees accept' } },
+  { slug: 'usb-device-control', cover: coverUsb, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'USB Blocking Is Not One Feature', sub: 'Three platforms, three different answers' } },
+  { slug: 'cert-in-log-retention', cover: coverCertIn, og: { kicker: 'SellNexx Blog · Compliance', title: 'CERT-In Log Retention', sub: 'What the 180-day rule means for IT teams' } },
+  { slug: 'secure-remote-support-checklist', cover: coverRemote, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Secure Remote Support Checklist', sub: '10 points for IT teams' } },
 ];
 
 // Only regenerate the posts named on the command line (default: all).

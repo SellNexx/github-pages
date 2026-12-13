@@ -48,7 +48,7 @@ export const home = {
         name: 'GuardNexx', pillar: 'Protect', tone: 'guard', icon: 'shieldCheck',
         subtitle: 'Enterprise Device & Data Protection.',
         description:
-          'GuardNexx is an endpoint security platform that combines identity and access control, device management (MDM), zero trust access, encryption, DLP, AI governance and compliance in one platform, so security policies follow every user, device and piece of data.',
+          'GuardNexx is an endpoint security platform that combines identity and access control, device management (MDM), zero trust access, consented remote assist, encryption, DLP, AI governance and compliance in one platform, so security policies follow every user, device and piece of data.',
         tags: ['Device Management', 'Identity & Access', 'ZTNA', 'Encryption', 'DLP', 'AI Governance', 'Compliance'],
         cta: { label: 'Explore GuardNexx', href: '/guardnexx' },
       },
