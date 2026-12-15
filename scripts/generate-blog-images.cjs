@@ -535,6 +535,51 @@ const coverRemote = () => {
 <div class="grid">${items.map((t, i) => `<div class="row"><span class="n">${i + 1}</span>${t}<span class="cb">${icon('check', 18, '#fff', 3.2)}</span></div>`).join('')}</div></div>`);
 };
 
+
+// ---------- Cover: RAID health monitoring ----------
+const coverRaid = () => {
+  const disks = [['Disk 0', 'Healthy', '#188038', '#e6f4ea'], ['Disk 1', 'Healthy', '#188038', '#e6f4ea'], ['Disk 2', 'Failed', '#c5221f', '#fce8e6'], ['Disk 3', 'Healthy', '#188038', '#e6f4ea'], ['Spare', 'Rebuilding', '#7c3aed', '#f3eefe']];
+  return shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.arr{left:90px;top:120px;width:1420px;padding:30px 34px}
+.top{display:flex;align-items:center;gap:16px}
+.st{margin-left:auto;padding:9px 16px;border-radius:999px;background:#fef7e0;color:#b06000;font:800 15px Inter;letter-spacing:.03em}
+.dk{display:flex;gap:16px;margin-top:22px}
+.d{flex:1;padding:18px;border-radius:18px;border:1.5px solid #ece5fa;background:#fbf9ff}
+.d b{display:block;font:700 18px Inter;margin:12px 0 8px}
+.d span{padding:6px 12px;border-radius:999px;font:800 13px Inter}
+.prog{margin-top:22px;height:16px;border-radius:9px;background:#f3f1f8;overflow:hidden}.prog i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.sm{left:90px;top:520px;width:690px;padding:28px 32px}
+.tr{left:820px;top:520px;width:690px;padding:28px 32px}
+.r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0ebfa;font:600 17px Inter}.r:last-child{border-bottom:0}
+`, `
+<div class="tagpos tag"><span>${icon('server', 15, '#fff', 2.6)}</span>Server RAID health</div>
+<div class="card arr"><div class="top"><div><div class="h" style="font-size:26px">SRV-DB-01 · RAID 5</div><div class="sub">Rebuilding onto hot spare</div></div><span class="st">Degraded</span></div>
+<div class="dk">${disks.map(([n, s, c, bg]) => `<div class="d">${icon('server', 26, c, 2)}<b>${n}</b><span style="background:${bg};color:${c}">${s}</span></div>`).join('')}</div>
+<div class="prog"><i></i></div><div class="sub" style="margin-top:8px">Rebuild 62% · array exposed until complete</div></div>
+<div class="card sm"><div class="h">SMART warning signs</div>
+${[['5 · Reallocated sectors', '+14 today'], ['187 · Uncorrectable errors', '+3'], ['197 · Pending sectors', '8']].map(([a, b]) => `<div class="r"><span>${a}</span><b style="color:#c5221f">${b}</b></div>`).join('')}</div>
+<div class="card tr"><div class="h">Grown defect list</div><div class="sub">Disk 1 · last 30 days</div>
+<svg width="620" height="120" viewBox="0 0 620 120" style="margin-top:12px"><polyline fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" points="0,110 80,108 160,104 240,100 320,92 400,80 480,58 560,30 620,12"/></svg></div>`);
+};
+
+// ---------- Cover: IT offboarding checklist ----------
+const coverOffboard = () => {
+  const cols = [['Before the last day', ['HR trigger', 'List accounts & devices', 'Plan data handover']], ['On the last day', ['Disable identity', 'Revoke sessions & tokens', 'Collect devices']], ['30 days later', ['Devices still assigned', 'Accounts outside SSO', 'Forwarding rules & keys']]];
+  return shell(`
+.tagpos{position:absolute;left:90px;top:50px}
+.col{top:120px;width:440px;padding:34px 32px}
+.it{display:flex;align-items:center;gap:14px;padding:24px 0;border-bottom:1px solid #f0ebfa;font:650 21px Inter}.it:last-child{border-bottom:0}
+.cb{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#34a853;flex:none}
+.alert{left:90px;top:600px;width:1420px;padding:32px 36px;display:flex;align-items:center;gap:20px}
+.ic{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:#fce8e6;flex:none}
+.pill{margin-left:auto;padding:9px 16px;border-radius:999px;background:#fce8e6;color:#c5221f;font:800 15px Inter}
+`, `
+<div class="tagpos tag"><span>${icon('user', 15, '#fff', 2.6)}</span>IT offboarding</div>
+${cols.map(([t, its], i) => `<div class="card col" style="left:${90 + i * 490}px"><div class="h" style="margin-bottom:6px">${t}</div>${its.map((x) => `<div class="it"><span class="cb">${icon('check', 16, '#fff', 3.2)}</span>${x}</div>`).join('')}</div>`).join('')}
+<div class="card alert"><span class="ic">${icon('laptop', 30, '#d93025', 2)}</span><div><div class="h" style="font-size:24px">Laptop still assigned to a former employee</div><div class="sub" style="font-size:17px">Found by reconciling the asset list against HR leavers</div></div><span class="pill">Follow up</span></div>`);
+};
+
 // ---------- Open Graph ----------
 const ogHtml = (p, coverPng) => `<!doctype html><html><head><style>${FONTS}
 *{margin:0;box-sizing:border-box} body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Manrope,Inter,system-ui,sans-serif;color:#1a1033;
@@ -566,6 +611,8 @@ const posts = [
   { slug: 'usb-device-control', cover: coverUsb, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'USB Blocking Is Not One Feature', sub: 'Three platforms, three different answers' } },
   { slug: 'cert-in-log-retention', cover: coverCertIn, og: { kicker: 'SellNexx Blog · Compliance', title: 'CERT-In Log Retention', sub: 'What the 180-day rule means for IT teams' } },
   { slug: 'secure-remote-support-checklist', cover: coverRemote, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'Secure Remote Support Checklist', sub: '10 points for IT teams' } },
+  { slug: 'raid-health-monitoring', cover: coverRaid, og: { kicker: 'SellNexx Blog · NettNexx', title: 'RAID Health Monitoring', sub: 'Catch disk failures before they become outages' } },
+  { slug: 'it-offboarding-checklist', cover: coverOffboard, og: { kicker: 'SellNexx Blog · GuardNexx', title: 'IT Offboarding Checklist', sub: 'Accounts, devices and data when people leave' } },
 ];
 
 // Only regenerate the posts named on the command line (default: all).
